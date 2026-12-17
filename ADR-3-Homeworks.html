@@ -255,7 +255,7 @@ Pista
 </blockquote>
 <p><strong>2. Utiliza una función de contraste de hipótesis (i.e.&nbsp;t.test o wilcox.test, dependiendo de la normalidad de las variables) para comprobar si alguna de las variables analizadas podría explicar la presencia/ausencia de <em>Acer campestre</em>. Para ello deberéis indicarle al test los valores de la variable en las parcelas con <em>Acer campestre</em> y sin <em>Acer campestre</em>. Escribe un comentario en el código indicando si aprecias diferencias significativas entre los valores de la variable en los sitios donde está la especie y los que no.</strong></p>
 <blockquote class="blockquote">
-<p>Para cada test, usa la <a href="./normas.html#plantilla">plantilla de interpretación</a>: no basta con decir que hay diferencias, indica en qué grupo es mayor la variable y cuánto (medias o medianas de cada grupo).</p>
+<p>Para cada test, usa la <a href="./normas.html#plantilla">plantilla de interpretación</a>: no basta con decir que hay diferencias, indica en qué grupo es mayor la variable y cuánto (medias o medianas de cada grupo, con <code>tapply()</code>). Si para alguna variable usas <code>t.test()</code>, comprueba antes con <code>var.test()</code> si las varianzas de los dos grupos son iguales y explica si mantienes la corrección de Welch (la opción por defecto) o usas <code>var.equal = TRUE</code>.</p>
 </blockquote>
 <p><strong>3. Carga el fichero <code>beetles.xlsx</code>. Este conjunto de datos lo he extraído del paquete <code>KnowBR</code> y tiene información de observaciones de diferentes especies de escarabajos en la Península Ibérica y Baleares. Además, le he incorporado los valores de 19 variables bioclimáticas en cada una de las observaciones (consulta su significado y unidades en el <a href="./datos.html">diccionario de datos</a>).</strong></p>
 <ol type="a">
@@ -266,7 +266,8 @@ Pista
 <p>¿Hay diferencias en los valores de temperatura media anual en los que viven las tres especies? ¿Son significativas esas diferencias? ¿Qué especies viven en sitios con temperaturas similares y cuales en sitios con temperaturas diferentes?</p>
 </blockquote>
 <ol start="3" type="a">
-<li>Repite el ejercicio con las variables <code>bio_7</code> (rango de temperaturas anual) y <code>bio_12</code> (precipitación anual)</li>
+<li><p>Repite el ejercicio con las variables <code>bio_7</code> (rango de temperaturas anual) y <code>bio_12</code> (precipitación anual)</p></li>
+<li><p>Repite la comparación de <code>bio_1</code> con la alternativa no paramétrica de la ANOVA, <code>kruskal.test()</code>. ¿Llegas a la misma conclusión? ¿Qué test te parece más adecuado para estos datos y por qué?</p></li>
 </ol>
 <blockquote class="blockquote">
 <p>No olvides escribir el código y los comentarios con la explicación de tu interpretación de los resultados.</p>

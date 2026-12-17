@@ -246,7 +246,7 @@ Pista
 </section>
 <section id="parte-2" class="level1">
 <h1>Parte 2: Gráficos básicos</h1>
-<p><em>Tiempo orientativo en clase: 10 minutos.</em></p>
+<p><em>Tiempo orientativo en clase: 15 minutos.</em></p>
 <p><strong>1. Dibuja un histograma del vector <code>a</code> que creaste en los Ejercicios de la Clase anterior.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
@@ -282,11 +282,7 @@ Pista
 </div>
 </div>
 </div>
-</section>
-<section id="parte-3" class="level1">
-<h1>Parte 3: Personalizar y añadir elementos a un gráfico</h1>
-<p><em>Tiempo orientativo en clase: 15 minutos.</em></p>
-<p><strong>1. Crea dos variables correlacionadas <code>x</code> e <code>y</code>, usando <code>x &lt;- rnorm (200)</code> e <code>y &lt;- x + rnorm (200)</code> y dibuja <code>x</code> vs.&nbsp;<code>y</code> y juega con los parámetros de trazado.</strong></p>
+<p><strong>4. Con los datos <code>penguins</code> de la parte 1, dibuja un diagrama de cajas (<code>boxplot()</code>) de la masa corporal (<code>body_mass_g</code>) de cada especie y un gráfico de barras (<code>barplot()</code>) con el número de pingüinos de cada especie. Pon nombres en castellano y con unidades a los ejes. ¿Qué especie es la más pesada? ¿Cuál tiene más individuos?</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -299,11 +295,15 @@ Pista
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La función <code>plot (x, y,...)</code> dibuja los datos de <code>x</code> contra los datos de <code>y</code>. Es personalizable utilizando una amplia gama de opciones. Puedes consultar todas las opciones con <code>?plot</code></p>
+<p><code>boxplot()</code> acepta una fórmula, como en las diapositivas: <code>boxplot(variable ~ grupo, data = tabla)</code>. Para el gráfico de barras necesitas antes contar los individuos de cada especie: la función <code>table(penguins$species)</code> devuelve ese recuento, y se lo puedes pasar directamente a <code>barplot()</code>.</p>
 </div>
 </div>
 </div>
-<p><strong>2. Usa la función <code>abline()</code> para incluir una recta de regresión entre las dos variables.</strong></p>
+</section>
+<section id="parte-3" class="level1">
+<h1>Parte 3: Personalizar y añadir elementos a un gráfico</h1>
+<p><em>Tiempo orientativo en clase: 15 minutos.</em></p>
+<p><strong>1. Crea dos variables correlacionadas <code>x</code> e <code>y</code>, usando <code>x &lt;- rnorm (200)</code> e <code>y &lt;- x + rnorm (200)</code> y dibuja <code>x</code> vs.&nbsp;<code>y</code> y juega con los parámetros de trazado.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -316,11 +316,11 @@ Pista
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Recuerda, además, que la función <code>abline (a, b)</code> dibuja una línea en la gráfica ya existente con la pendiente especificada <code>b</code> e intercepto <code>a</code>. Para calcular el intercepto y la pendiente puedes usar la función <code>lm(y ~ x)</code>, que ajusta un modelo lineal de <code>y</code> (variable respuesta, a la izquierda de <code>~</code>) en función de <code>x</code>. Si guardas el modelo en un objeto (<code>modelo &lt;- lm(y ~ x)</code>), <code>abline(modelo)</code> dibuja directamente la recta. ¡Ojo con el orden! <code>lm(x ~ y)</code> ajusta otra recta distinta.</p>
+<p>La función <code>plot (x, y,...)</code> dibuja los datos de <code>x</code> contra los datos de <code>y</code>. Es personalizable utilizando una amplia gama de opciones. Puedes consultar todas las opciones con <code>?plot</code></p>
 </div>
 </div>
 </div>
-<p><strong>3. Genera un nuevo conjunto de datos <code>w</code> correlacionado con <code>x</code>, usando <code>w &lt;- 0.5 * x + rnorm(200)</code>. Añade este nuevo conjunto de datos al gráfico anterior pero cambiando el color para que se distingan bien los datos de <code>y</code> y <code>w</code>. Además, añade otra recta de regresión entre <code>w</code> y <code>x</code>.</strong></p>
+<p><strong>2. Usa la función <code>abline()</code> para incluir una recta de regresión entre las dos variables.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -333,11 +333,11 @@ Pista
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Hay varias funciones (<code>points(x, y)</code>, <code>segments(x0, y0, x1, y1)</code>, <code>arrows(x0, y0, x1, y1)</code>, <code>polygon(x, y)</code>), que en lugar de generar gráficos nuevos, dibuja puntos, segmentos de línea, flechas o polígonos en el último gráfico que se haya generado.</p>
+<p>Recuerda, además, que la función <code>abline (a, b)</code> dibuja una línea en la gráfica ya existente con la pendiente especificada <code>b</code> e intercepto <code>a</code>. Para calcular el intercepto y la pendiente puedes usar la función <code>lm(y ~ x)</code>, que ajusta un modelo lineal de <code>y</code> (variable respuesta, a la izquierda de <code>~</code>) en función de <code>x</code>. Si guardas el modelo en un objeto (<code>modelo &lt;- lm(y ~ x)</code>), <code>abline(modelo)</code> dibuja directamente la recta. ¡Ojo con el orden! <code>lm(x ~ y)</code> ajusta otra recta distinta.</p>
 </div>
 </div>
 </div>
-<p><strong>4. Usa <code>par(mfrow = c(1, 2))</code> para dibujar, uno al lado del otro, el histograma de <code>y</code> y el de <code>w</code>. Después, dibuja de nuevo el gráfico de puntos de <code>x</code> frente a <code>y</code>. ¿Qué ha pasado? Arréglalo restaurando el área de dibujo.</strong></p>
+<p><strong>3. Genera un nuevo conjunto de datos <code>w</code> correlacionado con <code>x</code>, usando <code>w &lt;- 0.5 * x + rnorm(200)</code>. Añade este nuevo conjunto de datos al gráfico anterior pero cambiando el color para que se distingan bien los datos de <code>y</code> y <code>w</code>. Además, añade otra recta de regresión entre <code>w</code> y <code>x</code>.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -349,6 +349,23 @@ Pista
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Hay varias funciones (<code>points(x, y)</code>, <code>segments(x0, y0, x1, y1)</code>, <code>arrows(x0, y0, x1, y1)</code>, <code>polygon(x, y)</code>), que en lugar de generar gráficos nuevos, dibuja puntos, segmentos de línea, flechas o polígonos en el último gráfico que se haya generado.</p>
+</div>
+</div>
+</div>
+<p><strong>4. Usa <code>par(mfrow = c(1, 2))</code> para dibujar, uno al lado del otro, el histograma de <code>y</code> y el de <code>w</code>. Después, dibuja de nuevo el gráfico de puntos de <code>x</code> frente a <code>y</code>. ¿Qué ha pasado? Arréglalo restaurando el área de dibujo.</strong></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Los cambios que haces con <code>par()</code> se quedan activos para todos los gráficos siguientes hasta que los deshagas. Puedes volver a un solo gráfico con <code>par(mfrow = c(1, 1))</code>, o guardar la configuración original antes de cambiarla y restaurarla al final:</p>
 <div class="cell">
@@ -366,7 +383,7 @@ Pista
 <p><em>Tiempo orientativo en clase: 5 minutos.</em></p>
 <p><strong>1. Guarda el gráfico resultante del ejercicio 3 de la parte 3 en un archivo de tipo <code>.png</code> dentro de una carpeta <code>figuras/</code> de tu proyecto.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -375,7 +392,7 @@ Pista
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Funciona igual que <code>pdf()</code>, que viste en clase: abre el fichero con <code>png("figuras/mi_figura.png")</code>, dibuja el gráfico (todas las líneas, incluidos <code>points()</code> y <code>abline()</code>) y ciérralo con <code>dev.off()</code>. Si la carpeta <code>figuras/</code> no existe, créala antes desde el panel <em>Files</em> de RStudio.</p>
 </div>

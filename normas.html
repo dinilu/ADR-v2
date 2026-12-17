@@ -311,11 +311,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pregunta: ¿difiere la altura de los pinos entre laderas norte y sur?</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Test: t de Student para dos muestras independientes (datos normales en ambos grupos)</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Resultado: t = 3,2; gl = 38; p = 0,003</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur (2,3 m más)</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot.</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   (2,3 m más; IC 95 % de la diferencia: 0,8 a 3,8 m)</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot.</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Algunas reglas para rellenarla:</p>
 <ul>
-<li><strong>Sentido y magnitud</strong>: no basta con “hay diferencias”. Di qué grupo tiene más y cuánto (medias o medianas de cada grupo, o la diferencia entre ellas).</li>
+<li><strong>Sentido y magnitud</strong>: no basta con “hay diferencias”. Di qué grupo tiene más y cuánto (medias o medianas de cada grupo, o la diferencia entre ellas). En un <code>t.test()</code>, el intervalo de confianza del 95 % de la diferencia (<code>$conf.int</code>) dice entre qué valores es plausible que esté la diferencia real.</li>
 <li><strong>Cómo escribir la p</strong>: si R da <code>p-value &lt; 2.2e-16</code>, escribe <em>p &lt; 0,001</em>. Nunca “p vale 2.2e-16” ni “p = 0”.</li>
 <li><strong>ANOVA</strong>: informa del estadístico F, sus grados de libertad y la p (con el formato <em>F(gl entre grupos, gl residuales) = valor; p = …</em>, por ejemplo <em>F(2, 27) = 8,4; p = 0,001</em>) antes de pasar al test de Tukey.</li>
 <li><strong>Correlación</strong>: indica el signo y la fuerza. Un r = -0,48 es una relación negativa moderada, no “ninguna relación”.</li>

@@ -259,13 +259,13 @@ Diego Nieto Lugilde
 <span id="cb1-5"><a></a><span class="fu">sd</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -2.061646
-[1] -0.3119454
-[1] -0.2416193
-[1] 3.016984
+<pre><code>[1] -2.970898
+[1] -0.1199083
+[1] 0.0181593
+[1] 1.563872
         0%        25%        50%        75%       100% 
--2.0616457 -0.9845927 -0.2416193  0.2817595  3.0169844 
-[1] 0.9742632</code></pre>
+-2.9708983 -0.8968424  0.0181593  0.7277489  1.5638718 
+[1] 1.107731</code></pre>
 </div>
 </div></div>
 </section>
@@ -308,9 +308,9 @@ Diego Nieto Lugilde
 control tratado 
      15      15 
  control  tratado 
-10.16284 12.33554 
+10.10848 12.16152 
  control  tratado 
-10.03068 12.24146 </code></pre>
+10.14862 12.25738 </code></pre>
 </div>
 </div></div>
 </section>
@@ -350,13 +350,13 @@ control tratado
     Welch Two Sample t-test
 
 data:  x and y
-t = 1.1753, df = 34.718, p-value = 0.2479
+t = -1.0989, df = 32.52, p-value = 0.2799
 alternative hypothesis: true difference in means is not equal to 0
 95 percent confidence interval:
- -0.5114271  1.9167866
+ -2.1048285  0.6290467
 sample estimates:
 mean of x mean of y 
- 5.275337  4.572658 </code></pre>
+ 5.152970  5.890861 </code></pre>
 </div>
 </div></div>
 </section>
@@ -376,25 +376,25 @@ mean of x mean of y
     One Sample t-test
 
 data:  x
-t = 24.048, df = 29, p-value &lt; 2.2e-16
+t = 30.403, df = 29, p-value &lt; 2.2e-16
 alternative hypothesis: true mean is not equal to 0
 95 percent confidence interval:
- 4.335674 5.141696
+ 4.958310 5.673511
 sample estimates:
 mean of x 
- 4.738685 
+ 5.315911 
 
 
     One Sample t-test
 
 data:  x
-t = -1.3261, df = 29, p-value = 0.1951
+t = 1.8068, df = 29, p-value = 0.08118
 alternative hypothesis: true mean is not equal to 5
 95 percent confidence interval:
- 4.335674 5.141696
+ 4.958310 5.673511
 sample estimates:
 mean of x 
- 4.738685 </code></pre>
+ 5.315911 </code></pre>
 </div>
 </div></div>
 </section>
@@ -422,25 +422,25 @@ mean of x
     Welch Two Sample t-test
 
 data:  x and y
-t = -1.3537, df = 56.202, p-value = 0.9094
+t = -3.5004, df = 55.338, p-value = 0.9995
 alternative hypothesis: true difference in means is greater than 0
 95 percent confidence interval:
- -0.9064863        Inf
+ -1.299179       Inf
 sample estimates:
 mean of x mean of y 
- 5.350530  5.756033 
+ 5.118276  5.997347 
 
 
     Welch Two Sample t-test
 
 data:  x and y
-t = -1.3537, df = 56.202, p-value = 0.09063
+t = -3.5004, df = 55.338, p-value = 0.0004628
 alternative hypothesis: true difference in means is less than 0
 95 percent confidence interval:
-       -Inf 0.09547993
+       -Inf -0.4589641
 sample estimates:
 mean of x mean of y 
- 5.350530  5.756033 </code></pre>
+ 5.118276  5.997347 </code></pre>
 </div>
 </div></div>
 </section>
@@ -459,13 +459,13 @@ mean of x mean of y
     Paired t-test
 
 data:  x and y
-t = -3.5622, df = 29, p-value = 0.001294
+t = -5.9571, df = 29, p-value = 1.792e-06
 alternative hypothesis: true mean difference is not equal to 0
 95 percent confidence interval:
- -1.6958466 -0.4587782
+ -1.529854 -0.747853
 sample estimates:
 mean difference 
-      -1.077312 </code></pre>
+      -1.138853 </code></pre>
 </div>
 </div></div>
 </section>
@@ -486,25 +486,25 @@ mean difference
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>List of 10
- $ statistic  : Named num -3.71
+ $ statistic  : Named num 0.31
   ..- attr(*, "names")= chr "t"
- $ parameter  : Named num 49.7
+ $ parameter  : Named num 57.6
   ..- attr(*, "names")= chr "df"
- $ p.value    : num 0.000517
- $ conf.int   : num [1:2] -1.619 -0.482
+ $ p.value    : num 0.758
+ $ conf.int   : num [1:2] -0.483 0.66
   ..- attr(*, "conf.level")= num 0.95
- $ estimate   : Named num [1:2] 5.12 6.17
+ $ estimate   : Named num [1:2] 5.57 5.48
   ..- attr(*, "names")= chr [1:2] "mean of x" "mean of y"
  $ null.value : Named num 0
   ..- attr(*, "names")= chr "difference in means"
- $ stderr     : num 0.283
+ $ stderr     : num 0.285
  $ alternative: chr "two.sided"
  $ method     : chr "Welch Two Sample t-test"
  $ data.name  : chr "x and y"
  - attr(*, "class")= chr "htest"
-[1] 0.0005174157
-[1] -0.4823985
-[1] 0.0005174157</code></pre>
+[1] 0.7578574
+[1] 0.6596127
+[1] 0.7578574</code></pre>
 </div>
 </div></div>
 </section>
@@ -526,8 +526,8 @@ mean difference
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "control" "tratado"
-[1] 1
-[1] 1.469414e-08</code></pre>
+[1] 0.9999999
+[1] 6.965592e-08</code></pre>
 </div>
 </div></div>
 <div class="callout callout-warning callout-style-simple">
@@ -630,11 +630,21 @@ mean difference
 <li><code>shapiro.test(x)</code></li>
 <li><code>ks.test(x, y = c("pnorm", "pgamma", "pbinom"))</code></li>
 </ul></li>
-<li>Homocedasticidad
+<li>Homocedasticidad (varianzas iguales en los grupos)
 <ul>
 <li><code>var.test(x, y)</code></li>
 </ul></li>
 </ul>
+<div class="callout callout-note callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p><code>t.test()</code> aplica por defecto la <strong>corrección de Welch</strong> (<code>var.equal = FALSE</code>), que no exige varianzas iguales. Si <code>var.test()</code> no detecta diferencias, puedes usar <code>var.equal = TRUE</code>.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="con-muchos-datos-shapiro-casi-siempre-dice-no-normal" class="slide level2 smaller">
 <h2>Con muchos datos, Shapiro casi siempre dice “no normal”</h2>
@@ -656,7 +666,7 @@ mean difference
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 1.351125e-14</code></pre>
+<pre><code>[1] 8.686856e-10</code></pre>
 </div>
 </div></div>
 <div class="callout callout-note callout-style-simple">
@@ -688,19 +698,19 @@ mean difference
     Shapiro-Wilk normality test
 
 data:  diferencias
-W = 0.9427, p-value = 0.1075
+W = 0.96831, p-value = 0.4941
 
 
     Paired t-test
 
 data:  despues and antes
-t = 39.218, df = 29, p-value &lt; 2.2e-16
+t = 37.519, df = 29, p-value &lt; 2.2e-16
 alternative hypothesis: true mean difference is not equal to 0
 95 percent confidence interval:
- 19.43836 21.57733
+ 19.29892 21.52429
 sample estimates:
 mean difference 
-       20.50785 </code></pre>
+        20.4116 </code></pre>
 </div>
 </div></div>
 </section>
@@ -709,8 +719,14 @@ mean difference
 <div class="cell columns column-output-location">
 <div class="column">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
-<span id="cb22-2"><a></a></span>
-<span id="cb22-3"><a></a><span class="fu">wilcox.test</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb22-2"><a></a><span class="fu">wilcox.test</span>(x)</span>
+<span id="cb22-3"><a></a></span>
+<span id="cb22-4"><a></a><span class="co"># Más de dos grupos: Kruskal-Wallis</span></span>
+<span id="cb22-5"><a></a>medida <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rexp</span>(<span class="dv">10</span>), <span class="fu">rexp</span>(<span class="dv">10</span>) <span class="sc">+</span> <span class="dv">1</span>,</span>
+<span id="cb22-6"><a></a>            <span class="fu">rexp</span>(<span class="dv">10</span>) <span class="sc">+</span> <span class="dv">2</span>)</span>
+<span id="cb22-7"><a></a>grupo <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>),</span>
+<span id="cb22-8"><a></a>             <span class="at">each =</span> <span class="dv">10</span>)</span>
+<span id="cb22-9"><a></a><span class="fu">kruskal.test</span>(medida <span class="sc">~</span> grupo)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -718,7 +734,13 @@ mean difference
 
 data:  x
 V = 465, p-value = 1.863e-09
-alternative hypothesis: true location is not equal to 0</code></pre>
+alternative hypothesis: true location is not equal to 0
+
+
+    Kruskal-Wallis rank sum test
+
+data:  medida by grupo
+Kruskal-Wallis chi-squared = 15.657, df = 2, p-value = 0.0003983</code></pre>
 </div>
 </div></div>
 </section>
@@ -738,7 +760,7 @@ alternative hypothesis: true location is not equal to 0</code></pre>
     Wilcoxon signed rank exact test
 
 data:  x and y
-V = 56, p-value = 1
+V = 53, p-value = 1
 alternative hypothesis: true location shift is greater than 0</code></pre>
 </div>
 </div></div>
@@ -774,11 +796,11 @@ alternative hypothesis: true location shift is greater than 0</code></pre>
    aov(formula = medidas ~ grupos, data = data)
 
 Terms:
-                   grupos Residuals
-Sum of Squares   94.92112 107.92092
-Deg. of Freedom         2        27
+                  grupos Residuals
+Sum of Squares  109.0953  106.6718
+Deg. of Freedom        2        27
 
-Residual standard error: 1.999268
+Residual standard error: 1.987664
 Estimated effects may be unbalanced</code></pre>
 </div>
 </div></div>
@@ -803,9 +825,9 @@ Estimated effects may be unbalanced</code></pre>
 <span id="cb28-3"><a></a><span class="fu">summary</span>(aov.test)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>            Df Sum Sq Mean Sq F value Pr(&gt;F)    
-grupos       2  94.92   47.46   11.87  2e-04 ***
-Residuals   27 107.92    4.00                   
+<pre><code>            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+grupos       2  109.1   54.55   13.81 7.41e-05 ***
+Residuals   27  106.7    3.95                     
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -838,9 +860,9 @@ Fit: aov(formula = medidas ~ grupos, data = data)
 
 $grupos
                   diff        lwr        upr     p adj
-second-first -4.348271 -6.5651172 -2.1314241 0.0001267
-third-first  -1.934188 -4.1510350  0.2826581 0.0960583
-third-second  2.414082  0.1972357  4.6309287 0.0307512</code></pre>
+second-first -4.671085 -6.8750652 -2.4671053 0.0000446
+third-first  -2.331192 -4.5351716 -0.1272117 0.0365715
+third-second  2.339894  0.1359136  4.5438736 0.0357847</code></pre>
 </div>
 </div></div>
 <div class="callout callout-warning callout-style-simple">
@@ -875,19 +897,19 @@ third-second  2.414082  0.1972357  4.6309287 0.0307512</code></pre>
 <span id="cb32-6"><a></a><span class="fu">cor.test</span>(x, y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -0.4397345
-[1] -0.4196998
+<pre><code>[1] -0.6706651
+[1] -0.6384615
 
     Pearson's product-moment correlation
 
 data:  x and y
-t = -3.0182, df = 38, p-value = 0.004523
+t = -5.5736, df = 38, p-value = 2.189e-06
 alternative hypothesis: true correlation is not equal to 0
 95 percent confidence interval:
- -0.6607354 -0.1485776
+ -0.8124406 -0.4540060
 sample estimates:
        cor 
--0.4397345 </code></pre>
+-0.6706651 </code></pre>
 </div>
 </div></div>
 <div class="callout callout-warning callout-style-simple">
@@ -915,6 +937,7 @@ sample estimates:
 <li><strong>Sentido y magnitud</strong>: no basta con “hay diferencias”
 <ul>
 <li>Qué grupo tiene más, y cuánto (medias, medianas o diferencia)</li>
+<li>El <strong>intervalo de confianza</strong> del 95 % de la diferencia: <code>test$conf.int</code></li>
 </ul></li>
 </ul>
 </section>
