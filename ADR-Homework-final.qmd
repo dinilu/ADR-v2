@@ -41,3 +41,7 @@ Elige **una** de estas opciones:
 ## Cómo se valora
 
 Se aplica la [rúbrica de los homeworks](normas.qmd#rubrica), con especial peso en la **pregunta** (clara y respondible con los datos), la **justificación del test** y el **párrafo de resultados**. Una pregunta sencilla bien respondida vale más que un análisis complicado que no sabes explicar.
+
+::: {.nav-paginas}
+[← Homeworks del tema 4](ADR-4-Homeworks.qmd) [Cuestionario final →](cuestionario.qmd)
+:::

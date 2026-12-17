@@ -169,3 +169,7 @@ La función `ifelse(test, yes, no)` comprueba una condición (`test`) y si se cu
 
 La función `write.csv(x, file)` te permitirá guardar el objeto `x` con el nombre especificado en `file`. Al tratarse de un nombre de fichero se especifica entre comillas `file = "fichero.csv"`.
 :::
+
+::: {.nav-paginas}
+[← Presentación del tema 1](ADR-1_Intro.qmd) [Homeworks del tema 1 →](ADR-1-Homeworks.qmd)
+:::

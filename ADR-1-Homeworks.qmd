@@ -59,3 +59,7 @@ Escribí un script que analiza los ficheros `Test Presences.csv` y `Test Traits.
 > Guarda la versión completa de tu script (con las partes 1 y 2) y súbelo a Moodle!
 
 > Usa el foro de dudas de Moodle, envíame un correo electrónico o habla conmigo en cualquier momento antes de la siguiente clase si tienes problemas.
+
+::: {.nav-paginas}
+[← Ejercicios del tema 1](ADR-1-Ejercicios.qmd) [Presentación del tema 2 →](ADR-2-Packages_plot.qmd){target="_blank"}
+:::

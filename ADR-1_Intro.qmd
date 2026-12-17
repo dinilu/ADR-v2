@@ -4,8 +4,12 @@ subtitle: "Análisis de datos con R"
 author: "Diego Nieto Lugilde"
 institute: "Máster Universitario en Gestión Ambiental y Biodiversidad. Universidad de Córdoba (España)"
 slide-number: true
+title-slide-attributes:
+  data-background-image: img/portadas/t1.png
+  data-background-size: cover
 format:
   revealjs:
+    theme: [default, estilos/uco-slides.scss]
     logo: img/R-logo.png
     footer: "[Análisis de datos con R](https://dnietolugilde.com/ADR-v2)"
     scrollable: true
@@ -14,34 +18,51 @@ lightbox: auto
 editor: source
 ---
 
-# El plan del curso...
+# El plan del curso... {background-color="#1B1449"}
 
-## {.smaller}
+## Qué veremos en cada tema {.indice}
 
-* Tema 1: Introducción a R
-  + Funciones y objetos
-  + Vectores, matrices y *data frames*
-  + Sesión, proyectos y directorio de trabajo
-  + Leer y escribir ficheros de datos
-* Tema 2: Paquetes, gráficos y estadística descriptiva
-  + Instalar y usar paquetes (CRAN y GitHub)
-  + Gráficos con R base: personalizar, añadir elementos y guardar
-  + Estadística descriptiva y correlación
-* Tema 3: Contraste de hipótesis
-  + ¿Qué es un contraste? Hipótesis nula y valor p
-  + t de Student y ANOVA
-  + Paramétricos vs no paramétricos
-* Tema 4: Tidyverse
-  + Datos ordenados (`tidyr`)
-  + Manipular datos (`dplyr`)
-  + Gráficos con `ggplot2`
+:::: {.columns}
+::: {.column width="50%"}
+**Tema 1: Introducción a R**
 
-# RStudio
+* Funciones, objetos y tipos de datos (también `NA`)
+* Vectores, matrices y *data frames*: crear, extraer y filtrar
+* Proyectos, sesión y directorio de trabajo
+* Leer, explorar y escribir ficheros de datos
+* Entender los mensajes de error
+
+**Tema 2: Paquetes, gráficos y estadística descriptiva**
+
+* Instalar y usar paquetes de CRAN (leer Excel)
+* Gráficos con R base: histogramas, barras, cajas y puntos
+* Personalizar, añadir texto y leyendas, y guardar
+* Estadística descriptiva por grupos y correlación
+:::
+
+::: {.column width="50%"}
+**Tema 3: Contraste de hipótesis**
+
+* ¿Qué es un contraste? Hipótesis nula, valor p y α
+* t de Student: una muestra, dos muestras y pareada
+* Paramétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)
+* ANOVA y test de Tukey
+* Cómo informar de un resultado (también de una correlación)
+
+**Tema 4: Tidyverse**
+
+* Datos ordenados (`tibble`, `tidyr`)
+* Manipular datos (`dplyr`)
+* Gráficos con `ggplot2`
+:::
+::::
+
+# RStudio {background-color="#1B1449"}
 
 Interfaz gráfica
 
 
-# R
+# R {background-color="#1B1449"}
 
 La línea de comandos
   
@@ -132,7 +153,7 @@ Estas tres líneas hacen lo mismo
 :::
 
 
-# ¿Qué información puede contener un objeto?
+# ¿Qué información puede contener un objeto? {background-color="#1B1449"}
 
 ## Números de cualquier tipo
 
@@ -319,7 +340,7 @@ Las opciones también se separan por comas. Los objetos y opciones que acepta un
 help(mean)
 ```
 
-# ¿Qué forma tienen los objetos?
+# ¿Qué forma tienen los objetos? {background-color="#1B1449"}
 
 ## Los objetos pueden tener muchos datos organizados en dimensiones
 
@@ -428,13 +449,14 @@ nombres[i]
 ```
 
 
-# Vamos a probar cosas
+## Vamos a practicar {.practica background-color="#F2B705"}
 
-* Ejercicios de clase: [Parte 1. Trabajando con vectores](ADR-1-Ejercicios.qmd#parte-1){target="_blank"}
-* Tiempo: 20 minutos
+Ejercicios de clase: [Parte 1. Trabajando con vectores](ADR-1-Ejercicios.qmd#parte-1){target="_blank"}
+
+[⏱ 20 minutos]{.tiempo}
 
 
-# Matrices y *data frames*
+# Matrices y *data frames* {background-color="#1B1449"}
 
 ## Matrices
 
@@ -506,10 +528,11 @@ df <- data.frame(
   + `rownames(Data)`, `colnames(Data)`
   
   
-# ¿Probamos cosas?
+## Vamos a practicar {.practica background-color="#F2B705"}
 
-* Ejercicios de clase: [Parte 2. Trabajando con matrices y data frames](ADR-1-Ejercicios.qmd#parte-2){target="_blank"}
-* Tiempo: 15 minutos
+Ejercicios de clase: [Parte 2. Trabajando con matrices y data frames](ADR-1-Ejercicios.qmd#parte-2){target="_blank"}
+
+[⏱ 15 minutos]{.tiempo}
 
 
 ## Archivos, objetos y proyectos
@@ -675,10 +698,11 @@ Si usas IA, pégale el error y tu código y pídele que te **explique la causa**
 > No se manejan desde la consola de R, si no desde la interfaz de Rstudio.
 
 
-## Seguimos practicando
+## Vamos a practicar {.practica background-color="#F2B705"}
 
-* Ejercicios de clase: [Parte 3. Usando ficheros de datos](ADR-1-Ejercicios.qmd#parte-3){target="_blank"}
-* Tiempo: 25 minutos
+Ejercicios de clase: [Parte 3. Usando ficheros de datos](ADR-1-Ejercicios.qmd#parte-3){target="_blank"}
+
+[⏱ 25 minutos]{.tiempo}
 
 ## Ejercicios de casa (Homeworks)	
 

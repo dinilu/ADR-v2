@@ -91,3 +91,7 @@ El color de relleno de las barras se indica dentro de `aes()` con `fill = Acer`.
 **3. *(Ampliación)* Guarda la figura del ejercicio 2 en la carpeta `figuras/` de tu proyecto con `ggsave()`.**
 
 > ¿Qué diferencias ves entre dibujar con `ggplot2` y con las funciones de R base que usaste en los temas 2 y 3?
+
+::: {.nav-paginas}
+[← Presentación del tema 4](ADR-4-Tidyverse.qmd) [Homeworks del tema 4 →](ADR-4-Homeworks.qmd)
+:::

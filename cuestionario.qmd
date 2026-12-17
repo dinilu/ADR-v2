@@ -128,3 +128,7 @@ t.test(pH ~ acer, data = parcelas, alternative = "greater")
 
 Con una fórmula, `alternative = "greater"` comprueba si el **primer nivel** del factor tiene una media mayor que el segundo. Los niveles se ordenan alfabéticamente (`"con"` va antes que `"sin"`), así que este test comprueba si el pH es **mayor en las parcelas con Acer** que en las parcelas sin él. Si se quisiera la hipótesis contraria, habría que usar `alternative = "less"`.
 :::
+
+::: {.nav-paginas}
+[← Homework final](ADR-Homework-final.qmd) [Inicio →](index.qmd)
+:::

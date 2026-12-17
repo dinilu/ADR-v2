@@ -4,8 +4,12 @@ subtitle: "Análisis de datos con R"
 author: "Diego Nieto Lugilde"
 institute: "Máster Universitario en Gestión Ambiental y Biodiversidad. Universidad de Córdoba (España)"
 slide-number: true
+title-slide-attributes:
+  data-background-image: img/portadas/t4.png
+  data-background-size: cover
 format:
   revealjs:
+    theme: [default, estilos/uco-slides.scss]
     logo: img/R-logo.png
     footer: "[Análisis de datos con R](https://dnietolugilde.com/ADR-v2)"
     scrollable: true
@@ -14,27 +18,44 @@ lightbox: auto
 editor: source
 ---
 
-## {.smaller}
+## Qué veremos en cada tema {.indice}
 
-* Tema 1: Introducción a R
-  + Funciones y objetos
-  + Vectores, matrices y *data frames*
-  + Sesión, proyectos y directorio de trabajo
-  + Leer y escribir ficheros de datos
-* Tema 2: Paquetes, gráficos y estadística descriptiva
-  + Instalar y usar paquetes (CRAN y GitHub)
-  + Gráficos con R base: personalizar, añadir elementos y guardar
-  + Estadística descriptiva y correlación
-* Tema 3: Contraste de hipótesis
-  + ¿Qué es un contraste? Hipótesis nula y valor p
-  + t de Student y ANOVA
-  + Paramétricos vs no paramétricos
-* Tema 4: Tidyverse
-  + Datos ordenados (`tidyr`)
-  + Manipular datos (`dplyr`)
-  + Gráficos con `ggplot2`
+:::: {.columns}
+::: {.column width="50%"}
+**Tema 1: Introducción a R**
 
-# Tidyverse
+* Funciones, objetos y tipos de datos (también `NA`)
+* Vectores, matrices y *data frames*: crear, extraer y filtrar
+* Proyectos, sesión y directorio de trabajo
+* Leer, explorar y escribir ficheros de datos
+* Entender los mensajes de error
+
+**Tema 2: Paquetes, gráficos y estadística descriptiva**
+
+* Instalar y usar paquetes de CRAN (leer Excel)
+* Gráficos con R base: histogramas, barras, cajas y puntos
+* Personalizar, añadir texto y leyendas, y guardar
+* Estadística descriptiva por grupos y correlación
+:::
+
+::: {.column width="50%"}
+**Tema 3: Contraste de hipótesis**
+
+* ¿Qué es un contraste? Hipótesis nula, valor p y α
+* t de Student: una muestra, dos muestras y pareada
+* Paramétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)
+* ANOVA y test de Tukey
+* Cómo informar de un resultado (también de una correlación)
+
+**Tema 4: Tidyverse**
+
+* Datos ordenados (`tibble`, `tidyr`)
+* Manipular datos (`dplyr`)
+* Gráficos con `ggplot2`
+:::
+::::
+
+# Tidyverse {background-color="#1B1449"}
 
 
 ## ¿Qué es Tidyverse?
@@ -160,10 +181,11 @@ separate(table3,
 ```
 
 
-## Vamos a practicar
+## Vamos a practicar {.practica background-color="#F2B705"}
 
-* Ejercicios de clase: [Parte 1. Datos ordenados con `tidyr`](ADR-4-Ejercicios.qmd#parte-1){target="_blank"}
-* Tiempo: 15 minutos
+Ejercicios de clase: [Parte 1. Datos ordenados con `tidyr`](ADR-4-Ejercicios.qmd#parte-1){target="_blank"}
+
+[⏱ 15 minutos]{.tiempo}
 
 
 ## Paquete `dplyr`
@@ -318,10 +340,11 @@ maple |>
 > Compáralo con lo que harías en R base: `tapply()`, corchetes y varios objetos intermedios.
 
 
-## Vamos a practicar
+## Vamos a practicar {.practica background-color="#F2B705"}
 
-* Ejercicios de clase: [Parte 2. Manipular datos con `dplyr`](ADR-4-Ejercicios.qmd#parte-2){target="_blank"}
-* Tiempo: 15 minutos
+Ejercicios de clase: [Parte 2. Manipular datos con `dplyr`](ADR-4-Ejercicios.qmd#parte-2){target="_blank"}
+
+[⏱ 15 minutos]{.tiempo}
 
 
 ## El paquete `ggplot`
@@ -398,10 +421,11 @@ g
 ```
 
 
-## Vamos a practicar
+## Vamos a practicar {.practica background-color="#F2B705"}
 
-* Ejercicios de clase: [Parte 3. Gráficos con `ggplot2`](ADR-4-Ejercicios.qmd#parte-3){target="_blank"}
-* Tiempo: 15 minutos
+Ejercicios de clase: [Parte 3. Gráficos con `ggplot2`](ADR-4-Ejercicios.qmd#parte-3){target="_blank"}
+
+[⏱ 15 minutos]{.tiempo}
 
 
 ## Cheatsheets 

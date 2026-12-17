@@ -154,3 +154,7 @@ b. Prueba a ejecutar la función `summary()` directamente sobre el `data.frame` 
 
 
 **5. Calcula la correlación entre la riqueza de mamíferos (`Mammal`) y la temperatura media anual (`bio_1`), y dibuja el gráfico de dispersión de las dos variables. ¿La relación es positiva o negativa? ¿Te parece fuerte o débil?**
+
+::: {.nav-paginas}
+[← Presentación del tema 2](ADR-2-Packages_plot.qmd) [Homeworks del tema 2 →](ADR-2-Homeworks.qmd)
+:::

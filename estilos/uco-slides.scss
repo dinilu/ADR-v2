@@ -1,0 +1,50 @@
+/*-- scss:defaults --*/
+$uco-azul: #1B1449;
+$uco-granate: #A3132A;
+$uco-oro: #F2B705;
+$font-family-sans-serif: "Source Sans Pro", Helvetica, Arial, sans-serif;
+$presentation-heading-font: Montserrat, "Source Sans Pro", Helvetica, sans-serif;
+$presentation-heading-color: $uco-azul;
+$presentation-heading-font-weight: 700;
+$link-color: $uco-granate;
+$code-color: $uco-granate;
+$presentation-h1-font-size: 2.2em;
+
+/*-- scss:rules --*/
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap');
+
+.reveal h2 { border-bottom: 3px solid $uco-oro; padding-bottom: .15em; display: inline-block; }
+
+/* Portada */
+#title-slide { text-align: left; max-width: 58%; }
+#title-slide .quarto-title-affiliation { font-size: .7em; }
+#title-slide .title { color: #fff; font-size: 2em; }
+#title-slide .subtitle { color: $uco-oro; font-weight: 600; }
+#title-slide .quarto-title-authors, #title-slide .quarto-title-author-name,
+#title-slide .quarto-title-affiliation, #title-slide .date { color: #fff; opacity: .9; }
+#title-slide .quarto-title-author { text-align: left; padding-left: 0; }
+
+/* Separadores de sección (fondo azul UCO) */
+.reveal .slides section.has-dark-background h1 { color: #fff; }
+.reveal .slides section.has-dark-background h1::after {
+  content: ""; display: block; width: 3em; height: .12em; background: $uco-oro; margin: .35em 0 0;
+}
+.reveal .slides section.has-dark-background, .reveal .slides section.has-dark-background p,
+.reveal .slides section.has-dark-background li { color: #fff; }
+.reveal .slides section.has-dark-background a { color: $uco-oro; }
+
+/* Vamos a practicar */
+.reveal .practica h2 { color: $uco-azul; border-bottom-color: $uco-granate; font-size: 1.8em; }
+.reveal .practica h2::before { content: "💻 "; }
+.reveal .practica p, .reveal .practica li { color: $uco-azul; }
+.reveal .practica a { color: $uco-granate; font-weight: 600; }
+.reveal .practica .tiempo {
+  display: inline-block; background: $uco-azul; color: #fff; font-weight: 700; font-size: 1.4em;
+  border-radius: 999px; padding: .15em .9em; margin-top: .4em;
+}
+
+/* Índice del curso */
+.reveal .indice { font-size: .62em; }
+.reveal .indice ul { margin-top: .2em; }
+.reveal .indice p { margin: .5em 0 .1em; color: #1B1449; }
+.reveal.has-dark-background .footer a, .reveal.has-dark-background .footer p { color: $uco-oro !important; }

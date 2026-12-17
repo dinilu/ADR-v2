@@ -99,3 +99,7 @@ c. *(Ampliación)* Haz lo mismo con el resto de parejas de variables.
 
 Hay datos ausentes (`NA`) en `penguins`. Mira la ayuda de `cor()` (argumento `use`) para calcular las correlaciones sin ellos. Para añadir texto a un gráfico existente usa `text(x, y, labels)` o `legend()`.
 :::
+
+::: {.nav-paginas}
+[← Presentación del tema 3](ADR-3-Descriptive_hypothesis.qmd) [Homeworks del tema 3 →](ADR-3-Homeworks.qmd)
+:::

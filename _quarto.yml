@@ -2,29 +2,80 @@ project:
   type: website
 
 website:
+  favicon: img/UCO-logo.png
   navbar:
     logo: img/UCO-logo.png
     logo-alt: "UCO"
     logo-href: https://www.uco.es
     left:
-      - href: https://www.uco.es/idep/master-gestion-ambiental-y-biodiversidad
-        text: MUGAB
       - href: index.qmd
         text: Inicio
+      - text: Temas
+        menu:
+          - text: "Tema 1 · Introducción a R"
+          - href: ADR-1_Intro.qmd
+            text: "Presentación"
+          - href: ADR-1-Ejercicios.qmd
+            text: "Ejercicios de clase"
+          - href: ADR-1-Homeworks.qmd
+            text: "Homeworks"
+          - text: "---"
+          - text: "Tema 2 · Paquetes, gráficos y descriptiva"
+          - href: ADR-2-Packages_plot.qmd
+            text: "Presentación"
+          - href: ADR-2-Ejercicios.qmd
+            text: "Ejercicios de clase"
+          - href: ADR-2-Homeworks.qmd
+            text: "Homeworks"
+          - text: "---"
+          - text: "Tema 3 · Contraste de hipótesis"
+          - href: ADR-3-Descriptive_hypothesis.qmd
+            text: "Presentación"
+          - href: ADR-3-Ejercicios.qmd
+            text: "Ejercicios de clase"
+          - href: ADR-3-Homeworks.qmd
+            text: "Homeworks"
+          - text: "---"
+          - text: "Tema 4 · Tidyverse"
+          - href: ADR-4-Tidyverse.qmd
+            text: "Presentación"
+          - href: ADR-4-Ejercicios.qmd
+            text: "Ejercicios de clase"
+          - href: ADR-4-Homeworks.qmd
+            text: "Homeworks"
+          - text: "---"
+          - href: cuestionario.qmd
+            text: "Cuestionario final (ejemplos)"
+          - href: ADR-Homework-final.qmd
+            text: "Homework final"
       - href: normas.qmd
         text: Normas
       - href: datos.qmd
         text: Datos
+    right:
+      - href: https://www.uco.es/idep/master-gestion-ambiental-y-biodiversidad
+        text: MUGAB
       - href: https://dnietolugilde.com
         text: Profesor
-  page-footer: "[Análisis de datos con R](https://dnietolugilde.com/ADR-v2)"
+      - icon: github
+        href: https://github.com/dinilu/ADR-v2
+        aria-label: Código en GitHub
+  page-footer:
+    left: "© Diego Nieto Lugilde · Universidad de Córdoba"
+    center: "[Análisis de datos con R](https://dnietolugilde.com/ADR-v2) · Máster en Gestión Ambiental y Biodiversidad"
+    right: "Materiales con licencia [GPL-3.0](https://github.com/dinilu/ADR-v2/blob/main/LICENSE)"
 
 format:
   html:
-    theme: flatly
+    theme:
+      light: [flatly, estilos/uco.scss]
+      dark: [darkly, estilos/uco-dark.scss]
     css: styles.css
     toc: true
     lang: es
-    
+
+filters:
+  - estilos/ejercicios.lua
+
 execute:
   freeze: auto

@@ -82,3 +82,7 @@ Comprueba los nombres de las columnas con `names(traits)`, cuenta las barras de 
 > Guarda la versión completa de tu script, limpialo y asegúrate de que se ejecuta correctamente de principio a fin. Cuando lo tengas listo, súbelo a Moodle!
 
 > Usa el foro de dudas de Moodle, envíame un correo electrónico o habla conmigo en cualquier momento antes de la siguiente clase si tienes problemas.
+
+::: {.nav-paginas}
+[← Ejercicios del tema 2](ADR-2-Ejercicios.qmd) [Presentación del tema 3 →](ADR-3-Descriptive_hypothesis.qmd){target="_blank"}
+:::

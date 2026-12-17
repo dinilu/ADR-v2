@@ -1,0 +1,55 @@
+/*-- scss:defaults --*/
+$uco-azul: #1B1449;
+$uco-granate: #A3132A;
+$uco-oro: #F2B705;
+$body-bg: #15122b;
+$body-color: #e6e4f0;
+$primary: #8f88d6;
+$link-color: #f2c94c;
+$warning: $uco-oro;
+$danger: #e0566c;
+$navbar-bg: #0f0c24;
+$navbar-fg: #ffffff;
+$navbar-hl: $uco-oro;
+$footer-bg: #0f0c24;
+$headings-color: #ffffff;
+$code-color: #ffb3c0;
+$font-family-sans-serif: "Source Sans 3", "Source Sans Pro", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$headings-font-family: "Montserrat", "Source Sans 3", Arial, sans-serif;
+$headings-font-weight: 700;
+
+/*-- scss:rules --*/
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap');
+.navbar { border-bottom: 4px solid $uco-oro; }
+.navbar-logo { background: #fff; border-radius: 4px; padding: 2px; }
+h1, .h1 { border-bottom: 3px solid $uco-oro; padding-bottom: .2em; }
+#title-block-header .title { border-bottom: none; }
+#title-block-header .subtitle { color: #f2a0ae; }
+.portada-hero { background: $uco-azul; color: #fff; border-radius: 12px; padding: 2.2rem 2rem; margin-bottom: 1.5rem;
+  h2, p { color: #fff; border: none; margin: 0; } h2 { font-size: 1.9rem; } p { opacity: .9; margin-top: .4rem; max-width: 34rem; } }
+.sesion-card { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; overflow: hidden; height: 100%; display: flex; flex-direction: column; background: #1d1940;
+  .sesion-img { height: 110px; background-size: cover; background-position: right center; background-color: $uco-azul; position: relative; }
+  .sesion-num { position: absolute; left: 1rem; bottom: .6rem; color: #fff; font-family: $headings-font-family; font-weight: 700; font-size: 1.05rem; }
+  .sesion-num .bi { color: $uco-oro; margin-right: .35rem; }
+  .sesion-body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; flex: 1; }
+  h3 { margin: 0 0 .35rem; font-size: 1.2rem; border: none; } p { margin-bottom: .8rem; font-size: .95rem; }
+  .sesion-botones { margin-top: auto; } .sesion-botones p { margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; } }
+.btn-uco { background: $uco-oro; color: $uco-azul !important; border: none; text-decoration: none; }
+.btn-uco-outline { border: 1px solid $uco-oro; color: $uco-oro !important; background: transparent; text-decoration: none; }
+.btn-uco-outline:hover { background: $uco-oro; color: $uco-azul !important; }
+.extra-card { border-left: 5px solid #e0566c; }
+.ejercicio { border: 1px solid rgba(255,255,255,.12); border-left: 5px solid #8f88d6; border-radius: 8px; padding: .9rem 1.1rem .3rem; margin: 1rem 0 1.3rem; background: rgba(255,255,255,.03); }
+.ejercicio.ampliacion { border-left-color: $uco-oro; }
+.badge-ampliacion { display: inline-block; background: $uco-oro; color: $uco-azul; font-size: .75em; font-weight: 700; border-radius: 999px; padding: .1em .65em; vertical-align: .12em; font-style: normal; }
+.badge-tiempo { display: inline-block; background: #2b2560; color: #fff; font-size: .85rem; font-weight: 600; border-radius: 999px; padding: .2em .9em; margin-bottom: .6rem; }
+.badge-tiempo .bi { margin-right: .35rem; color: $uco-oro; }
+a.btn-descarga { display: inline-block; border: 1px solid $uco-oro; color: $uco-oro; border-radius: 6px; padding: .05em .6em; text-decoration: none; font-weight: 600; white-space: nowrap; }
+a.btn-descarga::before { content: "\F30A"; font-family: "bootstrap-icons"; margin-right: .3em; font-weight: normal; }
+a.btn-descarga:hover { background: $uco-oro; color: $uco-azul; }
+.nav-paginas { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.15); }
+.nav-paginas p { margin: 0; display: flex; justify-content: space-between; width: 100%; gap: 1rem; flex-wrap: wrap; }
+.nav-paginas a { text-decoration: none; font-weight: 600; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: .5rem .9rem; }
+.hero-titulo { display: block; font-family: $headings-font-family; font-weight: 700; font-size: 1.8rem; color: #fff; }
+.portada-hero .btn { margin-right: .4rem; }
+.portada-hero .btn-outline-light { color: #fff !important; border-color: rgba(255,255,255,.75); }
+p code, li code, td code { background: rgba(255,255,255,.08) !important; color: #ffb3c0 !important; }

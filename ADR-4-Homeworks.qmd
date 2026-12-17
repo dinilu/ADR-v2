@@ -63,3 +63,7 @@ En este homework vas a rehacer con *tidyverse* un análisis que ya hiciste en R 
 **2. Debajo, explica con tus palabras qué hace cada línea del código traducido. Ejecuta las dos versiones y comprueba que dan el mismo resultado; si no es así, explica por qué.**
 
 > ¿Qué versión te resulta más fácil de leer? ¿Cuál preferirías usar en tu TFM? Razona tu respuesta.
+
+::: {.nav-paginas}
+[← Ejercicios del tema 4](ADR-4-Ejercicios.qmd) [Homework final →](ADR-Homework-final.qmd)
+:::

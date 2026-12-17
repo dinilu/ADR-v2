@@ -4,8 +4,12 @@ subtitle: "Análisis de datos con R"
 author: "Diego Nieto Lugilde"
 institute: "Máster Universitario en Gestión Ambiental y Biodiversidad. Universidad de Córdoba (España)"
 slide-number: true
+title-slide-attributes:
+  data-background-image: img/portadas/t2.png
+  data-background-size: cover
 format:
   revealjs:
+    theme: [default, estilos/uco-slides.scss]
     logo: img/R-logo.png
     footer: "[Análisis de datos con R](https://dnietolugilde.com/ADR-v2)"
     scrollable: true
@@ -14,27 +18,44 @@ lightbox: auto
 editor: source
 ---
 
-## {.smaller}
+## Qué veremos en cada tema {.indice}
 
-* Tema 1: Introducción a R
-  + Funciones y objetos
-  + Vectores, matrices y *data frames*
-  + Sesión, proyectos y directorio de trabajo
-  + Leer y escribir ficheros de datos
-* Tema 2: Paquetes, gráficos y estadística descriptiva
-  + Instalar y usar paquetes (CRAN y GitHub)
-  + Gráficos con R base: personalizar, añadir elementos y guardar
-  + Estadística descriptiva y correlación
-* Tema 3: Contraste de hipótesis
-  + ¿Qué es un contraste? Hipótesis nula y valor p
-  + t de Student y ANOVA
-  + Paramétricos vs no paramétricos
-* Tema 4: Tidyverse
-  + Datos ordenados (`tidyr`)
-  + Manipular datos (`dplyr`)
-  + Gráficos con `ggplot2`
+:::: {.columns}
+::: {.column width="50%"}
+**Tema 1: Introducción a R**
 
-# Paquetes en R
+* Funciones, objetos y tipos de datos (también `NA`)
+* Vectores, matrices y *data frames*: crear, extraer y filtrar
+* Proyectos, sesión y directorio de trabajo
+* Leer, explorar y escribir ficheros de datos
+* Entender los mensajes de error
+
+**Tema 2: Paquetes, gráficos y estadística descriptiva**
+
+* Instalar y usar paquetes de CRAN (leer Excel)
+* Gráficos con R base: histogramas, barras, cajas y puntos
+* Personalizar, añadir texto y leyendas, y guardar
+* Estadística descriptiva por grupos y correlación
+:::
+
+::: {.column width="50%"}
+**Tema 3: Contraste de hipótesis**
+
+* ¿Qué es un contraste? Hipótesis nula, valor p y α
+* t de Student: una muestra, dos muestras y pareada
+* Paramétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)
+* ANOVA y test de Tukey
+* Cómo informar de un resultado (también de una correlación)
+
+**Tema 4: Tidyverse**
+
+* Datos ordenados (`tibble`, `tidyr`)
+* Manipular datos (`dplyr`)
+* Gráficos con `ggplot2`
+:::
+::::
+
+# Paquetes en R {background-color="#1B1449"}
 
 ## ¿Qué son los paquetes en R?
 
@@ -107,13 +128,14 @@ Sí. Hay paquetes fuera de CRAN, en sitios como GitHub o GitLab (se instalan con
 ![](img/Tema2/GitHub.png)
 
 
-## Vamos a practicar
+## Vamos a practicar {.practica background-color="#F2B705"}
 
-* Ejercicios de clase: [Parte 1. Paquetes](ADR-2-Ejercicios.qmd#parte-1){target="_blank"}
-* Tiempo: 5 minutos
+Ejercicios de clase: [Parte 1. Paquetes](ADR-2-Ejercicios.qmd#parte-1){target="_blank"}
+
+[⏱ 5 minutos]{.tiempo}
 
 
-# Graficado
+# Graficado {background-color="#1B1449"}
 
 ## Generación de gráficos nuevos {.smaller}
 
@@ -127,7 +149,7 @@ plot(5, 1)
 ```
 
 
-# También con funciones specíficas para gráficos concretos...
+# También con funciones específicas para gráficos concretos... {background-color="#1B1449"}
 
 ## Histogramas 
 
@@ -189,10 +211,11 @@ boxplot(size ~ group, dat)
 ```
 
 
-## Vamos a practicar
+## Vamos a practicar {.practica background-color="#F2B705"}
 
-* Ejercicios de clase: [Parte 2. Gráficos básicos](ADR-2-Ejercicios.qmd#parte-2){target="_blank"}
-* Tiempo: 10 minutos
+Ejercicios de clase: [Parte 2. Gráficos básicos](ADR-2-Ejercicios.qmd#parte-2){target="_blank"}
+
+[⏱ 10 minutos]{.tiempo}
 
 
 ## Puedo pasarle múltiples valores y opciones
@@ -386,10 +409,11 @@ legend("bottomright",
 ```
 
 
-## Vamos a practicar
+## Vamos a practicar {.practica background-color="#F2B705"}
 
-* Ejercicios de clase: [Parte 3. Personalizar y añadir elementos](ADR-2-Ejercicios.qmd#parte-3){target="_blank"}
-* Tiempo: 20 minutos
+Ejercicios de clase: [Parte 3. Personalizar y añadir elementos](ADR-2-Ejercicios.qmd#parte-3){target="_blank"}
+
+[⏱ 20 minutos]{.tiempo}
 
 
 ## Guardando gráficos en el disco duro
@@ -409,10 +433,11 @@ dev.off()
 ```
 
 
-## Vamos a practicar
+## Vamos a practicar {.practica background-color="#F2B705"}
 
-* Ejercicios de clase: [Parte 4. Guardar gráficos](ADR-2-Ejercicios.qmd#parte-4){target="_blank"}
-* Tiempo: 5 minutos
+Ejercicios de clase: [Parte 4. Guardar gráficos](ADR-2-Ejercicios.qmd#parte-4){target="_blank"}
+
+[⏱ 5 minutos]{.tiempo}
 
 
 ## Algunos ejemplos de figuras
@@ -437,7 +462,7 @@ plot(x, y, pch = 16,
 ```
 
 
-# Estadística descriptiva
+# Estadística descriptiva {background-color="#1B1449"}
 
 ## Ya hemos visto algunas funciones en los ejercicios de la clase anterior
 
@@ -515,10 +540,11 @@ Un r negativo indica una relación **negativa**, no la ausencia de relación. Va
 :::
 
 
-## Vamos a practicar
+## Vamos a practicar {.practica background-color="#F2B705"}
 
-* Ejercicios de clase: [Parte 5. Estadística descriptiva y correlación](ADR-2-Ejercicios.qmd#parte-5){target="_blank"}
-* Tiempo: 15 minutos
+Ejercicios de clase: [Parte 5. Estadística descriptiva y correlación](ADR-2-Ejercicios.qmd#parte-5){target="_blank"}
+
+[⏱ 15 minutos]{.tiempo}
 
 
 

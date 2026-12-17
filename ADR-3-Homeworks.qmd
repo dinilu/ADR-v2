@@ -128,3 +128,7 @@ Con una fórmula (`variable ~ grupo`), `alternative = "greater"` compara el **pr
 
 
 > **Antes de la clase 4**: instala el paquete *tidyverse* desde la consola con `install.packages("tidyverse")`. Tarda varios minutos y en clase no hay tiempo para hacerlo.
+
+::: {.nav-paginas}
+[← Ejercicios del tema 3](ADR-3-Ejercicios.qmd) [Presentación del tema 4 →](ADR-4-Tidyverse.qmd){target="_blank"}
+:::
