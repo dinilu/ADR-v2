@@ -26,6 +26,8 @@ Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-ent
 
 ## Parte 1 - Realizando gráficas
 
+Los rasgos de `Test Traits.csv` están en **escala logarítmica** y no tienen unidades conocidas (mira el [diccionario de datos](datos.qmd)). En los ejes, en vez de unidades, indica la escala: por ejemplo, "Altura (escala log)".
+
 **1. Carga de nuevo la tabla de datos almacenada en el fichero "Test Traits.csv". Dibuja tres histogramas en los que se observe la distribución de frecuencias de los valores de altura de las especies (Height), masa foliar (Leaf.Mass) y superficie foliar específica (SLA). Asegúrate de que los tres histogramas tienen todos el mismo número de barras y su presentación es aceptable para su publicación en un documento formal en español.**
 
 **2. Realiza un gráfico de puntos en el que se vean la altura de las distintas especies en el eje x y la superficie específica de la hoja (SLA) en el eje y. Cada punto representará las medidas de altura y SLA de cada especie. Viendo el gráfico ¿crees que hay alguna relación entre la altura de las especies y la superficie específica de sus hojas? Argumenta tu respuesta: si crees que hay relación, indica si es positiva o negativa y si te parece fuerte o débil.**

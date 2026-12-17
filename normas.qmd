@@ -24,7 +24,7 @@ Los homeworks se entregan en Moodle **antes de la clase siguiente**. Al empezar 
 |---|---|
 | El script funciona | Se ejecuta de principio a fin en otro ordenador sin errores (ver la lista de abajo). |
 | Código claro y comentado | Comentarios en castellano que dicen qué hace cada bloque. Sin restos de código que no se usa. |
-| Figuras | Ejes con nombre y unidades, en castellano, legibles y sin parámetros arrastrados de figuras anteriores. |
+| Figuras | Ejes con nombre y unidades, en castellano, legibles y sin parámetros arrastrados de figuras anteriores. Si una variable no tiene unidades (los rasgos del tema 1 están en escala logarítmica), indica la escala: "Altura (escala log)". |
 | Decisiones justificadas | Por qué eliges un test, un número de barras o una transformación. |
 | Interpretación | Resultado, sentido y magnitud del efecto, y conclusión en términos biológicos (ver la plantilla de abajo). |
 

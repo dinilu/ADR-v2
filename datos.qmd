@@ -21,9 +21,9 @@ Así podrás leerlos con rutas relativas, por ejemplo `read.csv("data/Tema 1/Abu
 :::
 
 ::: {.callout-warning}
-## Campos marcados como "por confirmar"
+## Rasgos de las plantas (Tema 1): escala logarítmica
 
-Algunas unidades no constan en la fuente original de los datos. Las marcadas como *por confirmar* están pendientes de revisión por el profesor. Mientras tanto, no inventes unidades: escribe "unidades no indicadas".
+En `Traits.csv` y `Test Traits.csv`, los valores de `Height`, `SLA` y `Leaf Mass` están **transformados a escala logarítmica** y la fuente original no indica sus unidades. No inventes unidades: en los ejes y en los resultados basta con indicar la escala, por ejemplo **"Altura (escala log)"** o **"SLA (escala log)"**.
 :::
 
 # Tema 1
@@ -44,8 +44,8 @@ Rasgos funcionales de las mismas 22 especies de `Abundance.csv`.
 | Variable | Significado | Unidades / valores |
 |---|---|---|
 | `Species` | Nombre científico de la especie | Texto |
-| `Height` | Altura de la planta | Por confirmar |
-| `SLA` | Superficie foliar específica (*Specific Leaf Area*): área de la hoja por unidad de masa seca | Por confirmar |
+| `Height` | Altura de la planta | Valores transformados (escala logarítmica); unidades originales no disponibles |
+| `SLA` | Superficie foliar específica (*Specific Leaf Area*): área de la hoja por unidad de masa seca | Valores transformados (escala logarítmica); unidades originales no disponibles |
 
 ## `Test Presences.csv`
 
@@ -63,9 +63,9 @@ Rasgos funcionales de 51 especies.
 | Variable | Significado | Unidades / valores |
 |---|---|---|
 | `Species` | Nombre científico de la especie | Texto |
-| `Height` | Altura de la planta | Por confirmar |
-| `Leaf Mass` | Masa foliar (masa seca de la hoja). Al leerla con `read.csv()` la columna pasa a llamarse `Leaf.Mass` | Por confirmar |
-| `SLA` | Superficie foliar específica: área de la hoja por unidad de masa seca. **No es lo mismo que la masa foliar** | Por confirmar |
+| `Height` | Altura de la planta | Valores transformados (escala logarítmica); unidades originales no disponibles |
+| `Leaf Mass` | Masa foliar (masa seca de la hoja). Al leerla con `read.csv()` la columna pasa a llamarse `Leaf.Mass` | Valores transformados (escala logarítmica); unidades originales no disponibles |
+| `SLA` | Superficie foliar específica: área de la hoja por unidad de masa seca. **No es lo mismo que la masa foliar** | Valores transformados (escala logarítmica); unidades originales no disponibles |
 
 ## `Lecture_1-Debugging.r`
 
