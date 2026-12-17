@@ -227,12 +227,12 @@ Diego Nieto Lugilde
 <ul>
 <li>Instalar y usar paquetes (CRAN y GitHub)</li>
 <li>Gráficos con R base: personalizar, añadir elementos y guardar</li>
-<li>Estadística descriptiva</li>
+<li>Estadística descriptiva y correlación</li>
 </ul></li>
 <li>Tema 3: Contraste de hipótesis
 <ul>
 <li>¿Qué es un contraste? Hipótesis nula y valor p</li>
-<li>t de Student, ANOVA y correlación</li>
+<li>t de Student y ANOVA</li>
 <li>Paramétricos vs no paramétricos</li>
 </ul></li>
 <li>Tema 4: Tidyverse
@@ -283,10 +283,10 @@ Diego Nieto Lugilde
 </section>
 <section id="ejemplo-leer-ficheros-excel" class="slide level2">
 <h2>Ejemplo: leer ficheros Excel</h2>
-<p>El paquete <code>openxlsx</code> permite leer y escribir ficheros <code>.xlsx</code> (lo usaremos en el tema 3)</p>
+<p>El paquete <code>openxlsx</code> permite leer y escribir ficheros <code>.xlsx</code> (lo usaremos en el tema 3 con los datos de los ratones)</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a><span class="fu">library</span>(openxlsx)</span>
-<span id="cb3-2"><a></a>ratones <span class="ot">&lt;-</span> <span class="fu">read.xlsx</span>(<span class="st">"data/Tema 3/mouse_weight.xlsx"</span>, <span class="at">sheet =</span> <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-2"><a></a>datos <span class="ot">&lt;-</span> <span class="fu">read.xlsx</span>(<span class="st">"data/mis_datos.xlsx"</span>, <span class="at">sheet =</span> <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="puedo-encontrar-paquetes-en-algún-otro-sitio" class="slide level2 smaller">
@@ -432,7 +432,7 @@ Diego Nieto Lugilde
 <h2>Vamos a practicar</h2>
 <ul>
 <li>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-2" target="_blank">Parte 2. Gráficos básicos</a></li>
-<li>Tiempo: 15 minutos</li>
+<li>Tiempo: 10 minutos</li>
 </ul>
 </section>
 <section id="puedo-pasarle-múltiples-valores-y-opciones" class="slide level2">
@@ -629,7 +629,7 @@ Diego Nieto Lugilde
 <span id="cb21-4"><a></a></span>
 <span id="cb21-5"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"grey40"</span>)</span>
 <span id="cb21-6"><a></a><span class="fu">points</span>(x, w, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"red"</span>)</span>
-<span id="cb21-7"><a></a><span class="co"># cor() calcula la correlación (tema 3)</span></span>
+<span id="cb21-7"><a></a><span class="co"># cor() calcula la correlación (al final del tema)</span></span>
 <span id="cb21-8"><a></a><span class="fu">text</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="dv">2</span>, <span class="at">labels =</span> <span class="fu">paste</span>(<span class="st">"r ="</span>,</span>
 <span id="cb21-9"><a></a>     <span class="fu">round</span>(<span class="fu">cor</span>(x, y), <span class="dv">2</span>)))</span>
 <span id="cb21-10"><a></a><span class="fu">legend</span>(<span class="st">"bottomright"</span>,</span>
@@ -650,7 +650,7 @@ Diego Nieto Lugilde
 <h2>Vamos a practicar</h2>
 <ul>
 <li>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-3" target="_blank">Parte 3. Personalizar y añadir elementos</a></li>
-<li>Tiempo: 15 minutos</li>
+<li>Tiempo: 20 minutos</li>
 </ul>
 </section>
 <section id="guardando-gráficos-en-el-disco-duro" class="slide level2">
@@ -735,13 +735,13 @@ Diego Nieto Lugilde
 <span id="cb26-5"><a></a><span class="fu">sd</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -1.534228
-[1] 0.1953039
-[1] 0.003210292
-[1] 2.18839
-          0%          25%          50%          75%         100% 
--1.534228253 -0.463060327  0.003210292  1.023534741  2.188390056 
-[1] 1.023764</code></pre>
+<pre><code>[1] -2.029563
+[1] -0.0908187
+[1] -0.09398205
+[1] 1.908961
+         0%         25%         50%         75%        100% 
+-2.02956287 -0.61711058 -0.09398205  0.46550403  1.90896133 
+[1] 0.8829077</code></pre>
 </div>
 </div></div>
 </section>
@@ -784,17 +784,53 @@ Diego Nieto Lugilde
 control tratado 
      15      15 
  control  tratado 
-10.03008 11.94278 
-  control   tratado 
- 9.696164 11.840131 </code></pre>
+10.32158 12.31785 
+ control  tratado 
+10.37247 12.45750 </code></pre>
 </div>
 </div></div>
+</section>
+<section id="correlación-entre-dos-variables" class="slide level2 smaller">
+<h2>Correlación entre dos variables</h2>
+<p><code>cor()</code> mide la fuerza y el sentido de la relación entre dos variables numéricas, de -1 a 1</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">40</span>)</span>
+<span id="cb31-2"><a></a>y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">40</span>)</span>
+<span id="cb31-3"><a></a></span>
+<span id="cb31-4"><a></a><span class="fu">cor</span>(x, y)                       <span class="co"># Pearson</span></span>
+<span id="cb31-5"><a></a><span class="fu">cor</span>(x, y, <span class="at">method =</span> <span class="st">"spearman"</span>)  <span class="co"># no paramétrica</span></span>
+<span id="cb31-6"><a></a></span>
+<span id="cb31-7"><a></a><span class="fu">plot</span>(x, y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-27-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-27-1.png" width="960"></a></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -0.441718
+[1] -0.5026266</code></pre>
+</div>
+</div></div>
+<div class="callout callout-warning callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Un r negativo indica una relación <strong>negativa</strong>, no la ausencia de relación. Valores cercanos a 0 indican relación débil. En el tema 3 veremos <code>cor.test()</code> para saber si es significativa. Con <code>NA</code>, usa <code>cor(x, y, use = "complete.obs")</code>.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="vamos-a-practicar-4" class="slide level2">
 <h2>Vamos a practicar</h2>
 <ul>
-<li>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-5" target="_blank">Parte 5. Estadística descriptiva</a></li>
-<li>Tiempo: 10 minutos</li>
+<li>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-5" target="_blank">Parte 5. Estadística descriptiva y correlación</a></li>
+<li>Tiempo: 15 minutos</li>
 </ul>
 </section>
 <section id="ejercicios-de-casa-homeworks" class="slide level2">

@@ -245,7 +245,7 @@ Pista
 <h1>Parte 2: Texto con <code>stringr</code></h1>
 <p><em>Tiempo orientativo en clase: 10 minutos.</em></p>
 <p><strong>1. Usa <code>separate()</code> para dividir la columna <code>Species</code> de <code>abundancia</code> en dos columnas nuevas, <code>Genus</code> (género) y <code>Epithet</code> (epíteto específico). Usa el argumento <code>remove = FALSE</code> para conservar también la columna original.</strong></p>
-<p><strong>2. Usa <code>count()</code> sobre la tabla anterior para saber cuántas especies hay de cada género. ¿Qué género tiene más especies?</strong></p>
+<p><strong>2. Usa <code>table()</code> sobre la columna <code>Genus</code> de la tabla anterior para saber cuántas especies hay de cada género. ¿Qué género tiene más especies? (En la parte 3 verás <code>count()</code>, que hace lo mismo al estilo de <em>tidyverse</em>).</strong></p>
 <p><strong>3. <em>(Ampliación)</em> Usa <code>str_which()</code> para saber en qué filas de <code>abundancia</code> hay especies del género <em>Bromus</em>, y <code>str_replace()</code> para cambiar el texto <code>"Site"</code> por <code>"Sitio_"</code> en la columna <code>Site</code> de <code>abundancia_larga</code>.</strong></p>
 </section>
 <section id="parte-3" class="level1">

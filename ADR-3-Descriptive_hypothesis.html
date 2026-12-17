@@ -227,12 +227,12 @@ Diego Nieto Lugilde
 <ul>
 <li>Instalar y usar paquetes (CRAN y GitHub)</li>
 <li>Gráficos con R base: personalizar, añadir elementos y guardar</li>
-<li>Estadística descriptiva</li>
+<li>Estadística descriptiva y correlación</li>
 </ul></li>
 <li>Tema 3: Contraste de hipótesis
 <ul>
 <li>¿Qué es un contraste? Hipótesis nula y valor p</li>
-<li>t de Student, ANOVA y correlación</li>
+<li>t de Student y ANOVA</li>
 <li>Paramétricos vs no paramétricos</li>
 </ul></li>
 <li>Tema 4: Tidyverse
@@ -893,45 +893,6 @@ third-second  1.620178 -0.5489823  3.7893391 0.1722576</code></pre>
 <li>Los comportamientos predeterminados pueden cambiar (con, por ejemplo, el tamaño de la muestra)</li>
 </ul>
 </section>
-<section id="correlación-entre-dos-variables" class="slide level2 smaller">
-<h2>Correlación entre dos variables</h2>
-<p><code>cor()</code> mide la fuerza y el sentido de la relación (de -1 a 1); <code>cor.test()</code> comprueba si es significativa</p>
-<div class="cell columns column-output-location">
-<div class="column">
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">40</span>)</span>
-<span id="cb31-2"><a></a>y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">40</span>)</span>
-<span id="cb31-3"><a></a></span>
-<span id="cb31-4"><a></a><span class="fu">cor</span>(x, y)                       <span class="co"># Pearson</span></span>
-<span id="cb31-5"><a></a><span class="fu">cor</span>(x, y, <span class="at">method =</span> <span class="st">"spearman"</span>)  <span class="co"># no paramétrica</span></span>
-<span id="cb31-6"><a></a><span class="fu">cor.test</span>(x, y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div><div class="column">
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] -0.3925633
-[1] -0.3454034
-
-    Pearson's product-moment correlation
-
-data:  x and y
-t = -2.6311, df = 38, p-value = 0.01223
-alternative hypothesis: true correlation is not equal to 0
-95 percent confidence interval:
- -0.62735518 -0.09234677
-sample estimates:
-       cor 
--0.3925633 </code></pre>
-</div>
-</div></div>
-<div class="callout callout-warning callout-style-simple">
-<div class="callout-body">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-content">
-<p>Un r negativo indica una relación <strong>negativa</strong>, no la ausencia de relación. Con <code>NA</code>, usa <code>cor(x, y, use = "complete.obs")</code>.</p>
-</div>
-</div>
-</div>
-</section>
 <section id="cómo-se-informa-de-un-resultado" class="slide level2 smaller">
 <h2>¿Cómo se informa de un resultado?</h2>
 <ul>
@@ -948,17 +909,18 @@ sample estimates:
 <li>Qué grupo tiene más, y cuánto (medias, medianas o diferencia)</li>
 <li>El <strong>intervalo de confianza</strong> del 95 % de la diferencia: <code>test$conf.int</code></li>
 </ul></li>
+<li><strong>Correlación</strong>: <code>cor.test(x, y)</code> da r, su intervalo de confianza y la p (con <code>method = "spearman"</code> si no es normal)</li>
 </ul>
 </section>
 <section id="plantilla-para-interpretar-un-contraste" class="slide level2">
 <h2>Plantilla para interpretar un contraste</h2>
 <p>Un bloque de comentarios debajo de cada test (también en el <a href="./normas.html#plantilla" target="_blank">homework</a>):</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a></a><span class="co"># Pregunta: ¿difiere la altura de los pinos entre laderas norte y sur?</span></span>
-<span id="cb33-2"><a></a><span class="co"># Test: t de Student (datos normales en ambos grupos)</span></span>
-<span id="cb33-3"><a></a><span class="co"># Resultado: t = 3,2; gl = 38; p = 0,003</span></span>
-<span id="cb33-4"><a></a><span class="co"># Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur (2,3 m más)</span></span>
-<span id="cb33-5"><a></a><span class="co"># Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a><span class="co"># Pregunta: ¿difiere la altura de los pinos entre laderas norte y sur?</span></span>
+<span id="cb31-2"><a></a><span class="co"># Test: t de Student (datos normales en ambos grupos)</span></span>
+<span id="cb31-3"><a></a><span class="co"># Resultado: t = 3,2; gl = 38; p = 0,003</span></span>
+<span id="cb31-4"><a></a><span class="co"># Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur (2,3 m más)</span></span>
+<span id="cb31-5"><a></a><span class="co"># Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="vamos-a-practicar-2" class="slide level2">

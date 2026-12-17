@@ -113,20 +113,6 @@ seq(from = 5, to = 1, by = 2)
 # Respuesta: 
 
 
-
-# Ejercicio 7 (Ampliación)
-# Consulta la ayuda de la función data.frame() y explica que crees que hace
-# la función, cuáles son los argumentos que acepta, en que orden debo
-# especificarlos si no los nombro, y cuál es el valor por defecto de esos
-# argumentos. Finalmente, genera un código de ejemplo donde uses la función
-# correctamente.
-
-
-# Respuesta: 
-
-
-
-
 # Parte 2 - Trabajando con matrices y data.frames ------------------------------
 
 # Ejercicio 1

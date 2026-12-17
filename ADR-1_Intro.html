@@ -232,12 +232,12 @@ Diego Nieto Lugilde
 <ul>
 <li>Instalar y usar paquetes (CRAN y GitHub)</li>
 <li>Gráficos con R base: personalizar, añadir elementos y guardar</li>
-<li>Estadística descriptiva</li>
+<li>Estadística descriptiva y correlación</li>
 </ul></li>
 <li>Tema 3: Contraste de hipótesis
 <ul>
 <li>¿Qué es un contraste? Hipótesis nula y valor p</li>
-<li>t de Student, ANOVA y correlación</li>
+<li>t de Student y ANOVA</li>
 <li>Paramétricos vs no paramétricos</li>
 </ul></li>
 <li>Tema 4: Tidyverse
@@ -757,12 +757,16 @@ Diego Nieto Lugilde
 <span id="cb25-8"><a></a></span>
 <span id="cb25-9"><a></a><span class="co"># Números cualesquiera con c()</span></span>
 <span id="cb25-10"><a></a>a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>)</span>
-<span id="cb25-11"><a></a>a</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb25-11"><a></a>a</span>
+<span id="cb25-12"><a></a></span>
+<span id="cb25-13"><a></a><span class="co"># Números aleatorios de una normal</span></span>
+<span id="cb25-14"><a></a><span class="fu">rnorm</span>(<span class="dv">3</span>, <span class="at">mean =</span> <span class="dv">5</span>, <span class="at">sd =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1 2 3 4
  [1]  1  2  3  4  5  6  7  8  9 10
-[1]  4  2  5 10</code></pre>
+[1]  4  2  5 10
+[1] 3.590357 6.481310 7.538728</code></pre>
 </div>
 </div></div>
 </section>
