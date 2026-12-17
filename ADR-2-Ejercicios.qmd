@@ -19,6 +19,8 @@ Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se
 
 Cada parte indica un tiempo orientativo para hacerla en clase. Los ejercicios marcados como *(Ampliación)* son para quien termine antes o quiera practicar más en casa: la entrega está completa sin ellos.
 
+Usa la misma plantilla que en el tema 1 ([Ejercicios_t1.R](plantillas/Ejercicios_t1.R){download="Ejercicios_t1.R"}): copia la cabecera y la estructura, y cambia el título, el nombre del fichero (`Ejercicios_t2.R`) y las partes y ejercicios por los de este tema.
+
 Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA).
 
 ```{r}

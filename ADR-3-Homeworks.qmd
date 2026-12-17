@@ -17,6 +17,8 @@ knitr::opts_chunk$set(echo = TRUE,
 ::: {.callout-note collapse=false}
 Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle **antes de la clase siguiente**. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado `Homeworks_t3.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
 
+Usa la misma plantilla que en el tema 1 ([Homeworks_t1.R](plantillas/Homeworks_t1.R){download="Homeworks_t1.R"}): copia la cabecera y la estructura, y cambia el título, el nombre del fichero (`Homeworks_t3.R`) y las partes y ejercicios por los de este tema.
+
 Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA). Cuando interpretes un test o una figura, sigue la [plantilla de interpretación](normas.qmd#plantilla).
 
 ```{r}
