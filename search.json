@@ -11,7 +11,7 @@
     "href": "ADR-2-Homeworks.html#parte-1---realizando-gráficas",
     "title": "Análisis de datos con R",
     "section": "Parte 1 - Realizando gráficas",
-    "text": "Parte 1 - Realizando gráficas\n\n1. Carga de nuevo la tabla de datos almacenada en el fichero “Test Traits.csv”. Dibuja tres histogramas en los que se observe la distribución de frecuencias de los valores de altura de las especies (Height), masa foliar (Leaf.Mass) y superficie foliar específica (SLA). Asegúrate de que los tres histogramas tienen todos el mismo número de barras y su presentación es aceptable para su publicación en un documento formal en español.\n\n\n2. Realiza un gráfico de puntos en el que se vean la altura de las distintas especies en el eje x y la superficie específica de la hoja (SLA) en el eje y. Cada punto representará las medidas de altura y SLA de cada especie. Viendo el gráfico ¿crees que hay alguna relación entre la altura de las especies y la superficie específica de sus hojas? Argumenta tu respuesta: si crees que hay relación, indica si es positiva o negativa y si te parece fuerte o débil.\n\n\n3. Usa la función par() para mejorar la presentación gráfica de la figura. Puedes usar los parámetros que consideres oportunos y generar la gráfica como a ti más te guste. Eso sí, debes modificar al menos 2-3 argumentos.\n\n\n4. Repite los ejercicios 2 y 3 dos veces más. Una para comparar la altura de las plantas (Height) con la masa foliar (Leaf.Mass) y otra para comparar la masa foliar (Leaf.Mass) con su superficie foliar específica (SLA).\n\nRecuerda restaurar par() después de cada figura para que los cambios no se arrastren a la siguiente."
+    "text": "Parte 1 - Realizando gráficas\nLos rasgos de Test Traits.csv están en escala logarítmica y no tienen unidades conocidas (mira el diccionario de datos). En los ejes, en vez de unidades, indica la escala: por ejemplo, “Altura (escala log)”.\n\n1. Carga de nuevo la tabla de datos almacenada en el fichero “Test Traits.csv”. Dibuja tres histogramas en los que se observe la distribución de frecuencias de los valores de altura de las especies (Height), masa foliar (Leaf.Mass) y superficie foliar específica (SLA). Asegúrate de que los tres histogramas tienen todos el mismo número de barras y su presentación es aceptable para su publicación en un documento formal en español.\n\n\n2. Realiza un gráfico de puntos en el que se vean la altura de las distintas especies en el eje x y la superficie específica de la hoja (SLA) en el eje y. Cada punto representará las medidas de altura y SLA de cada especie. Viendo el gráfico ¿crees que hay alguna relación entre la altura de las especies y la superficie específica de sus hojas? Argumenta tu respuesta: si crees que hay relación, indica si es positiva o negativa y si te parece fuerte o débil.\n\n\n3. Usa la función par() para mejorar la presentación gráfica de la figura. Puedes usar los parámetros que consideres oportunos y generar la gráfica como a ti más te guste. Eso sí, debes modificar al menos 2-3 argumentos.\n\n\n4. Repite los ejercicios 2 y 3 dos veces más. Una para comparar la altura de las plantas (Height) con la masa foliar (Leaf.Mass) y otra para comparar la masa foliar (Leaf.Mass) con su superficie foliar específica (SLA).\n\nRecuerda restaurar par() después de cada figura para que los cambios no se arrastren a la siguiente."
   },
   {
     "objectID": "ADR-2-Homeworks.html#parte-2---revisa-este-código-de-ia",
@@ -46,7 +46,7 @@
     "href": "normas.html#rubrica",
     "title": "Cómo trabajar y entregar",
     "section": "Rúbrica de los homeworks",
-    "text": "Rúbrica de los homeworks\n\n\n\n\n\n\n\nCriterio\nQué se mira\n\n\n\n\nEl script funciona\nSe ejecuta de principio a fin en otro ordenador sin errores (ver la lista de abajo).\n\n\nCódigo claro y comentado\nComentarios en castellano que dicen qué hace cada bloque. Sin restos de código que no se usa.\n\n\nFiguras\nEjes con nombre y unidades, en castellano, legibles y sin parámetros arrastrados de figuras anteriores.\n\n\nDecisiones justificadas\nPor qué eliges un test, un número de barras o una transformación.\n\n\nInterpretación\nResultado, sentido y magnitud del efecto, y conclusión en términos biológicos (ver la plantilla de abajo)."
+    "text": "Rúbrica de los homeworks\n\n\n\n\n\n\n\nCriterio\nQué se mira\n\n\n\n\nEl script funciona\nSe ejecuta de principio a fin en otro ordenador sin errores (ver la lista de abajo).\n\n\nCódigo claro y comentado\nComentarios en castellano que dicen qué hace cada bloque. Sin restos de código que no se usa.\n\n\nFiguras\nEjes con nombre y unidades, en castellano, legibles y sin parámetros arrastrados de figuras anteriores. Si una variable no tiene unidades (los rasgos del tema 1 están en escala logarítmica), indica la escala: “Altura (escala log)”.\n\n\nDecisiones justificadas\nPor qué eliges un test, un número de barras o una transformación.\n\n\nInterpretación\nResultado, sentido y magnitud del efecto, y conclusión en términos biológicos (ver la plantilla de abajo)."
   },
   {
     "objectID": "normas.html#usos-de-la-ia-que-te-recomiendo",
@@ -263,7 +263,7 @@
     "href": "ADR-2-Packages_plot.html#ya-hemos-visto-algunas-funciones-en-los-ejercicios-de-la-clase-anterior",
     "title": "Paquetes, gráficos y estadística descriptiva en R",
     "section": "Ya hemos visto algunas funciones en los ejercicios de la clase anterior",
-    "text": "Ya hemos visto algunas funciones en los ejercicios de la clase anterior\n\n\nx &lt;- rnorm(50, 0, 1)\n\nmin(x); mean(x); median(x); max(x)\nquantile(x)\nsd(x)\n\n\n[1] -2.003512\n[1] 0.3028577\n[1] 0.4691669\n[1] 2.560976\n        0%        25%        50%        75%       100% \n-2.0035125 -0.6251118  0.4691669  1.0311108  2.5609763 \n[1] 1.078163"
+    "text": "Ya hemos visto algunas funciones en los ejercicios de la clase anterior\n\n\nx &lt;- rnorm(50, 0, 1)\n\nmin(x); mean(x); median(x); max(x)\nquantile(x)\nsd(x)\n\n\n[1] -1.98334\n[1] -0.14119\n[1] -0.2058464\n[1] 1.705921\n        0%        25%        50%        75%       100% \n-1.9833401 -0.7342228 -0.2058464  0.4216045  1.7059206 \n[1] 0.9003408"
   },
   {
     "objectID": "ADR-2-Packages_plot.html#algunas-de-ellas-para-hacerlo-de-forma-gráfica",
@@ -277,14 +277,14 @@
     "href": "ADR-2-Packages_plot.html#resumir-por-grupos-table-y-tapply",
     "title": "Paquetes, gráficos y estadística descriptiva en R",
     "section": "Resumir por grupos: table() y tapply()",
-    "text": "Resumir por grupos: table() y tapply()\nPara informar del sentido y la magnitud de una diferencia necesitamos los valores de cada grupo\n\n\npeso &lt;- c(rnorm(15, 10), rnorm(15, 12))\ngrupo &lt;- rep(c(\"control\", \"tratado\"), each = 15)\n\n# ¿Cuántos datos hay en cada grupo?\ntable(grupo)\n\n# Media y mediana de cada grupo\ntapply(peso, grupo, mean)\ntapply(peso, grupo, median)\n\n# Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)\n\n\ngrupo\ncontrol tratado \n     15      15 \n  control   tratado \n 9.896724 12.171716 \n  control   tratado \n 9.861988 11.989480"
+    "text": "Resumir por grupos: table() y tapply()\nPara informar del sentido y la magnitud de una diferencia necesitamos los valores de cada grupo\n\n\npeso &lt;- c(rnorm(15, 10), rnorm(15, 12))\ngrupo &lt;- rep(c(\"control\", \"tratado\"), each = 15)\n\n# ¿Cuántos datos hay en cada grupo?\ntable(grupo)\n\n# Media y mediana de cada grupo\ntapply(peso, grupo, mean)\ntapply(peso, grupo, median)\n\n# Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)\n\n\ngrupo\ncontrol tratado \n     15      15 \n control  tratado \n10.21421 12.18597 \n control  tratado \n10.23769 12.16708"
   },
   {
     "objectID": "ADR-2-Packages_plot.html#correlación-entre-dos-variables",
     "href": "ADR-2-Packages_plot.html#correlación-entre-dos-variables",
     "title": "Paquetes, gráficos y estadística descriptiva en R",
     "section": "Correlación entre dos variables",
-    "text": "Correlación entre dos variables\ncor() mide la fuerza y el sentido de la relación entre dos variables numéricas, de -1 a 1\n\n\nx &lt;- rnorm(40)\ny &lt;- -0.5 * x + rnorm(40)\n\ncor(x, y)                       # Pearson\ncor(x, y, method = \"spearman\")  # no paramétrica\n\nplot(x, y)\n\n\n\n\n\n\n\n\n\n[1] -0.3303235\n[1] -0.3108818\n\n\n\n\n\n\n\n\nUn r negativo indica una relación negativa, no la ausencia de relación. Valores cercanos a 0 indican relación débil. En el tema 3 veremos cor.test() para saber si es significativa. Con NA, usa cor(x, y, use = \"complete.obs\")."
+    "text": "Correlación entre dos variables\ncor() mide la fuerza y el sentido de la relación entre dos variables numéricas, de -1 a 1\n\n\nx &lt;- rnorm(40)\ny &lt;- -0.5 * x + rnorm(40)\n\ncor(x, y)                       # Pearson\ncor(x, y, method = \"spearman\")  # no paramétrica\n\nplot(x, y)\n\n\n\n\n\n\n\n\n\n[1] -0.5810847\n[1] -0.5285178\n\n\n\n\n\n\n\n\nUn r negativo indica una relación negativa, no la ausencia de relación. Valores cercanos a 0 indican relación débil. En el tema 3 veremos cor.test() para saber si es significativa. Con NA, usa cor(x, y, use = \"complete.obs\")."
   },
   {
     "objectID": "ADR-2-Packages_plot.html#vamos-a-practicar-4",
@@ -697,7 +697,7 @@
     "href": "ADR-1_Intro.html#vectores-numéricos",
     "title": "Introducción a R",
     "section": "Vectores numéricos",
-    "text": "Vectores numéricos\n\n\n# Secuencias de números consecutivos\na &lt;- 1:4\na\n\n# Secuencias con seq(), muy flexible\na &lt;- seq(1, 10)\na\n\n# Números cualesquiera con c()\na &lt;- c(4, 2, 5, 10)\na\n\n# Números aleatorios de una normal\nrnorm(3, mean = 5, sd = 2)\n\n\n[1] 1 2 3 4\n [1]  1  2  3  4  5  6  7  8  9 10\n[1]  4  2  5 10\n[1] 6.311643 2.988490 2.976141"
+    "text": "Vectores numéricos\n\n\n# Secuencias de números consecutivos\na &lt;- 1:4\na\n\n# Secuencias con seq(), muy flexible\na &lt;- seq(1, 10)\na\n\n# Números cualesquiera con c()\na &lt;- c(4, 2, 5, 10)\na\n\n# Números aleatorios de una normal\nrnorm(3, mean = 5, sd = 2)\n\n\n[1] 1 2 3 4\n [1]  1  2  3  4  5  6  7  8  9 10\n[1]  4  2  5 10\n[1] 4.806621 1.861013 7.545373"
   },
   {
     "objectID": "ADR-1_Intro.html#vectores-de-texto-y-factores",
@@ -886,7 +886,7 @@
     "href": "datos.html#traits.csv",
     "title": "Datos del curso",
     "section": "Traits.csv",
-    "text": "Traits.csv\nRasgos funcionales de las mismas 22 especies de Abundance.csv.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nHeight\nAltura de la planta\nPor confirmar\n\n\nSLA\nSuperficie foliar específica (Specific Leaf Area): área de la hoja por unidad de masa seca\nPor confirmar"
+    "text": "Traits.csv\nRasgos funcionales de las mismas 22 especies de Abundance.csv.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nHeight\nAltura de la planta\nValores transformados (escala logarítmica); unidades originales no disponibles\n\n\nSLA\nSuperficie foliar específica (Specific Leaf Area): área de la hoja por unidad de masa seca\nValores transformados (escala logarítmica); unidades originales no disponibles"
   },
   {
     "objectID": "datos.html#test-presences.csv",
@@ -900,7 +900,7 @@
     "href": "datos.html#test-traits.csv",
     "title": "Datos del curso",
     "section": "Test Traits.csv",
-    "text": "Test Traits.csv\nRasgos funcionales de 51 especies.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nHeight\nAltura de la planta\nPor confirmar\n\n\nLeaf Mass\nMasa foliar (masa seca de la hoja). Al leerla con read.csv() la columna pasa a llamarse Leaf.Mass\nPor confirmar\n\n\nSLA\nSuperficie foliar específica: área de la hoja por unidad de masa seca. No es lo mismo que la masa foliar\nPor confirmar"
+    "text": "Test Traits.csv\nRasgos funcionales de 51 especies.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nHeight\nAltura de la planta\nValores transformados (escala logarítmica); unidades originales no disponibles\n\n\nLeaf Mass\nMasa foliar (masa seca de la hoja). Al leerla con read.csv() la columna pasa a llamarse Leaf.Mass\nValores transformados (escala logarítmica); unidades originales no disponibles\n\n\nSLA\nSuperficie foliar específica: área de la hoja por unidad de masa seca. No es lo mismo que la masa foliar\nValores transformados (escala logarítmica); unidades originales no disponibles"
   },
   {
     "objectID": "datos.html#lecture_1-debugging.r",
