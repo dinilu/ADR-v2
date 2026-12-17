@@ -15,7 +15,9 @@ knitr::opts_chunk$set(echo = TRUE,
 ```
 
 ::: {.callout-note collapse=false}
-Los ejercicios tendréis que entregarlos para la evaluación del curso. Para ello, crea un script de R con RStudio. Ponle el nombre `ejercicios_t3.R`. Dicho script deberá estar organizado con comentarios en castellano (poniendo una almohadilla `#` delante) y justo detrás el código necesario para realizar el ejercicio (ver ejemplo debajo). Además, si el ejercicio pide reflexionar sobre el resultado use los comentarios (con la `#`) para indicar sus reflexiones debajo del código. Una vez los tengáis completos deberéis subirlos en la actividad correspondiente de Moodle.
+Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por **entrega completa y razonada**, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado `Ejercicios_t3.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
+
+Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA).
 
 ```{r}
 #| echo: true
@@ -33,7 +35,7 @@ seq(1, 40, by = -2)
 :::
 
 
-# Parte 1: Estadística descriptiva
+# Parte 1: Estadística descriptiva {#parte-1}
 
 
 **1. Carga en R, el fichero de datos `Mammal data.csv`. En ese fichero tenemos un tabla con las coordenadas geográficas de ciertos puntos (Longitud y Latitud), los datos de riqueza de especies de mamíferos que hay en cada uno de esos puntos, así como los valores de 19 variables bioclimáticas (bio_1 a bio_19) y la elevación media y su desviación estandar.**
@@ -58,17 +60,23 @@ b. Prueba a ejecutar la función `summary()` directamente sobre el `data.frame` 
 > ¿Concuerdan los datos calculados con los valores calculados en el ejercicio 2? ¿Tiene sentido el resultado del comando 4.b?
 
 
-# Parte 2: Contraste de hipótesis
+# Parte 2: t de Student {#parte-2}
 
 
-**1. Carga el fichero de datos `mouse_weight.xlsx`. Esta tabla de datos tiene los pesos de 50 ratones, antes y después de aplicarles un tratamiento farmacológico.**
+**1. Carga el fichero de datos `mouse_weight.xlsx`. Esta tabla de datos tiene los pesos de ratones antes (`before`) y después (`after`) de aplicarles un tratamiento farmacológico. Cada fila es un mismo ratón pesado dos veces.**
 
-a. Usa la función `shapiro.test()` para comprobar si las dos variables (v.gr. pesos antes y después) cumplen el requisito de normalidad.
-b. Usa la función `t.test()` para comparar los pesos (`before` e `after`). Guarda el resultados del test estadístico en un objeto llamada `myT`. 
-c. Repite la tarea anterior, pero usando un test de una sola cola ("one-side" test) para comprobar la hipótesis de que `after` es mayor que `before`. 
-e. Ahora asegúrate que el análisis que has realizado sea de tipo pareado.
+a. Usa la función `t.test()` para comparar los pesos (`before` y `after`). Guarda el resultado del test estadístico en un objeto llamado `myT`. 
+b. Repite la tarea anterior, pero usando un test de una sola cola ("one-sided" test) para comprobar la hipótesis de que `after` es mayor que `before`. 
+c. Ahora asegúrate de que el análisis que has realizado sea de tipo pareado. ¿Por qué tiene sentido un test pareado con estos datos?
+d. Calcula la media de `before`, la de `after` y la media de las diferencias (`after - before`). ¿Cuántos gramos cambia el peso, en promedio?
 
-> Proporciona un texto explicativo con tu interpretación de los resultados.
+::: {.callout-tip collapse="true"}
+## Pista
+
+Con dos vectores, `t.test(x, y, alternative = "greater")` comprueba si la media de `x` es mayor que la de `y`: el **orden** en que escribes los vectores decide el sentido de la hipótesis. Para un test pareado añade `paired = TRUE`.
+:::
+
+> Proporciona un texto explicativo con tu interpretación de los resultados, siguiendo la [plantilla de interpretación](normas.qmd#plantilla): resultado, sentido y magnitud de la diferencia y conclusión.
 
 
 **2. Repite el ejercicio 1 pero en esta ocasión utiliza el conjunto de datos `mouse_weight2.xlsx`. Esta tabla tiene resultados similares pero utilizando un segundo fármaco.**
@@ -76,25 +84,43 @@ e. Ahora asegúrate que el análisis que has realizado sea de tipo pareado.
 > No olvides realizar todos los pasos y proporcionar el texto explicando las distintas decisiones que tomas, así como la interpretación de los resultados.
 
 
-**3. En R hay paquetes que proporcionan conjuntos de datos ya disponibles. Ejecuta el siguiente código para instalar el paquete `palmerpenguins` y cargar el conjunto de datos `penguins`.**
+# Parte 3: ¿Test paramétrico o no paramétrico? {#parte-3}
+
+
+**1. Volvamos a los ratones. Antes de fiarnos del t de Student hay que comprobar el supuesto de normalidad. En un test pareado, lo que debe ser normal son las diferencias entre las dos medidas de cada ratón, no cada variable por separado.**
+
+a. Con `mouse_weight.xlsx`, crea un vector `diferencias <- after - before` y usa `shapiro.test()` para comprobar si sigue una distribución normal. Dibuja también su histograma.
+b. Haz lo mismo con `mouse_weight2.xlsx`. Después, aplica `shapiro.test()` a `before` y a `after` por separado. ¿Llegas a la misma conclusión que con las diferencias?
+c. Repite el test pareado del ejercicio 1 con `wilcox.test()` en lugar de `t.test()`, en los dos ficheros. ¿Cambia la conclusión?
+
+> ¿Qué test elegirías finalmente para cada fichero? Justifica tu decisión en un comentario.
+
+
+# Parte 4: ANOVA y correlación {#parte-4}
+
+
+**1. En R hay paquetes que proporcionan conjuntos de datos ya disponibles. Si no lo hiciste en el tema 2, instala el paquete `palmerpenguins` desde la consola (no desde el script) con `install.packages("palmerpenguins")`. En tu script solo tienes que cargarlo:**
 
 ```{r}
-install.packages("palmerpenguins")
 library(palmerpenguins)
 penguins <- penguins
 ```
 
-a. Usa la función `aov()` para ajustar una anova para encontrar is la media de las cuatro variables (v.gr. `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm` y `body_mass_g`) son significativamente diferentes en las tres especies de pinguinos (v.gr. `Adelie`, `Chinstrap` y `Gentoo`).
-b. Usa la función `summary()` para analizar los resultados del análisis de varianza y decidir si las medias son diferentes entre los tres grupos.
+a. Usa la función `aov()` para ajustar una ANOVA y comprobar si la media de las cuatro variables (v.gr. `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm` y `body_mass_g`) es significativamente diferente en las tres especies de pingüinos (v.gr. `Adelie`, `Chinstrap` y `Gentoo`).
+b. Usa la función `summary()` para analizar los resultados del análisis de varianza y decidir si las medias son diferentes entre los tres grupos. Anota el valor de F, sus grados de libertad y la p.
 c. A continuación, usa la función `TukeyHSD()` para realizar un análisis post-hoc de Tukey sobre las diferencias por parejas de especies. 
 
-> ¿Qué especies presentan diferencias significativas en cada variable? ¿Qué especies no?
+> ¿Qué especies presentan diferencias significativas en cada variable? ¿Qué especies no? ¿Qué especie tiene los valores más altos de cada variable?
 
 
-**4. Usando el conjunto de datos de los pingüinos:**
+**2. Usando el conjunto de datos de los pingüinos:**
 
 a. Usa la función `cor()` para medir la correlación entre las cuatro variables (v.gr. `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm` y `body_mass_g`).
 b. Dibuja un gráfico de dispersión (puntos) de cada pareja de variables.
 c. En cada gráfico, añade texto indicando el coeficiente de correlación entre las dos variables.
 
+::: {.callout-tip collapse="true"}
+## Pista
 
+Hay datos ausentes (`NA`) en `penguins`. Mira la ayuda de `cor()` (argumento `use`) para calcular las correlaciones sin ellos. Para añadir texto a un gráfico existente usa `text(x, y, labels)` o `legend()`.
+:::

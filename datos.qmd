@@ -1,0 +1,160 @@
+---
+title: "Datos del curso"
+subtitle: "Diccionario de datos: qué es cada variable y en qué unidades está"
+toc: true
+toc-depth: 2
+lang: es
+---
+
+Antes de analizar unos datos hay que saber qué significa cada columna y en qué unidades está medida. Esta página es el **diccionario de datos** de todos los ficheros del curso. Consúltala cada vez que interpretes un resultado: un "3,2" no significa nada si no sabes si son metros, gramos o un logaritmo.
+
+::: {.callout-tip}
+## Cómo descargar y organizar los datos
+
+Descarga los ficheros comprimidos y descomprímelos **dentro de la carpeta `data/` de tu proyecto de RStudio**. Cada fichero `.zip` contiene una carpeta con el nombre del tema, de modo que las rutas quedan así:
+
+- [Tema 1.zip](data/Tema 1.zip) → `data/Tema 1/Abundance.csv`, `data/Tema 1/Traits.csv`...
+- [Tema 3.zip](data/Tema 3.zip) → `data/Tema 3/Maple data.csv`, `data/Tema 3/beetles.xlsx`...
+
+Así podrás leerlos con rutas relativas, por ejemplo `read.csv("data/Tema 1/Abundance.csv")`, sin usar `setwd()`.
+:::
+
+::: {.callout-warning}
+## Campos marcados como "por confirmar"
+
+Algunas unidades no constan en la fuente original de los datos. Las marcadas como *por confirmar* están pendientes de revisión por el profesor. Mientras tanto, no inventes unidades: escribe "unidades no indicadas".
+:::
+
+# Tema 1
+
+## `Abundance.csv`
+
+Abundancia (número de individuos) de 22 especies de plantas en 10 sitios de muestreo. Formato "ancho": una fila por especie y una columna por sitio.
+
+| Variable | Significado | Unidades / valores |
+|---|---|---|
+| `Species` | Nombre científico de la especie | Texto |
+| `Site1` ... `Site10` | Abundancia de la especie en cada sitio | Número de individuos (entero ≥ 0) |
+
+## `Traits.csv`
+
+Rasgos funcionales de las mismas 22 especies de `Abundance.csv`.
+
+| Variable | Significado | Unidades / valores |
+|---|---|---|
+| `Species` | Nombre científico de la especie | Texto |
+| `Height` | Altura de la planta | Por confirmar |
+| `SLA` | Superficie foliar específica (*Specific Leaf Area*): área de la hoja por unidad de masa seca | Por confirmar |
+
+## `Test Presences.csv`
+
+Presencia/ausencia de 48 especies en 176 sitios. Se usa en el homework de depuración. Formato "ancho", igual que `Abundance.csv`.
+
+| Variable | Significado | Unidades / valores |
+|---|---|---|
+| `Species` | Nombre científico de la especie | Texto |
+| `Site1` ... `Site176` | Presencia de la especie en el sitio | 1 = presente, 0 = ausente |
+
+## `Test Traits.csv`
+
+Rasgos funcionales de 51 especies.
+
+| Variable | Significado | Unidades / valores |
+|---|---|---|
+| `Species` | Nombre científico de la especie | Texto |
+| `Height` | Altura de la planta | Por confirmar |
+| `Leaf Mass` | Masa foliar (masa seca de la hoja). Al leerla con `read.csv()` la columna pasa a llamarse `Leaf.Mass` | Por confirmar |
+| `SLA` | Superficie foliar específica: área de la hoja por unidad de masa seca. **No es lo mismo que la masa foliar** | Por confirmar |
+
+## `Lecture_1-Debugging.r`
+
+Script con errores para el homework del tema 1. No es un fichero de datos.
+
+# Tema 3
+
+## `Mammal data.csv`
+
+Riqueza de especies de mamíferos y clima en 367 celdas de una malla mundial de 10° × 10°.
+
+| Variable | Significado | Unidades / valores |
+|---|---|---|
+| `Longitude`, `Latitude` | Centro de la celda | Grados decimales (WGS84) |
+| `Mammal` | Riqueza de especies de mamíferos | Número de especies |
+| `bio_1` ... `bio_19` | Variables bioclimáticas de WorldClim (ver tabla de abajo) | **Temperaturas en décimas de °C** (`bio_1 = 150` son 15,0 °C); precipitación en mm |
+| `Mean.Elevation` | Elevación media de la celda | m |
+| `SD.Elevation` | Desviación típica de la elevación en la celda | m |
+
+## `Maple data.csv`
+
+Parcelas de vegetación con variables ambientales y presencia/ausencia del arce *Acer campestre*. 4.523 parcelas.
+
+| Variable | Significado | Unidades / valores |
+|---|---|---|
+| `Plot` | Código de la parcela | Texto |
+| `X`, `Y` | Coordenadas de la parcela | **Metros** en un sistema proyectado (no son grados de longitud y latitud) |
+| `Elevation` | Altitud | m |
+| `Temp_annual` | Temperatura media anual | °C |
+| `Temp_jan` | Temperatura media de enero | °C |
+| `Temp_july` | Temperatura media de julio | °C |
+| `Precipitation` | Precipitación anual | mm |
+| `pH` | pH del suelo | Sin unidades (escala 0-14) |
+| `C_N` | Relación carbono/nitrógeno del suelo | Cociente sin unidades. Hay valores extremos (0 y 124) que conviene revisar |
+| `Acer.campestre` | Presencia de *Acer campestre* en la parcela | 1 = presente, 0 = ausente |
+
+Hay datos ausentes (`NA`) en varias variables, sobre todo en `Elevation` y `C_N`.
+
+## `mouse_weight.xlsx` y `mouse_weight2.xlsx`
+
+Peso de ratones antes y después de un tratamiento farmacológico (datos simulados). Cada fichero corresponde a un fármaco distinto.
+
+| Variable | Significado | Unidades / valores |
+|---|---|---|
+| `id` | Identificador del ratón | Entero |
+| `before` | Peso antes del tratamiento | g |
+| `after` | Peso después del tratamiento | g |
+
+Cada fila es un ratón medido dos veces, así que `before` y `after` son **muestras pareadas**.
+
+## `beetles.xlsx`
+
+Observaciones de escarabajos coprófagos en la Península Ibérica y Baleares (conjunto `Beetles` del paquete `KnowBR`), con el clima de cada punto. 15.142 filas.
+
+| Variable | Significado | Unidades / valores |
+|---|---|---|
+| `Species` | Nombre científico de la especie | Texto |
+| `Longitude`, `Latitude` | Punto de observación | Grados decimales (WGS84) |
+| `Counts` | Número de ejemplares registrados | Entero |
+| `bio_1` ... `bio_19` | Variables bioclimáticas de WorldClim 2.1 (ver tabla de abajo) | **Temperaturas en °C** (sin multiplicar por 10); precipitación en mm |
+
+## Variables bioclimáticas (`bio_1` a `bio_19`)
+
+| Variable | Significado |
+|---|---|
+| `bio_1` | Temperatura media anual |
+| `bio_2` | Rango diurno medio (media mensual de máxima − mínima) |
+| `bio_3` | Isotermalidad (bio_2 / bio_7 × 100), % |
+| `bio_4` | Estacionalidad de la temperatura (desviación típica × 100) |
+| `bio_5` | Temperatura máxima del mes más cálido |
+| `bio_6` | Temperatura mínima del mes más frío |
+| `bio_7` | Rango anual de temperatura (bio_5 − bio_6) |
+| `bio_8` | Temperatura media del trimestre más húmedo |
+| `bio_9` | Temperatura media del trimestre más seco |
+| `bio_10` | Temperatura media del trimestre más cálido |
+| `bio_11` | Temperatura media del trimestre más frío |
+| `bio_12` | Precipitación anual (mm) |
+| `bio_13` | Precipitación del mes más húmedo (mm) |
+| `bio_14` | Precipitación del mes más seco (mm) |
+| `bio_15` | Estacionalidad de la precipitación (coeficiente de variación, %) |
+| `bio_16` | Precipitación del trimestre más húmedo (mm) |
+| `bio_17` | Precipitación del trimestre más seco (mm) |
+| `bio_18` | Precipitación del trimestre más cálido (mm) |
+| `bio_19` | Precipitación del trimestre más frío (mm) |
+
+Fuente: [WorldClim](https://www.worldclim.org/data/bioclim.html).
+
+# Datos incluidos en paquetes de R
+
+| Conjunto | Paquete | Dónde consultar las variables |
+|---|---|---|
+| `penguins` | `palmerpenguins` | `?palmerpenguins::penguins`: medidas del pico (mm), aleta (mm) y masa corporal (g) de tres especies de pingüinos |
+| `mtcars`, `mpg`, `table2`... | `datasets`, `ggplot2`, `tidyr` | `?mtcars`, `?mpg`, `?table2` |

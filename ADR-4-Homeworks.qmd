@@ -1,0 +1,82 @@
+---
+title: 'Análisis de datos con R'
+subtitle: 'Homeworks de tidyverse'
+author: 'Diego Nieto Lugilde'
+format: html
+toc: true
+toc-depth: 2
+lightbox: auto
+editor: source
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE,
+                      eval = FALSE)
+```
+
+::: {.callout-note collapse=false}
+Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle **antes de la clase siguiente**. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado `Homeworks_t4.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
+
+Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA). Cuando interpretes un test o una figura, sigue la [plantilla de interpretación](normas.qmd#plantilla).
+
+```{r}
+#| echo: true
+#| eval: false
+
+# Parte 1
+# Ejercicio 1
+seq(1, 40, by = 2)
+
+# Ejercicio 2
+seq(1, 40, by = -2)
+# Este código da error porque especifiqué algo mal :)
+
+```
+:::
+
+En este homework vas a rehacer con *tidyverse* un análisis que ya hiciste en R base en el homework del tema 3. Así podrás comparar las dos formas de trabajar y comprobar que llegas a los mismos resultados.
+
+
+## Parte 1 - Los escarabajos, otra vez
+
+**1. Lee el fichero `beetles.xlsx` con la función `read_excel()` del paquete `readxl` (se instala con *tidyverse*, pero hay que cargarlo aparte con `library(readxl)`).**
+
+**2. Usa `count()` y `slice_max()` para obtener las tres especies con más observaciones. Después, usa `filter()` y el operador `%in%` para quedarte solo con las observaciones de esas tres especies.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+`count(Species)` devuelve una tabla con una fila por especie y una columna `n` con el número de observaciones. `slice_max(n, n = 3)` se queda con las tres filas con el valor de `n` más alto. Con `filter(Species %in% top3$Species)` te quedas con las filas cuya especie está en ese vector.
+:::
+
+**3. Con `group_by()` y `summarize()`, calcula para cada una de las tres especies el número de observaciones y la media y la desviación típica de `bio_1`, `bio_7` y `bio_12`. Fíjate en los `NA` (consulta el argumento `na.rm`).**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+La función `across()` (diapositivas del tema 4) permite aplicar la misma función a varias columnas dentro de `summarize()`.
+:::
+
+> ¿Coinciden las tres especies y sus medias con las que obtuviste en el homework del tema 3? Si no coinciden, busca el motivo y explícalo.
+
+**4. Dibuja con `ggplot2` un diagrama de cajas (`geom_boxplot()`) de `bio_1` para las tres especies. Usa `labs()` para que los ejes tengan nombres en castellano y con unidades (consulta el [diccionario de datos](datos.qmd)). La figura debe ser aceptable para un documento formal.**
+
+**5. Ajusta de nuevo la ANOVA de `bio_1` entre las tres especies (puedes usar `aov()` con la tabla filtrada) y escribe la interpretación con la [plantilla](normas.qmd#plantilla): F, grados de libertad, p, qué especie vive en sitios más cálidos y cuánto más.**
+
+
+## Parte 2 - Una figura con varios paneles
+
+**1. Usa `select()` y `pivot_longer()` para pasar `bio_1`, `bio_7` y `bio_12` a formato largo (una columna `variable` y otra `valor`).**
+
+**2. Con esa tabla, dibuja los diagramas de cajas de las tres variables para las tres especies en una sola figura, con un panel por variable. Usa `facet_wrap()` con el argumento `scales = "free_y"`.**
+
+> ¿Por qué hace falta `scales = "free_y"`? ¿Qué especie destaca en cada variable? Relaciónalo con lo que sabes del clima de la Península Ibérica.
+
+
+## Parte 3 - La IA como traductora
+
+**1. Elige un bloque de código en R base de alguno de tus homeworks anteriores (por ejemplo, el cálculo de medias por grupo o una de tus figuras). Pide a una IA que lo traduzca a *tidyverse*. Pega el resultado en tu script marcado con `# IA:` y la petición que le hiciste.**
+
+**2. Debajo, explica con tus palabras qué hace cada línea del código traducido. Ejecuta las dos versiones y comprueba que dan el mismo resultado; si no es así, explica por qué.**
+
+> ¿Qué versión te resulta más fácil de leer? ¿Cuál preferirías usar en tu TFM? Razona tu respuesta.

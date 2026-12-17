@@ -416,59 +416,40 @@ a[seq(2, 4)]
 
 # Vamos a probar cosas
 
-* Ejercicios de clase
-* Parte 1: Trabajando con vectores
+* Ejercicios de clase: [Parte 1. Trabajando con vectores](ADR-1-Ejercicios.qmd#parte-1){target="_blank"}
+* Tiempo: 15 minutos
 
 
-# ¿Qué forma tienen los objetos?
-
-## Los objetos pueden tener muchos datos organizados en dimensiones
-
-![](img/Tema1/objetos_1.png)
-
+# Matrices y *data frames*
 
 ## Matrices
 
 ```{r}
 #| echo: true
+#| output-location: column
+#| results: hold
 
 A <- matrix(data = 0, nrow = 6, ncol = 5)
 A
-```
-
-
-## Matrices
-
-```{r}
-#| echo: true
-#| eval: false
 
 A <- matrix(data = 1:30, nrow = 6, ncol = 5)
-# ????
+# ¿En qué orden se rellena?
 ```
 
 
-## Extrayendo valores de matrices
+## Extrayendo valores de matrices {.smaller}
 
-* R usa [ ] para referirse a elementos de objetos
-* El orden es siempre [filas, columnas]
-  + M[2,3] devuelve el elemento de la 2ª fila, 3ª columna de la matriz M
-  + M[2,] devuelve todos los elementos de la 2ª fila de la matriz M
+* El orden es siempre [filas, columnas]: `M[2, 3]` es el elemento de la 2ª fila y 3ª columna; `M[2, ]`, toda la 2ª fila
 * Los números entre corchetes se denominan índices (i y j)
-
-
-## Extrayendo valores de matrices
 
 ```{r}
 #| echo: true
+#| output-location: column
+#| results: hold
 
 A <- matrix(data = 1:30, nrow = 6, ncol = 5)
 
 A[3, 4]
-```
-
-```{r}
-#| echo: true
 
 A[c(1:3), 4]
 # ???
@@ -513,8 +494,8 @@ df <- data.frame(
   
 # ¿Probamos cosas?
 
-* Ejercicios de clase
-* Parte 2: Trabajando con matrices y data frames
+* Ejercicios de clase: [Parte 2. Trabajando con matrices y data frames](ADR-1-Ejercicios.qmd#parte-2){target="_blank"}
+* Tiempo: 15 minutos
 
 
 ## Archivos, objetos y proyectos
@@ -580,6 +561,10 @@ rm(list=ls())
 
 `setwd()` lo cambia
 
+::: {.callout-tip appearance="simple"}
+Mejor aún: crea un **proyecto de RStudio** (*File > New Project*). El directorio de trabajo será siempre la carpeta del proyecto y tu script funcionará en cualquier ordenador sin `setwd()`.
+:::
+
 ## Trabajar con datos
 
 * Lectura de datos del disco duro
@@ -634,8 +619,8 @@ data <- read.xlsx("data", sheet = 1)
 
 ## Seguimos practicando
 
-* Ejercicios de clase
-* Parte 3
+* Ejercicios de clase: [Parte 3. Usando ficheros de datos](ADR-1-Ejercicios.qmd#parte-3){target="_blank"}
+* Tiempo: 20 minutos
 
 ## Ejercicios de casa (Homeworks)	
 

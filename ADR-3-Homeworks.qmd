@@ -15,17 +15,19 @@ knitr::opts_chunk$set(echo = TRUE,
 ```
 
 ::: {.callout-note collapse=false}
-Los ejercicios tendréis que entregarlos para la evaluación del curso. Para ello, crea un script de R con RStudio. Ponle el nombre `homeworks_t3.R`. Dicho script deberá estar organizado con comentarios en castellano (poniendo una almohadilla `#` delante) y justo detrás el código necesario para realizar el ejercicio (ver ejemplo debajo). Además, si el ejercicio pide reflexionar sobre el resultado use los comentarios (con la `#`) para indicar sus reflexiones debajo del código. Una vez los tengáis completos deberéis subirlos en la actividad correspondiente de Moodle.
+Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle **antes de la clase siguiente**. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado `Homeworks_t3.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
+
+Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA). Cuando interpretes un test o una figura, sigue la [plantilla de interpretación](normas.qmd#plantilla).
 
 ```{r}
 #| echo: true
 #| eval: false
 
-# Ejercicio 1.
 # Parte 1
+# Ejercicio 1
 seq(1, 40, by = 2)
 
-# Parte 2
+# Ejercicio 2
 seq(1, 40, by = -2)
 # Este código da error porque especifiqué algo mal :)
 
@@ -64,20 +66,67 @@ La función `is.na()` os será de gran ayuda.
 
 # Parte 2: Contraste de hipótesis
 
-**1. Utiliza la función `shapiro.test` para comprobar si las distintas variables abióticas realmente cumplen el supuesto de normalidad. Escribe un comentario en el script indicando para cada variable el valor de "p" y como interpretas dicho resultado (i.e. ¿consideras que tiene distribución normal la variable?).**
+**1. Utiliza la función `shapiro.test` para comprobar si las distintas variables abióticas realmente cumplen el supuesto de normalidad. Escribe un comentario en el script indicando para cada variable el valor de "p" y cómo interpretas dicho resultado (i.e. ¿consideras que tiene distribución normal la variable?).**
+
+> Ten en cuenta que hay más de 4.500 parcelas. Con tantos datos, `shapiro.test()` da p < 0,05 ante desviaciones mínimas de la normalidad. Compara cada resultado con los histogramas de la parte 1 y con un gráfico `qqnorm()`, y comenta si la desviación te parece importante.
 
 **2. Utiliza una función de contraste de hipótesis (i.e. t.test o wilcox.test, dependiendo de la normalidad de las variables) para comprobar si alguna de las variables analizadas podría explicar la presencia/ausencia de *Acer campestre*. Para ello deberéis indicarle al test los valores de la variable en las parcelas con *Acer campestre* y sin *Acer campestre*. Escribe un comentario en el código indicando si aprecias diferencias significativas entre los valores de la variable en los sitios donde está la especie y los que no.**
 
-**3. Carga el fichero `beetles.xslx`. Este conjunto de datos lo he extraído del paquete `KnowBR` y tiene información de observaciones de diferentes especies de escarabajos en la Península Ibérica y Baleares. Además, le he incorporado los valores de 19 variables bioclimáticas en cada una de las observaciones.** 
+> Para cada test, usa la [plantilla de interpretación](normas.qmd#plantilla): no basta con decir que hay diferencias, indica en qué grupo es mayor la variable y cuánto (medias o medianas de cada grupo).
+
+**3. Carga el fichero `beetles.xlsx`. Este conjunto de datos lo he extraído del paquete `KnowBR` y tiene información de observaciones de diferentes especies de escarabajos en la Península Ibérica y Baleares. Además, le he incorporado los valores de 19 variables bioclimáticas en cada una de las observaciones (consulta su significado y unidades en el [diccionario de datos](datos.qmd)).** 
 
 a. Selecciona las 3 especies de escarabajos más frecuentes en la Península Ibérica y filtra el data.frame para quedarte sólo con las filas correspondientes a las observaciones de esas tres especies
 
-b. Utiliza una ANOVA para comparar los valores de la variables `bio_1` (temperatura média anual) en los sitios en los que se encuentran las tres especies. 
+b. Utiliza una ANOVA para comparar los valores de la variable `bio_1` (temperatura media anual, en °C) en los sitios en los que se encuentran las tres especies. Informa del valor de F, sus grados de libertad y la p antes de pasar al test de Tukey.
 
 > ¿Hay diferencias en los valores de temperatura media anual en los que viven las tres especies?
-> ¿Son signficativas esas diferencias?
-> ¿Qué especies viven sitios con temperaturas similares y cuales en sitios con temperaturas diferentes?
+> ¿Son significativas esas diferencias?
+> ¿Qué especies viven en sitios con temperaturas similares y cuales en sitios con temperaturas diferentes?
 
 c. Repite el ejercicio con las variables `bio_7` (rango de temperaturas anual) y `bio_12` (precipitación anual)
 
 > No olvides escribir el código y los comentarios con la explicación de tu interpretación de los resultados.
+
+
+# Parte 3: Revisa este código de IA
+
+Un estudiante pidió a una IA que comprobara si *Acer campestre* vive en parcelas con veranos más cálidos. Este es el script que le devolvió. Se ejecuta sin errores, pero **tiene varios problemas** que llevan a una conclusión equivocada.
+
+```{r}
+# Código generado por una IA a partir de esta petición:
+# "Con Maple data.csv, comprueba si la temperatura de julio es MAYOR en las
+#  parcelas donde está Acer campestre que en las que no está, y dame la conclusión."
+
+maple <- read.csv("data/Tema 3/Maple data.csv")
+
+# Normalidad
+shapiro.test(maple$Temp_july)
+# p < 2.2e-16: la variable no es normal, así que usamos Wilcoxon
+
+# Separamos las parcelas con y sin Acer
+con_acer <- maple[maple$Acer.campestre == 1, ]
+sin_acer <- maple[maple$Acer.campestre == 0, ]
+
+# Test unilateral: ¿mayor temperatura donde está Acer?
+wilcox.test(Temp_july ~ Acer.campestre, data = maple, alternative = "greater")
+
+# Temperatura media en cada grupo
+mean(con_acer$Temp_july)
+mean(sin_acer$Temp_july)
+
+# Conclusión: p = 0, así que la temperatura de julio es mayor en las
+# parcelas con Acer campestre.
+```
+
+**1. Copia el script en tu fichero debajo de un comentario `# Parte 3`, ejecútalo y localiza los problemas (hay al menos cuatro: en la comprobación de la normalidad, en el test, en las medias y en la conclusión).**
+
+**2. Corrige cada problema y escribe encima de cada corrección un comentario que explique qué estaba mal.**
+
+**3. Escribe la conclusión correcta usando la [plantilla de interpretación](normas.qmd#plantilla). ¿Es cierto que *Acer campestre* vive en parcelas con veranos más cálidos?**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+Con una fórmula (`variable ~ grupo`), `alternative = "greater"` compara el **primer nivel** del grupo con el segundo: averigua cuál es el primero. Mira también qué devuelve `mean()` cuando hay `NA` y cómo se escribe una p muy pequeña... si es que lo es.
+:::

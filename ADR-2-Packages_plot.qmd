@@ -105,6 +105,12 @@ devtools::install_github("colearendt/xlsx")
 ```
 
 
+## Vamos a practicar
+
+* Ejercicios de clase: [Parte 1. Paquetes](ADR-2-Ejercicios.qmd#parte-1){target="_blank"}
+* Tiempo: 5 minutos
+
+
 # Graficado
 
 ## Generación de gráficos nuevos {.smaller}
@@ -168,6 +174,12 @@ dat <- data.frame(size = x, group = y)
 
 boxplot(size ~ group, dat)
 ```
+
+
+## Vamos a practicar
+
+* Ejercicios de clase: [Parte 2. Gráficos básicos](ADR-2-Ejercicios.qmd#parte-2){target="_blank"}
+* Tiempo: 10 minutos
 
 
 ## Puedo pasarle múltiples valores
@@ -315,6 +327,28 @@ plot(x, y, pch = 15,
 ?par
 ```
 
+
+## Cuidado: los cambios de `par()` se quedan activos {.smaller}
+
+Todo lo que cambias con `par()` afecta a **todos los gráficos siguientes** hasta que lo deshagas. Guarda la configuración original y restáurala al terminar:
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+#| fig-width: 5
+#| fig-height: 4
+
+op <- par(mfrow = c(1, 2),
+          mar = c(4, 4, 1, 1))
+hist(rnorm(100))
+hist(runif(100))
+par(op)  # vuelve a la configuración anterior
+
+# Ahora vuelve a haber un solo gráfico
+plot(1:10)
+```
+
 ## Añadiendo información a gráficos existentes
 
 * `points(x, y)` añade puntos a gráficos (opciones similares a `plot()`)
@@ -322,6 +356,13 @@ plot(x, y, pch = 15,
 * `segments(x0, y0, x1, y1)` añade líneas, desde un punto a otro
 
 * `polygon(x, y)` añade polígonos
+* `abline(modelo)` añade la recta de un modelo `lm(y ~ x)`: primero la variable del eje y, luego la del eje x
+
+
+## Vamos a practicar
+
+* Ejercicios de clase: [Parte 3. Personalizar y añadir elementos](ADR-2-Ejercicios.qmd#parte-3){target="_blank"}
+* Tiempo: 15 minutos
 
 
 ## Guardando gráficos en el disco duro
@@ -339,6 +380,12 @@ plot(x, y, pch = 15, cex = 2, col = rgb(0.8, 0.1, 0.2))
 dev.off()
 
 ```
+
+
+## Vamos a practicar
+
+* Ejercicios de clase: [Parte 4. Guardar gráficos](ADR-2-Ejercicios.qmd#parte-4){target="_blank"}
+* Tiempo: 5 minutos
 
 
 ## Algunos ejemplos de figuras
@@ -375,11 +422,6 @@ hbin <- hexbin(x, y, xbins = 40)
 
 plot(hbin)
 ```
-
-
-## Vamos a practicar
-
-* Ejercicios de clase
 
 
 ## Ejercicios de casa (Homeworks)	

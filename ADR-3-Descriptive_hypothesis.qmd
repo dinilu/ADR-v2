@@ -63,6 +63,12 @@ boxplot(x, x + rnorm(50))
 ```
 
 
+## Vamos a practicar
+
+* Ejercicios de clase: [Parte 1. Estadística descriptiva](ADR-3-Ejercicios.qmd#parte-1){target="_blank"}
+* Tiempo: 15 minutos
+
+
 # Contraste de hipótesis
 
 
@@ -169,6 +175,40 @@ test[[3]]
 ```
 
 
+## Cuidado con el sentido de la hipótesis {.smaller}
+
+Con dos vectores, `alternative = "greater"` pregunta si el **primero** es mayor que el **segundo**.
+
+Con una fórmula (`medida ~ grupo`), el "primero" es el **primer nivel del factor** (por defecto, por orden alfabético):
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+peso <- c(rnorm(20, 10), rnorm(20, 12))
+grupo <- factor(rep(c("control", "tratado"), each = 20))
+levels(grupo)
+
+# ¿control es MAYOR que tratado?
+t.test(peso ~ grupo, alternative = "greater")$p.value
+
+# ¿control es MENOR que tratado?
+t.test(peso ~ grupo, alternative = "less")$p.value
+```
+
+::: {.callout-warning appearance="simple"}
+Escribe siempre en un comentario qué hipótesis estás comprobando y revisa con `levels()` el orden de los grupos.
+:::
+
+
+## Vamos a practicar
+
+* Ejercicios de clase: [Parte 2. t de Student](ADR-3-Ejercicios.qmd#parte-2){target="_blank"}
+* Tiempo: 20 minutos
+
+
+
 # Test paramétricos *versus* no paramétricos
 
 
@@ -181,7 +221,7 @@ test[[3]]
 
 ## Los test no paramétricos
 
-* Las pruebas no paramétricas no dehen ajustarse a ninguna distribución. 
+* Las pruebas no paramétricas no deben ajustarse a ninguna distribución. 
 * Pueden aplicarse aunque no se cumplan las condiciones de validez paramétricas.
 * Son más robustas, en el sentido de que pueden usarse sin cumplir requisitos, pero tienen menos potencia estadística:
   + Necesitan más tamaño de muestra
@@ -195,8 +235,8 @@ test[[3]]
 | 1 muestra              | t Student (1 muestra) | Wilcoxon (1 muestra)    |
 | 2 muestras dependientes | t Student (pareado)  | Wilcoxon (pareado)      |
 | 2 muestras independientes |	t Student (no pareado) | U Mann-Whitney |
-| > 2 muestras dependientes |	ANOVA de una vía   | Friedman                |
-| > 2 muestras independientes | ANOVA factorial  | Kruskal-Wallis          |
+| > 2 muestras dependientes |	ANOVA de medidas repetidas | Friedman      |
+| > 2 muestras independientes | ANOVA de una vía | Kruskal-Wallis          |
 | Correlación entre dos variables | Pearson      | Spearman                |
 
 
@@ -207,6 +247,49 @@ test[[3]]
   + `ks.test(x, y = c("pnorm", "pgamma", "pbinom"))`
 * Homocedasticidad
   + `var.test(x, y)`
+
+
+## Con muchos datos, Shapiro casi siempre dice "no normal" {.smaller}
+
+Con miles de datos, cualquier desviación mínima de la normal da p < 0,05. Mira **también** el histograma y el gráfico cuantil-cuantil (`qqnorm()`): si los puntos siguen la recta, la aproximación normal es razonable.
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+#| fig-width: 6
+#| fig-height: 3
+
+x <- rt(4500, df = 10)  # casi normal
+shapiro.test(x)$p.value
+
+par(mfrow = c(1, 2))
+hist(x)
+qqnorm(x); qqline(x)
+```
+
+::: {.callout-note appearance="simple"}
+Con muestras grandes, además, el t de Student y la ANOVA son robustos a desviaciones moderadas de la normalidad.
+:::
+
+
+## En un test pareado, comprueba las diferencias {.smaller}
+
+Lo que debe ser normal son las **diferencias** entre las dos medidas de cada individuo, no cada variable por separado.
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+antes <- rnorm(30, 250, 5)
+despues <- antes + rnorm(30, 20, 3)
+
+diferencias <- despues - antes
+shapiro.test(diferencias)
+
+t.test(despues, antes, paired = TRUE)
+```
 
 
 ## ¿Cómo realizo el test no paramétrico?
@@ -238,7 +321,14 @@ wilcox.test(x, y,
 ```
 
 
-## ANOVA (Analisys of Variance)
+## Vamos a practicar
+
+* Ejercicios de clase: [Parte 3. ¿Paramétrico o no paramétrico?](ADR-3-Ejercicios.qmd#parte-3){target="_blank"}
+* Tiempo: 15 minutos
+
+
+
+## ANOVA (*Analysis of Variance*)
 
 * Se usa para comparar medidas entre grupos
 
@@ -300,7 +390,7 @@ TukeyHSD(aov.test)
 ```
 
 ::: {.callout-warning appearance="simple"}
-El resultado de aov no nos da muchos detalles
+Fíjate en `diff` (diferencia de medias entre cada pareja de grupos) y en `p adj` (p corregida por comparaciones múltiples)
 :::
 
 
@@ -311,9 +401,37 @@ El resultado de aov no nos da muchos detalles
 * Los comportamientos predeterminados pueden cambiar (con, por ejemplo, el tamaño de la muestra)
 
 
+## ¿Cómo se informa de un resultado? {.smaller}
+
+* **ANOVA**: el estadístico F, sus grados de libertad y la p, antes del Tukey
+  + *F(2, 27) = 8,4; p = 0,001*: `Df` de `grupos` y de `Residuals` en `summary()`
+* **p muy pequeñas**: si R dice `p-value < 2.2e-16`, escribe *p < 0,001*
+  + Nunca "p vale 2.2e-16" ni "p = 0"
+* **Sentido y magnitud**: no basta con "hay diferencias"
+  + Qué grupo tiene más, y cuánto (medias, medianas o diferencia)
+
+
+## Plantilla para interpretar un contraste
+
+Un bloque de comentarios debajo de cada test (también en el [homework](normas.qmd#plantilla){target="_blank"}):
+
+```{r}
+#| echo: true
+#| eval: false
+
+# Pregunta: ¿difiere la altura de los pinos entre laderas norte y sur?
+# Test: t de Student (datos normales en ambos grupos)
+# Resultado: t = 3,2; gl = 38; p = 0,003
+# Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur (2,3 m más)
+# Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot.
+```
+
+
 ## Vamos a practicar
 
-* Ejercicios de clase
+* Ejercicios de clase: [Parte 4. ANOVA y correlación](ADR-3-Ejercicios.qmd#parte-4){target="_blank"}
+* Tiempo: 20 minutos
+
 
 
 ## Ejercicios de casa (Homeworks)	

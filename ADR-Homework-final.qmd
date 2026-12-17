@@ -1,0 +1,41 @@
+---
+title: 'Análisis de datos con R'
+subtitle: 'Homework final: tu propia pregunta'
+author: 'Diego Nieto Lugilde'
+format: html
+toc: true
+toc-depth: 2
+lightbox: auto
+editor: source
+---
+
+::: {.callout-note collapse=false}
+Este homework cierra el curso y forma parte del 80 % de la nota correspondiente a los homeworks. Crea un script de R con RStudio llamado `Homework_final.R` y entrégalo en la actividad correspondiente de Moodle en la fecha que se indique allí.
+
+Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA). Para interpretar tu test, sigue la [plantilla de interpretación](normas.qmd#plantilla).
+:::
+
+Hasta ahora has respondido a preguntas que te he planteado yo. En este homework **la pregunta la eliges tú**, y la respondes de principio a fin como lo harías en tu TFM: datos, figura, contraste y un párrafo de resultados.
+
+## Qué datos usar
+
+Elige **una** de estas opciones:
+
+- Cualquiera de los conjuntos de datos del curso (`Maple data.csv`, `beetles.xlsx`, `Mammal data.csv`, `penguins`...), con una pregunta **distinta** de las que ya hemos trabajado en clase o en los homeworks.
+- Datos de tu TFM o de tu trabajo, si ya los tienes. En ese caso, incluye un pequeño diccionario de datos (variable, significado y unidades) como comentario al principio del script, como los del [diccionario de datos del curso](datos.qmd).
+
+## Qué tiene que tener tu script
+
+**1. La pregunta.** Al principio del script, en un comentario, escribe tu pregunta en una frase y por qué te parece interesante desde el punto de vista ecológico o ambiental. Por ejemplo: *"¿Viven las tres especies de escarabajos más frecuentes en sitios con distinta precipitación?"*.
+
+**2. Exploración.** Carga los datos, comprueba cuántas observaciones hay, si hay `NA` y los valores mínimos, medios y máximos de las variables que vas a usar.
+
+**3. Una figura.** Una figura que responda visualmente a tu pregunta, aceptable para un documento formal en castellano: ejes con nombre y unidades, leyenda si hace falta. Puedes usar R base o `ggplot2`. Guárdala en un fichero `.png` o `.pdf`.
+
+**4. Un contraste.** El test estadístico adecuado para tu pregunta. Justifica en un comentario por qué lo eliges (tipo de variables, número de grupos, normalidad, datos pareados o independientes).
+
+**5. Un párrafo de resultados.** Un párrafo de 5 a 10 líneas, como comentario al final del script, escrito como en la sección de resultados de un artículo: qué encontraste, con el sentido y la magnitud del efecto y el resultado del test (por ejemplo, *"La precipitación anual fue mayor en los sitios con O. similis (783 mm) que con O. vacca (670 mm; ANOVA, F(2, 3473) = ..., p < 0,001)"*), y qué significa para la especie o el sistema que estudias.
+
+## Cómo se valora
+
+Se aplica la [rúbrica de los homeworks](normas.qmd#rubrica), con especial peso en la **pregunta** (clara y respondible con los datos), la **justificación del test** y el **párrafo de resultados**. Una pregunta sencilla bien respondida vale más que un análisis complicado que no sabes explicar.

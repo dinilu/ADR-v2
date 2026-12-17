@@ -1,0 +1,88 @@
+---
+title: "Cómo trabajar y entregar"
+subtitle: "Evaluación, lista antes de entregar, uso de IA y cómo interpretar un test"
+toc: true
+toc-depth: 2
+lang: es
+---
+
+Esta página reúne las normas comunes a todos los temas. Léela al empezar el curso y vuelve a ella antes de cada entrega.
+
+# Cómo se evalúa el curso
+
+| Actividad | Peso | Cómo se puntúa |
+|---|---|---|
+| Ejercicios de clase (un script por tema) | 10 % | Por **entrega completa y razonada**: cuenta que lo hayas intentado todo y comentado tus resultados, no que todo esté bien. Son tu práctica, equivocarse aquí es parte del aprendizaje. |
+| Homeworks (un script por tema) | 80 % | Se valora **tanto la interpretación como el código**: que el script funcione, que las figuras sean claras y, sobre todo, que expliques qué decides y qué concluyes. |
+| Cuestionario final | 10 % | Preguntas sobre los fundamentos y sobre leer código y salidas de R (qué devuelve esta línea, qué concluyes de este `t.test`, dónde está el error). |
+
+Los homeworks se entregan en Moodle **antes de la clase siguiente**. Al empezar cada clase dedicaremos unos minutos a los errores más repetidos en el homework anterior; el comentario individual que recibas se centrará en lo propio de tu entrega.
+
+## Rúbrica de los homeworks {#rubrica}
+
+| Criterio | Qué se mira |
+|---|---|
+| El script funciona | Se ejecuta de principio a fin en otro ordenador sin errores (ver la lista de abajo). |
+| Código claro y comentado | Comentarios en castellano que dicen qué hace cada bloque. Sin restos de código que no se usa. |
+| Figuras | Ejes con nombre y unidades, en castellano, legibles y sin parámetros arrastrados de figuras anteriores. |
+| Decisiones justificadas | Por qué eliges un test, un número de barras o una transformación. |
+| Interpretación | Resultado, sentido y magnitud del efecto, y conclusión en términos biológicos (ver la plantilla de abajo). |
+
+# Lista "antes de entregar" {#antes-de-entregar}
+
+Comprueba estos puntos antes de subir cualquier script a Moodle:
+
+- [ ] Trabajas dentro de un **proyecto de RStudio** (*File > New Project*) y los datos están en una subcarpeta `data/` del proyecto.
+- [ ] Las rutas son **relativas al proyecto** (`read.csv("data/Tema 1/Traits.csv")`). El script **no contiene `setwd()`** con rutas de tu ordenador (`"C:/Users/..."`).
+- [ ] El script **no contiene `install.packages()`**. Los paquetes se instalan una vez desde la consola; en el script solo va `library()`.
+- [ ] Todo el texto que no es código lleva `#` delante. Una sola línea de texto sin `#` impide que el script se ejecute.
+- [ ] Si has usado `par()` para cambiar `mfrow`, `mar`, colores, etc., lo **restauras** después (`par(mfrow = c(1, 1))` o `op <- par(...)` y luego `par(op)`).
+- [ ] Cada figura aparece una sola vez (borra las versiones de prueba).
+- [ ] **Reinicia R** (*Session > Restart R*) y ejecuta el script entero (*Ctrl + Mayús + Enter*). Si se detiene con un error, no está listo.
+- [ ] Las conclusiones están escritas como comentarios debajo del código que las produce.
+- [ ] Si has usado IA, los bloques correspondientes llevan su comentario `# IA:` (ver abajo).
+
+# Uso de inteligencia artificial {#ia}
+
+Puedes usar IA (ChatGPT, Copilot, Claude...) en los ejercicios y homeworks, con estas condiciones:
+
+1. Puedes usarla para resolver dudas, entender errores y proponer código.
+2. Si un bloque de código lo ha escrito o corregido la IA, márcalo con un comentario `# IA:` y una línea sobre qué le pediste. Por ejemplo:
+
+    ```r
+    # IA: le pedí cómo dibujar dos histogramas superpuestos con transparencia
+    hist(x, col = rgb(1, 0, 0, 0.5))
+    hist(y, col = rgb(0, 0, 1, 0.5), add = TRUE)
+    ```
+
+3. Pídele código en **R base y con las funciones vistas en clase**. Si usa algo que no conoces, pídele que te lo explique y escríbelo con tus palabras en un comentario.
+4. Las **interpretaciones y conclusiones deben ser tuyas**: se evalúan más que el código.
+5. En clase puedo pedirte que expliques **cualquier línea de tu script**. Si no sabes explicarla, no cuenta como tuya.
+
+Declarar el uso de IA no baja la nota. Lo que baja la nota es entregar código que no entiendes o conclusiones que no se corresponden con tus resultados.
+
+## Usos de la IA que te recomiendo
+
+- **Como tutor de errores**: pega el mensaje de error y tu código y pídele que te **explique la causa**, no que lo arregle.
+- **Como generador de código que hay que revisar**: la IA se equivoca de formas muy concretas (una alternativa unilateral al revés, una columna que no existe y devuelve `NULL`, una recta de regresión con las variables cambiadas). Comprueba siempre el resultado con una figura o con lo que sabes de los datos.
+- **Como traductor**: pídele la versión en R base de un código con *tidyverse*, o al revés, y compáralas.
+
+# Cómo interpretar un contraste de hipótesis {#plantilla}
+
+Cada vez que hagas un test en un homework, escribe debajo un bloque de comentarios con esta estructura:
+
+```r
+# Pregunta: ¿difiere la altura de los pinos entre laderas norte y sur?
+# Test: t de Student para dos muestras independientes (datos normales en ambos grupos)
+# Resultado: t = 3,2; gl = 38; p = 0,003
+# Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur (2,3 m más)
+# Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot.
+```
+
+Algunas reglas para rellenarla:
+
+- **Sentido y magnitud**: no basta con "hay diferencias". Di qué grupo tiene más y cuánto (medias o medianas de cada grupo, o la diferencia entre ellas).
+- **Cómo escribir la p**: si R da `p-value < 2.2e-16`, escribe *p < 0,001*. Nunca "p vale 2.2e-16" ni "p = 0".
+- **ANOVA**: informa del estadístico F, sus grados de libertad y la p (con el formato *F(gl entre grupos, gl residuales) = valor; p = ...*, por ejemplo *F(2, 27) = 8,4; p = 0,001*) antes de pasar al test de Tukey.
+- **Correlación**: indica el signo y la fuerza. Un r = -0,48 es una relación negativa moderada, no "ninguna relación".
+- **Conclusión**: tradúcela a lo que significa para la especie, el suelo o el clima, y compárala con lo que ves en la figura.

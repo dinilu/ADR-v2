@@ -1,0 +1,101 @@
+---
+title: 'Análisis de datos con R'
+subtitle: 'Ejercicios de tidyverse'
+author: 'Diego Nieto Lugilde'
+format: html
+toc: true
+toc-depth: 2
+lightbox: auto
+editor: source
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE,
+                      eval = FALSE)
+```
+
+::: {.callout-note collapse=false}
+Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por **entrega completa y razonada**, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado `Ejercicios_t4.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
+
+Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA).
+
+```{r}
+#| echo: true
+#| eval: false
+
+# Parte 1
+# Ejercicio 1
+seq(1, 40, by = 2)
+
+# Ejercicio 2
+seq(1, 40, by = -2)
+# Este código da error porque especifiqué algo mal :)
+
+```
+:::
+
+En este tema vamos a usar datos que ya conoces, los de los temas 1 y 3, para que puedas comparar el código de *tidyverse* con el de R base. Empieza tu script cargando el paquete (si no lo tienes, instálalo una vez **desde la consola** con `install.packages("tidyverse")`):
+
+```{r}
+library(tidyverse)
+```
+
+
+# Parte 1: Datos ordenados con `tidyr` {#parte-1}
+
+**1. Lee el fichero `Abundance.csv` del tema 1 con la función `read_csv()` (con guion bajo) y guárdalo en un objeto llamado `abundancia`. Compara lo que se ve en la consola con lo que obtenías con `read.csv()`. ¿Qué tipo de objeto es ahora?**
+
+**2. La tabla está en formato "ancho": una columna por sitio. ¿Es una tabla *tidy*? Usa `pivot_longer()` para convertirla en una tabla "larga" con tres columnas: `Species`, `Site` y `Abundance`. Guárdala como `abundancia_larga`. ¿Cuántas filas tiene? ¿Por qué?**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+En `pivot_longer()`, el argumento `cols` indica qué columnas se "apilan". Puedes indicarlas por posición (`cols = 2:11`) o diciendo cuáles **no** se apilan (`cols = -Species`). Los argumentos `names_to` y `values_to` dan nombre a las dos columnas nuevas.
+:::
+
+**3. Usa `pivot_wider()` para volver a la tabla original a partir de `abundancia_larga`. Comprueba con `dim()` que tiene las mismas dimensiones que `abundancia`.**
+
+
+# Parte 2: Texto con `stringr` {#parte-2}
+
+**1. Usa `separate()` para dividir la columna `Species` de `abundancia` en dos columnas nuevas, `Genus` (género) y `Epithet` (epíteto específico). Usa el argumento `remove = FALSE` para conservar también la columna original.**
+
+**2. Usa `count()` sobre la tabla anterior para saber cuántas especies hay de cada género. ¿Qué género tiene más especies?**
+
+**3. Usa `str_which()` para saber en qué filas de `abundancia` hay especies del género *Bromus*, y `str_replace()` para cambiar el texto `"Site"` por `"Sitio_"` en la columna `Site` de `abundancia_larga`.**
+
+
+# Parte 3: Manipular datos con `dplyr` {#parte-3}
+
+**1. Usando `abundancia_larga` y tuberías (`|>`), calcula para cada especie su abundancia media y en cuántos sitios está presente. Ordena el resultado de mayor a menor abundancia media. ¿Cuáles son las tres especies más abundantes?**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+Encadena `group_by(Species)`, `summarize()` y `arrange()`. Dentro de `summarize()` puedes crear varias columnas a la vez: `summarize(media = mean(Abundance), presente = sum(Abundance > 0))`. Para ordenar de mayor a menor usa `desc()`.
+:::
+
+> Compara este código con el que usaste en el tema 1 con `apply()` para calcular la abundancia media de cada especie. ¿Cuál te resulta más fácil de leer?
+
+**2. Lee el fichero `Maple data.csv` del tema 3 con `read_csv()`. Quédate solo con las parcelas que tienen dato de `Temp_july` (con `filter()` y `is.na()`) y calcula, para las parcelas con y sin *Acer campestre*, el número de parcelas, la temperatura media de julio y la mediana del pH.**
+
+**3. Usa `mutate()` para crear una columna `Rango_temp` con la diferencia entre la temperatura de julio y la de enero. Con `select()` y `arrange()`, muestra las tres parcelas con mayor rango de temperatura.**
+
+**4. Crea con `mutate()` e `if_else()` una columna `Acer` que diga `"Presente"` o `"Ausente"` en lugar de 1 y 0. Guarda el resultado en el mismo objeto (lo usarás en la parte 4) y cuenta cuántas parcelas hay de cada tipo con `count()`.**
+
+
+# Parte 4: Gráficos con `ggplot2` {#parte-4}
+
+**1. Con los datos de `Maple data.csv` y la columna `Acer` del ejercicio anterior, dibuja con `ggplot()` y `geom_histogram()` el histograma del pH, coloreando las barras según la presencia de *Acer campestre*.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+El color de relleno de las barras se indica dentro de `aes()` con `fill = Acer`. Prueba los argumentos `bins`, `position = "identity"` y `alpha` de `geom_histogram()` para que las dos distribuciones se vean bien superpuestas.
+:::
+
+**2. Dibuja la localización de las parcelas (`X` e `Y`) con `geom_point()`, coloreando los puntos según la presencia de *Acer campestre*. Añade títulos a los ejes y a la leyenda en castellano con `labs()`.**
+
+**3. Guarda la figura del ejercicio 2 en la carpeta `figuras/` de tu proyecto con `ggsave()`.**
+
+> ¿Qué diferencias ves entre dibujar con `ggplot2` y con las funciones de R base que usaste en los temas 2 y 3?

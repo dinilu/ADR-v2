@@ -15,7 +15,9 @@ knitr::opts_chunk$set(echo = TRUE,
 ```
 
 ::: {.callout-note collapse=false}
-Los ejercicios tendréis que entregarlos para la evaluación del curso. Para ello, crea un script de R con RStudio. Ponle el nombre `ejercicios_t2.R`. Dicho script deberá estar organizado con comentarios en castellano (poniendo una almohadilla `#` delante) y justo detrás el código necesario para realizar el ejercicio (ver ejemplo debajo). Además, si el ejercicio pide reflexionar sobre el resultado use los comentarios (con la `#`) para indicar sus reflexiones debajo del código. Una vez los tengáis completos deberéis subirlos en la actividad correspondiente de Moodle.
+Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por **entrega completa y razonada**, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado `Ejercicios_t2.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
+
+Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA).
 
 ```{r}
 #| echo: true
@@ -33,7 +35,20 @@ seq(1, 40, by = -2)
 :::
 
 
-# Parte 1: Gráficas y figuras
+# Parte 1: Paquetes {#parte-1}
+
+**1. Instala el paquete `palmerpenguins` desde la consola de RStudio (no desde el script) y cárgalo en tu script con `library()`. A continuación, escribe `penguins` en tu script y ejecútalo. ¿Qué contiene ese objeto? ¿Cuántas filas y columnas tiene?**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+`install.packages("palmerpenguins")` descarga e instala el paquete en tu ordenador: solo hace falta hacerlo una vez, por eso no debe quedarse en el script. `library(palmerpenguins)` lo carga en la sesión, y sí debe ir en el script porque hay que hacerlo cada vez que abres R. Las funciones `nrow()`, `ncol()` o `dim()` te dirán el tamaño de la tabla.
+:::
+
+**2. Abre la ayuda del conjunto de datos con `?penguins`. ¿En qué unidades está la variable `body_mass_g`? ¿Y `bill_length_mm`? Ahora reinicia R (*Session > Restart R*) y prueba a ejecutar `palmerpenguins::penguins` sin cargar el paquete. ¿Funciona? ¿Por qué?**
+
+
+# Parte 2: Gráficos básicos {#parte-2}
 
 **1. Dibuja un histograma del vector `a` que creaste en los Ejercicios de la Clase anterior.**
 
@@ -53,7 +68,9 @@ La función `hist (x)` dibuja un histograma de los valores almacenados en `x`. S
 La función `abline (a, b)` dibuja una línea en la gráfica ya existente con la pendiente especificada `b` e intercepto `a`. También puede dibujar líneas horizontales o verticales. Para ello, en lugar de especificar los argumentos `a` y `b`, deberás especificar un valor concreto usando `h = valor` o `v = valor`, dependiendo si quieres dibujar una línea horizontal o vertical.
 :::
 
-**4. Crea dos variables correlacionadas `x` e `y`, usando `x <- rnorm (200)` e `y <- x + rnorm (200)` y dibuja `x` vs. `y` y juega con los parámetros de trazado.** 
+# Parte 3: Personalizar y añadir elementos a un gráfico {#parte-3}
+
+**1. Crea dos variables correlacionadas `x` e `y`, usando `x <- rnorm (200)` e `y <- x + rnorm (200)` y dibuja `x` vs. `y` y juega con los parámetros de trazado.** 
 
 ::: {.callout-tip collapse="true"}
 ## Pista
@@ -61,20 +78,44 @@ La función `abline (a, b)` dibuja una línea en la gráfica ya existente con la
 La función `plot (x, y,...)` dibuja los datos de `x` contra los datos de `y`. Es personalizable utilizando una amplia gama de opciones. Puedes consultar todas las opciones con `?plot`
 :::
 
-**5. Usa la función `abline()` para incluir una recta de regresión entre las dos variables.**
+**2. Usa la función `abline()` para incluir una recta de regresión entre las dos variables.**
 
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-Recuerda, además, que la función `abline (a, b)` dibuja una línea en la gráfica ya existente con la pendiente especificada `b` e intercepto `a`. Para calcular los valores de la pendiente, puedes usar la función `lm(x ~ y)`, que genera un modelo lineal entre las dos variables.
+Recuerda, además, que la función `abline (a, b)` dibuja una línea en la gráfica ya existente con la pendiente especificada `b` e intercepto `a`. Para calcular el intercepto y la pendiente puedes usar la función `lm(y ~ x)`, que ajusta un modelo lineal de `y` (variable respuesta, a la izquierda de `~`) en función de `x`. Si guardas el modelo en un objeto (`modelo <- lm(y ~ x)`), `abline(modelo)` dibuja directamente la recta. ¡Ojo con el orden! `lm(x ~ y)` ajusta otra recta distinta.
 :::
 
-**6. Genera un nuevo conjunto de datos `w` correlacionado con `x`, usando `w <- 0.5 * x + rnorm(200)`. Añade este nuevo conjunto de datos al gráfico anterior pero cambiando el color para que se distingan bien los datos de `y` y `w`. Además, añade otra recta de regresión entre `w` y `x`.**
+**3. Genera un nuevo conjunto de datos `w` correlacionado con `x`, usando `w <- 0.5 * x + rnorm(200)`. Añade este nuevo conjunto de datos al gráfico anterior pero cambiando el color para que se distingan bien los datos de `y` y `w`. Además, añade otra recta de regresión entre `w` y `x`.**
 
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-Hay varias funciones (`points(x, y)`, `segments(x0, y0, x1, y1)`, `arrows(x0, y0, x1, y1)`, `polygons(x, y)`), que en lugar de generar gráficos nuevos, dibuja puntos, segmentos de línea, flechas o polígonos en el último gráfico que se haya generado.
+Hay varias funciones (`points(x, y)`, `segments(x0, y0, x1, y1)`, `arrows(x0, y0, x1, y1)`, `polygon(x, y)`), que en lugar de generar gráficos nuevos, dibuja puntos, segmentos de línea, flechas o polígonos en el último gráfico que se haya generado.
 :::
 
-**7. Guarda el gráfico resultante del ejercicio 6 en un archivo de tipo `.png`.**
+**4. Usa `par(mfrow = c(1, 2))` para dibujar, uno al lado del otro, el histograma de `y` y el de `w`. Después, dibuja de nuevo el gráfico de puntos de `x` frente a `y`. ¿Qué ha pasado? Arréglalo restaurando el área de dibujo.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+Los cambios que haces con `par()` se quedan activos para todos los gráficos siguientes hasta que los deshagas. Puedes volver a un solo gráfico con `par(mfrow = c(1, 1))`, o guardar la configuración original antes de cambiarla y restaurarla al final:
+
+```{r}
+op <- par(mfrow = c(1, 2))  # op guarda la configuración anterior
+hist(y)
+hist(w)
+par(op)                     # vuelve a la configuración anterior
+```
+:::
+
+
+# Parte 4: Guardar gráficos {#parte-4}
+
+**1. Guarda el gráfico resultante del ejercicio 3 de la parte 3 en un archivo de tipo `.png` dentro de una carpeta `figuras/` de tu proyecto.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+Funciona igual que `pdf()`, que viste en clase: abre el fichero con `png("figuras/mi_figura.png")`, dibuja el gráfico (todas las líneas, incluidos `points()` y `abline()`) y ciérralo con `dev.off()`. Si la carpeta `figuras/` no existe, créala antes desde el panel *Files* de RStudio.
+:::

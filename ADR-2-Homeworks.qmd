@@ -15,14 +15,15 @@ knitr::opts_chunk$set(echo = TRUE,
 ```
 
 ::: {.callout-note collapse=false}
-Los ejercicios tendréis que entregarlos para la evaluación del curso. Para ello, crea un script de R con RStudio. Ponle el nombre `homeworks_t2.R`. Dicho script deberá estar organizado con comentarios en castellano (poniendo una almohadilla `#` delante) y justo detrás el código necesario para realizar el ejercicio (ver ejemplo debajo). Además, si el ejercicio pide reflexionar sobre el resultado use los comentarios (con la `#`) para indicar sus reflexiones debajo del código. Una vez los tengáis completos deberéis subirlos en la actividad correspondiente de Moodle.
+Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle **antes de la clase siguiente**. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado `Homeworks_t2.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
+
+Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA). Cuando interpretes un test o una figura, sigue la [plantilla de interpretación](normas.qmd#plantilla).
 
 ```{r}
 #| echo: true
 #| eval: false
 
 # Parte 1
-
 # Ejercicio 1
 seq(1, 40, by = 2)
 
@@ -36,13 +37,55 @@ seq(1, 40, by = -2)
 
 ## Parte 1 - Realizando gráficas
 
-**1. Carga de nuevo la tabla de datos almacenada en el fichero "Test Traits.csv". Dibuja tres histogramas en los que se observe la distribución de frecuencias de los valores de altura de las especies (Height), masa foliar (Leaf.Mass) y superficie foliar específica (SLA). Asegurate que los tres histogramas tienen todos el mismo número de barras y su presentación es aceptable para su publicación en un documento formal en español.**
+**1. Carga de nuevo la tabla de datos almacenada en el fichero "Test Traits.csv". Dibuja tres histogramas en los que se observe la distribución de frecuencias de los valores de altura de las especies (Height), masa foliar (Leaf.Mass) y superficie foliar específica (SLA). Asegúrate de que los tres histogramas tienen todos el mismo número de barras y su presentación es aceptable para su publicación en un documento formal en español.**
 
-**2. Realiza un gráfico de puntos en el que se vean la altura de las distintas especies en el eje x y la superficie específica de la hoja (SLA) en el eje y. Cada punto representará las medidas de altura y SLA de cada especie. Viendo el gráfico ¿crées que hay alguna relación entre la altura de las especies y la superficie específica de sus hojas? Argumenta tu respuesta.**
+**2. Realiza un gráfico de puntos en el que se vean la altura de las distintas especies en el eje x y la superficie específica de la hoja (SLA) en el eje y. Cada punto representará las medidas de altura y SLA de cada especie. Viendo el gráfico ¿crees que hay alguna relación entre la altura de las especies y la superficie específica de sus hojas? Argumenta tu respuesta: si crees que hay relación, indica si es positiva o negativa y si te parece fuerte o débil.**
 
-**3. Usa la función `par()` para mejorar la presentación gráfica de la figura. Puedes usar los parámetros que consideres oportunos y generar la gráfica como a ti más te guste. Eso si, debes modificar al menos 2-3 argumentos.**
+**3. Usa la función `par()` para mejorar la presentación gráfica de la figura. Puedes usar los parámetros que consideres oportunos y generar la gráfica como a ti más te guste. Eso sí, debes modificar al menos 2-3 argumentos.**
 
 **4. Repite los ejercicios 2 y 3 dos veces más. Una para comparar la altura de las plantas (Height) con la masa foliar (Leaf.Mass) y otra para comparar la masa foliar (Leaf.Mass) con su superficie foliar específica (SLA).**
+
+> Recuerda restaurar `par()` después de cada figura para que los cambios no se arrastren a la siguiente.
+
+
+## Parte 2 - Revisa este código de IA
+
+Un estudiante pidió a una IA que le ayudara con un análisis parecido al de la parte 1, pero con el fichero `Traits.csv` del tema 1. Este es el script que le devolvió. Parece razonable, pero tiene **varios errores**: unos impiden que se ejecute y otros no dan ningún mensaje de error pero producen figuras o conclusiones equivocadas.
+
+```{r}
+# Código generado por una IA a partir de esta petición:
+# "Con los datos Traits.csv del tema 1, dibuja los histogramas de altura y SLA
+#  con el mismo número de barras, y un gráfico de altura frente a SLA con su
+#  recta de regresión. Dime si hay relación entre las dos variables."
+
+traits <- read.csv("data/Tema 1/Traits.csv")
+
+# Histogramas con el mismo número de barras
+par(mfrow = c(1, 2))
+hist(traits$height, breaks = 6, main = "Altura", xlab = "Altura")
+hist(traits$SLA, breaks = 6, main = "SLA", xlab = "SLA")
+
+# Relación entre altura y SLA
+plot(traits$Height, traits$SLA, pch = 19,
+     xlab = "Altura", ylab = "Superficie foliar específica (SLA)")
+abline(lm(traits$Height ~ traits$SLA), col = "red")
+
+cor(traits$Height, traits$SLA)
+# Conclusión: la correlación es negativa (r = -0,48), así que no hay
+# relación entre la altura y la SLA.
+```
+
+**1. Copia el script en tu fichero debajo de un comentario `# Parte 2`. Ejecútalo línea a línea y localiza todos los errores que encuentres (hay al menos cuatro, contando la conclusión).**
+
+**2. Corrige cada error y escribe encima de cada corrección un comentario que explique qué estaba mal y cómo te diste cuenta.**
+
+**3. Reescribe la conclusión final con tus palabras, indicando el sentido de la relación y si te parece fuerte o débil.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+Comprueba los nombres de las columnas con `names(traits)`, cuenta las barras de cada histograma, fíjate en el tamaño del último gráfico y en si la recta roja sigue a los puntos. Para la conclusión, recuerda qué significa el signo de un coeficiente de correlación.
+:::
 
 
 

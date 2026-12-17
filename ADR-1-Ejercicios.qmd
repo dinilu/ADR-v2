@@ -15,14 +15,16 @@ knitr::opts_chunk$set(echo = TRUE,
 ```
 
 ::: {.callout-note collapse=false}
-Estos ejercicios tendréis que entregarlos para la evaluación del curso. Para ello, crea un script de R con RStudio. Ponle el nombre `Ejercicios_t1.R`. Dicho script deberá estar organizado con comentarios en castellano (poniendo una almohadilla `#` delante) y justo detrás el código necesario para realizar el ejercicio (ver ejemplo debajo). Además, si el ejercicio pide reflexionar sobre el resultado usa los comentarios (con la `#`) para indicar tus reflexiones/conclusiones debajo del código. Una vez los tengáis completos deberéis subirlos en la actividad correspondiente de Moodle.
+Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por **entrega completa y razonada**, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado `Ejercicios_t1.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
+
+Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA).
 
 ```{r}
 #| echo: true
 #| eval: false
 
 # Parte 1
-# Ejercicio 1.
+# Ejercicio 1
 seq(1, 40, by = 2)
 
 # Ejercicio 2
@@ -32,7 +34,7 @@ seq(1, 40, by = -2)
 ```
 :::
 
-# Parte 1: Trabajando con vectores
+# Parte 1: Trabajando con vectores {#parte-1}
 
 **1. Como muchas funciones en R, `seq()` es flexible y puede trabajar de formas muy diferentes. Merece la pena entender cómo y porqué funciona de la forma en la que lo hace. Prueba los siguientes comandos y explica debajo de cada uno de ellos cual es el resultado y porqué crees que devuelve dicho resultado:**
 
@@ -95,7 +97,7 @@ Consulta la página de ayuda por completo... hasta el final.
 :::
 
 
-# Parte 2: Trabajando con matrices y data.frames
+# Parte 2: Trabajando con matrices y data.frames {#parte-2}
 
 **1. Crea una matriz llamada "A" que tenga 12 filas y 8 columnas, donde cada elemento en la matriz sea un número diferente generado aleatoriamente de una distribución normal con una media de 3 y una desviación estándar de 2. Establece una nueva variable "b" que sea igual al elemento en la quinta fila y la sexta columna de "A".**
 
@@ -108,7 +110,7 @@ Aquí necesitas usar la función `matrix()`. Esta función admite una serie de v
 :::
 
 
-**2. Crea un data frame llamado "datos" que contenga la información de los cuatro vectores (i.e., nombres, sexo, altura y peso) de los ejercicios anteriores. Vuelve a calcular el IMC, pero usando los datos almacenados dentro de este data frame e incorpora el resultado como una nueva columna dentro del propio data frame.**
+**2. Crea un data frame llamado "datos" que contenga la información de los cuatro vectores (i.e., nombres, país, peso y altura) de los ejercicios anteriores. Vuelve a calcular el IMC, pero usando los datos almacenados dentro de este data frame e incorpora el resultado como una nueva columna dentro del propio data frame.**
 
 ::: {.callout-tip collapse="true"}
 ## Pista
@@ -117,14 +119,14 @@ Aquí deberás usar la función `data.frame()`. Esta función acepta como argume
 :::
 
 
-# Parte 3: Usando ficheros de datos
+# Parte 3: Usando ficheros de datos {#parte-3}
 
-**1. Lee en R un fichero de datos de ejemplo ("Abundancia.csv") que incluye información sobre la abundancia de varias especies en diferentes sitios y llama al *data frame* resultante "abundancia". Usa `head()`, `names()` y `str()` para explorar la estructura del *data frame* "abundancia". Contesta las siguientes preguntas ¿Cuáles son los nombres de las especies muestreadas? ¿Cuantos sitios se han muestreado?**
+**1. Lee en R un fichero de datos de ejemplo ("Abundance.csv", dentro de la carpeta `Tema 1` de los datos) que incluye información sobre la abundancia de varias especies en diferentes sitios y llama al *data frame* resultante "abundancia". Usa `head()`, `names()` y `str()` para explorar la estructura del *data frame* "abundancia". Contesta las siguientes preguntas ¿Cuáles son los nombres de las especies muestreadas? ¿Cuantos sitios se han muestreado?**
 
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-Usa la función `read.csv(path)`, donde `path` indica la ubicación del archivo en el disco duro y este argumento se introduce como una cadena de texto (entre comillas). Ten en cuenta que los datos se leen en la memoria RAM del ordenador para que R trabaje con ellos. Los cambios que realices en los datos se almacenan solo en la memoria (NO alteran el archivo de datos original). Esta y otras funciones relacionadas (`read.delim()`, `read.table()` y otras) devuelven un *data frame*. A menudo es una buena idea usar la opción `as.is = T`, que impide la conversión de variables de tipo `character` en variables de tipo `factor`.
+Usa la función `read.csv(path)`, donde `path` indica la ubicación del archivo en el disco duro y este argumento se introduce como una cadena de texto (entre comillas). Ten en cuenta que los datos se leen en la memoria RAM del ordenador para que R trabaje con ellos. Los cambios que realices en los datos se almacenan solo en la memoria (NO alteran el archivo de datos original). Esta y otras funciones relacionadas (`read.delim()`, `read.table()` y otras) devuelven un *data frame*. Desde la versión 4.0 de R, las columnas de texto se leen como `character` y ya no se convierten en `factor`, así que no necesitas la opción `as.is = T` que verás en código antiguo. Usa rutas relativas a la carpeta de tu proyecto (por ejemplo, `"data/Tema 1/Abundance.csv"`), nunca rutas absolutas del tipo `"C:/Users/..."`.
 :::
 
 
@@ -169,7 +171,9 @@ La función `ifelse(test, yes, no)` comprueba una condición (`test`) y si se cu
 **7. Usando la matriz "presencia" que creaste y la función `apply()`, calcula la prevalencia de cada especie (i.e. el número de veces que ocurre con respecto al número total de sitios).**
 
 
-**8. Escribe la matriz "presencia" que creaste en un archivo "Presencia.csv".**
+**8. Escribe la matriz "presencia" que creaste en un archivo "Presence.csv".**
+
+> Usa exactamente ese nombre: lo necesitarás en el homework de este tema.
 
 ::: {.callout-tip collapse="true"}
 ## Pista

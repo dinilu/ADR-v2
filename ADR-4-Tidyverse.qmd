@@ -82,7 +82,7 @@ x <- data.frame(
   y = c("a", "b", "c")
 )
 
-as.tibble(x)
+as_tibble(x)
 ```
 
 ## Los datos *tidy* son más fáciles de modificar
@@ -160,6 +160,12 @@ separate(table3,
          into = c("cases", "pop"), 
          sep = "/")
 ```
+
+
+## Vamos a practicar
+
+* Ejercicios de clase: [Parte 1. Datos ordenados con `tidyr`](ADR-4-Ejercicios.qmd#parte-1){target="_blank"}
+* Tiempo: 10 minutos
 
 
 ## Paquete `stringr`
@@ -246,6 +252,12 @@ str_to_lower(sentences)
 
 str_to_upper(sentences)
 ```
+
+
+## Vamos a practicar
+
+* Ejercicios de clase: [Parte 2. Texto con `stringr`](ADR-4-Ejercicios.qmd#parte-2){target="_blank"}
+* Tiempo: 10 minutos
 
 
 ## Paquete `dplyr`
@@ -411,6 +423,33 @@ column_to_rownames(a,
 ```
 
 
+## Todo junto, con datos ecológicos
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+#| message: false
+
+maple <- read_csv("data/Tema 3/Maple data.csv")
+
+maple |>
+  filter(!is.na(Temp_july)) |>
+  group_by(Acer.campestre) |>
+  summarize(n = n(),
+            t_julio = mean(Temp_july),
+            ph = median(pH, na.rm = TRUE))
+```
+
+> Compáralo con lo que harías en R base: `tapply()`, corchetes y varios objetos intermedios.
+
+
+## Vamos a practicar
+
+* Ejercicios de clase: [Parte 3. Manipular datos con `dplyr`](ADR-4-Ejercicios.qmd#parte-3){target="_blank"}
+* Tiempo: 15 minutos
+
+
 ## El paquete `ggplot`
 
 No os voy a dar más tralla, pero es bueno que sepáis que existe y que sepáis que la lógica de su funcionamiento es algo diferente.
@@ -479,6 +518,12 @@ ggplot(mpg,
 ```
 
 
+## Vamos a practicar
+
+* Ejercicios de clase: [Parte 4. Gráficos con `ggplot2`](ADR-4-Ejercicios.qmd#parte-4){target="_blank"}
+* Tiempo: 15 minutos
+
+
 ## Cheatsheets 
 
 Las "chuletas" son geniales para iniciarse en el manejo de ciertos paquetes
@@ -489,3 +534,9 @@ Las "chuletas" son geniales para iniciarse en el manejo de ciertos paquetes
 ## Las Vignettes también...
 
 [https://dplyr.tidyverse.org/](https://dplyr.tidyverse.org/)
+
+
+## Ejercicios de casa (Homeworks)
+
+* En la web de la asignatura (enlace en Moodle)
+* Entregar antes de la siguiente clase

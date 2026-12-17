@@ -11,6 +11,10 @@ website:
         text: MUGAB
       - href: index.qmd
         text: Inicio
+      - href: normas.qmd
+        text: Normas
+      - href: datos.qmd
+        text: Datos
       - href: https://dnietolugilde.com
         text: Profesor
   page-footer: "[Análisis de datos con R](https://dnietolugilde.com/ADR-MUGAB-UCO)"
