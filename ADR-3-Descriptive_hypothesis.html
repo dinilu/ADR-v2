@@ -237,7 +237,7 @@ Diego Nieto Lugilde
 </ul></li>
 <li>Tema 4: Tidyverse
 <ul>
-<li>Datos ordenados (<code>tidyr</code>) y texto (<code>stringr</code>)</li>
+<li>Datos ordenados (<code>tidyr</code>)</li>
 <li>Manipular datos (<code>dplyr</code>)</li>
 <li>Gráficos con <code>ggplot2</code></li>
 </ul></li>
@@ -485,35 +485,17 @@ mean difference
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
 <span id="cb13-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">6</span>, <span class="dv">1</span>)</span>
 <span id="cb13-3"><a></a></span>
-<span id="cb13-4"><a></a><span class="co"># ¿x es más grande que y?</span></span>
-<span id="cb13-5"><a></a>test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(x, y) </span>
-<span id="cb13-6"><a></a></span>
-<span id="cb13-7"><a></a><span class="fu">str</span>(test)</span>
-<span id="cb13-8"><a></a>test<span class="sc">$</span>p.value</span>
-<span id="cb13-9"><a></a>test<span class="sc">$</span>conf.int[<span class="dv">2</span>]</span>
-<span id="cb13-10"><a></a>test[[<span class="dv">3</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-4"><a></a>test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(x, y)</span>
+<span id="cb13-5"><a></a></span>
+<span id="cb13-6"><a></a><span class="co"># Se extraen partes con $</span></span>
+<span id="cb13-7"><a></a>test<span class="sc">$</span>p.value</span>
+<span id="cb13-8"><a></a>test<span class="sc">$</span>conf.int</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>List of 10
- $ statistic  : Named num -4.03
-  ..- attr(*, "names")= chr "t"
- $ parameter  : Named num 55.6
-  ..- attr(*, "names")= chr "df"
- $ p.value    : num 0.000173
- $ conf.int   : num [1:2] -1.71 -0.574
-  ..- attr(*, "conf.level")= num 0.95
- $ estimate   : Named num [1:2] 4.86 6
-  ..- attr(*, "names")= chr [1:2] "mean of x" "mean of y"
- $ null.value : Named num 0
-  ..- attr(*, "names")= chr "difference in means"
- $ stderr     : num 0.284
- $ alternative: chr "two.sided"
- $ method     : chr "Welch Two Sample t-test"
- $ data.name  : chr "x and y"
- - attr(*, "class")= chr "htest"
-[1] 0.0001732149
-[1] -0.5738096
-[1] 0.0001732149</code></pre>
+<pre><code>[1] 0.0001732149
+[1] -1.7104721 -0.5738096
+attr(,"conf.level")
+[1] 0.95</code></pre>
 </div>
 </div></div>
 </section>
@@ -614,16 +596,11 @@ mean difference
 <td>U Mann-Whitney</td>
 </tr>
 <tr class="even">
-<td>&gt; 2 muestras dependientes</td>
-<td>ANOVA de medidas repetidas</td>
-<td>Friedman</td>
-</tr>
-<tr class="odd">
 <td>&gt; 2 muestras independientes</td>
 <td>ANOVA de una vía</td>
 <td>Kruskal-Wallis</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Correlación entre dos variables</td>
 <td>Pearson</td>
 <td>Spearman</td>
@@ -637,7 +614,6 @@ mean difference
 <li>Normalidad
 <ul>
 <li><code>shapiro.test(x)</code></li>
-<li><code>ks.test(x, y = c("pnorm", "pgamma", "pbinom"))</code></li>
 </ul></li>
 <li>Homocedasticidad (varianzas iguales en los grupos)
 <ul>

@@ -160,9 +160,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul class="collapse">
   <li><a href="#parte-1" id="toc-parte-1" class="nav-link active" data-scroll-target="#parte-1">Parte 1: Datos ordenados con <code>tidyr</code></a></li>
-  <li><a href="#parte-2" id="toc-parte-2" class="nav-link" data-scroll-target="#parte-2">Parte 2: Texto con <code>stringr</code></a></li>
-  <li><a href="#parte-3" id="toc-parte-3" class="nav-link" data-scroll-target="#parte-3">Parte 3: Manipular datos con <code>dplyr</code></a></li>
-  <li><a href="#parte-4" id="toc-parte-4" class="nav-link" data-scroll-target="#parte-4">Parte 4: Gráficos con <code>ggplot2</code></a></li>
+  <li><a href="#parte-2" id="toc-parte-2" class="nav-link" data-scroll-target="#parte-2">Parte 2: Manipular datos con <code>dplyr</code></a></li>
+  <li><a href="#parte-3" id="toc-parte-3" class="nav-link" data-scroll-target="#parte-3">Parte 3: Gráficos con <code>ggplot2</code></a></li>
   </ul>
 </nav>
     </div>
@@ -220,7 +219,7 @@ Nota
 </div>
 <section id="parte-1" class="level1">
 <h1>Parte 1: Datos ordenados con <code>tidyr</code></h1>
-<p><em>Tiempo orientativo en clase: 10 minutos.</em></p>
+<p><em>Tiempo orientativo en clase: 15 minutos.</em></p>
 <p><strong>1. Lee el fichero <code>Abundance.csv</code> del tema 1 con la función <code>read_csv()</code> (con guion bajo) y guárdalo en un objeto llamado <code>abundancia</code>. Compara lo que se ve en la consola con lo que obtenías con <code>read.csv()</code>. ¿Qué tipo de objeto es ahora?</strong></p>
 <p><strong>2. La tabla está en formato “ancho”: una columna por sitio. ¿Es una tabla <em>tidy</em>? Usa <code>pivot_longer()</code> para convertirla en una tabla “larga” con tres columnas: <code>Species</code>, <code>Site</code> y <code>Abundance</code>. Guárdala como <code>abundancia_larga</code>. ¿Cuántas filas tiene? ¿Por qué?</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -240,16 +239,11 @@ Pista
 </div>
 </div>
 <p><strong>3. Usa <code>pivot_wider()</code> para volver a la tabla original a partir de <code>abundancia_larga</code>. Comprueba con <code>dim()</code> que tiene las mismas dimensiones que <code>abundancia</code>.</strong></p>
+<p><strong>4. Usa <code>separate()</code> para dividir la columna <code>Species</code> de <code>abundancia</code> en dos columnas nuevas, <code>Genus</code> (género) y <code>Epithet</code> (epíteto específico). Usa el argumento <code>remove = FALSE</code> para conservar también la columna original.</strong></p>
+<p><strong>5. Usa <code>table()</code> sobre la columna <code>Genus</code> de la tabla anterior para saber cuántas especies hay de cada género. ¿Qué género tiene más especies? (En la parte 2 verás <code>count()</code>, que hace lo mismo al estilo de <em>tidyverse</em>).</strong></p>
 </section>
 <section id="parte-2" class="level1">
-<h1>Parte 2: Texto con <code>stringr</code></h1>
-<p><em>Tiempo orientativo en clase: 10 minutos.</em></p>
-<p><strong>1. Usa <code>separate()</code> para dividir la columna <code>Species</code> de <code>abundancia</code> en dos columnas nuevas, <code>Genus</code> (género) y <code>Epithet</code> (epíteto específico). Usa el argumento <code>remove = FALSE</code> para conservar también la columna original.</strong></p>
-<p><strong>2. Usa <code>table()</code> sobre la columna <code>Genus</code> de la tabla anterior para saber cuántas especies hay de cada género. ¿Qué género tiene más especies? (En la parte 3 verás <code>count()</code>, que hace lo mismo al estilo de <em>tidyverse</em>).</strong></p>
-<p><strong>3. <em>(Ampliación)</em> Usa <code>str_which()</code> para saber en qué filas de <code>abundancia</code> hay especies del género <em>Bromus</em>, y <code>str_replace()</code> para cambiar el texto <code>"Site"</code> por <code>"Sitio_"</code> en la columna <code>Site</code> de <code>abundancia_larga</code>.</strong></p>
-</section>
-<section id="parte-3" class="level1">
-<h1>Parte 3: Manipular datos con <code>dplyr</code></h1>
+<h1>Parte 2: Manipular datos con <code>dplyr</code></h1>
 <p><em>Tiempo orientativo en clase: 15 minutos.</em></p>
 <p><strong>1. Usando <code>abundancia_larga</code> y tuberías (<code>|&gt;</code>), calcula para cada especie su abundancia media y en cuántos sitios está presente. Ordena el resultado de mayor a menor abundancia media. ¿Cuáles son las tres especies más abundantes?</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -273,10 +267,10 @@ Pista
 </blockquote>
 <p><strong>2. Lee el fichero <code>Maple data.csv</code> del tema 3 con <code>read_csv()</code>. Quédate solo con las parcelas que tienen dato de <code>Temp_july</code> (con <code>filter()</code> y <code>is.na()</code>) y calcula, para las parcelas con y sin <em>Acer campestre</em>, el número de parcelas, la temperatura media de julio y la mediana del pH.</strong></p>
 <p><strong>3. <em>(Ampliación)</em> Usa <code>mutate()</code> para crear una columna <code>Rango_temp</code> con la diferencia entre la temperatura de julio y la de enero. Con <code>select()</code> y <code>arrange()</code>, muestra las tres parcelas con mayor rango de temperatura.</strong></p>
-<p><strong>4. Crea con <code>mutate()</code> e <code>if_else()</code> una columna <code>Acer</code> que diga <code>"Presente"</code> o <code>"Ausente"</code> en lugar de 1 y 0. Guarda el resultado en el mismo objeto (lo usarás en la parte 4) y cuenta cuántas parcelas hay de cada tipo con <code>count()</code>.</strong></p>
+<p><strong>4. Crea con <code>mutate()</code> e <code>if_else()</code> una columna <code>Acer</code> que diga <code>"Presente"</code> o <code>"Ausente"</code> en lugar de 1 y 0. Guarda el resultado en el mismo objeto (lo usarás en la parte 3) y cuenta cuántas parcelas hay de cada tipo con <code>count()</code>.</strong></p>
 </section>
-<section id="parte-4" class="level1">
-<h1>Parte 4: Gráficos con <code>ggplot2</code></h1>
+<section id="parte-3" class="level1">
+<h1>Parte 3: Gráficos con <code>ggplot2</code></h1>
 <p><em>Tiempo orientativo en clase: 15 minutos.</em></p>
 <p><strong>1. Con los datos de <code>Maple data.csv</code> y la columna <code>Acer</code> del ejercicio anterior, dibuja con <code>ggplot()</code> y <code>geom_histogram()</code> el histograma del pH, coloreando las barras según la presencia de <em>Acer campestre</em>.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">

@@ -237,7 +237,7 @@ Diego Nieto Lugilde
 </ul></li>
 <li>Tema 4: Tidyverse
 <ul>
-<li>Datos ordenados (<code>tidyr</code>) y texto (<code>stringr</code>)</li>
+<li>Datos ordenados (<code>tidyr</code>)</li>
 <li>Manipular datos (<code>dplyr</code>)</li>
 <li>Gráficos con <code>ggplot2</code></li>
 </ul></li>
@@ -291,20 +291,8 @@ Diego Nieto Lugilde
 </section>
 <section id="puedo-encontrar-paquetes-en-algún-otro-sitio" class="slide level2 smaller">
 <h2>¿Puedo encontrar paquetes en algún otro sitio?</h2>
-<p>Sí. Hay paquetes fuera de CRAN, en sitios como GitHub o GitLab. Se instalan con el paquete <code>devtools</code>:</p>
-<div class="columns">
-<div class="column" style="width:50%;">
+<p>Sí. Hay paquetes fuera de CRAN, en sitios como GitHub o GitLab (se instalan con <code>devtools::install_github()</code>). En este curso <strong>solo usaremos paquetes de CRAN</strong>.</p>
 <p><a href="img/Tema2/GitHub.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="img/Tema2/GitHub.png"></a></p>
-</div><div class="column" style="width:50%;">
-<div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="fu">install.packages</span>(<span class="st">"devtools"</span>)</span>
-<span id="cb4-2"><a></a><span class="fu">library</span>(devtools)</span>
-<span id="cb4-3"><a></a></span>
-<span id="cb4-4"><a></a><span class="fu">install_github</span>(<span class="st">"colearendt/xlsx"</span>)</span>
-<span id="cb4-5"><a></a><span class="do">## o</span></span>
-<span id="cb4-6"><a></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"colearendt/xlsx"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</div></div>
 </section>
 <section id="vamos-a-practicar" class="slide level2">
 <h2>Vamos a practicar</h2>
@@ -322,12 +310,12 @@ Diego Nieto Lugilde
 <h2>Generación de gráficos nuevos</h2>
 <p><code>plot()</code> es una función genérica que funciona con muchos objetos diferentes</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a><span class="co"># plot(x, y)</span></span>
-<span id="cb5-2"><a></a><span class="fu">plot</span>(<span class="dv">5</span>, <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="co"># plot(x, y)</span></span>
+<span id="cb4-2"><a></a><span class="fu">plot</span>(<span class="dv">5</span>, <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-6-1.png" width="960"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-5-1.png" width="960"></a></p>
 </figure>
 </div>
 </div>
@@ -341,13 +329,13 @@ Diego Nieto Lugilde
 <section id="histogramas" class="slide level2">
 <h2>Histogramas</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
-<span id="cb6-2"><a></a></span>
-<span id="cb6-3"><a></a><span class="fu">hist</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
+<span id="cb5-2"><a></a></span>
+<span id="cb5-3"><a></a><span class="fu">hist</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-7-1.png" width="960"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-6-1.png" width="960"></a></p>
 </figure>
 </div>
 </div>
@@ -358,54 +346,37 @@ Diego Nieto Lugilde
 <p><code>breaks</code> es solo una <strong>sugerencia</strong>: R elige cortes “bonitos”. Para controlar exactamente las barras, da los cortes con <code>seq()</code></p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">200</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
-<span id="cb7-2"><a></a></span>
-<span id="cb7-3"><a></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>))</span>
-<span id="cb7-4"><a></a><span class="fu">hist</span>(x, <span class="at">breaks =</span> <span class="dv">6</span>)   <span class="co"># quizá no salen 6</span></span>
-<span id="cb7-5"><a></a>cortes <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">min</span>(x), <span class="fu">max</span>(x),</span>
-<span id="cb7-6"><a></a>              <span class="at">length.out =</span> <span class="dv">7</span>)</span>
-<span id="cb7-7"><a></a><span class="fu">hist</span>(x, <span class="at">breaks =</span> cortes,  <span class="co"># 6 barras</span></span>
-<span id="cb7-8"><a></a>     <span class="at">main =</span> <span class="st">"Seis barras exactas"</span>,</span>
-<span id="cb7-9"><a></a>     <span class="at">xlab =</span> <span class="st">"Valor"</span>, <span class="at">ylab =</span> <span class="st">"Frecuencia"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">200</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
+<span id="cb6-2"><a></a></span>
+<span id="cb6-3"><a></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>))</span>
+<span id="cb6-4"><a></a><span class="fu">hist</span>(x, <span class="at">breaks =</span> <span class="dv">6</span>)   <span class="co"># quizá no salen 6</span></span>
+<span id="cb6-5"><a></a>cortes <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">min</span>(x), <span class="fu">max</span>(x),</span>
+<span id="cb6-6"><a></a>              <span class="at">length.out =</span> <span class="dv">7</span>)</span>
+<span id="cb6-7"><a></a><span class="fu">hist</span>(x, <span class="at">breaks =</span> cortes,  <span class="co"># 6 barras</span></span>
+<span id="cb6-8"><a></a>     <span class="at">main =</span> <span class="st">"Seis barras exactas"</span>,</span>
+<span id="cb6-9"><a></a>     <span class="at">xlab =</span> <span class="st">"Valor"</span>, <span class="at">ylab =</span> <span class="st">"Frecuencia"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-8-1.png" width="480"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-7-1.png" width="480"></a></p>
 </figure>
 </div>
 </div>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a><span class="fu">par</span>(op)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a><span class="fu">par</span>(op)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div></div>
 </section>
 <section id="gráficas-de-barras" class="slide level2">
 <h2>Gráficas de barras</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
-<span id="cb9-2"><a></a><span class="fu">names</span>(x) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"tr_"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span>
-<span id="cb9-3"><a></a></span>
-<span id="cb9-4"><a></a><span class="fu">barplot</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
+<span id="cb8-2"><a></a><span class="fu">names</span>(x) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"tr_"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span>
+<span id="cb8-3"><a></a></span>
+<span id="cb8-4"><a></a><span class="fu">barplot</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-9-1.png" width="960"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="gráficas-de-barras-apiladas-o-paralelas" class="slide level2">
-<h2>Gráficas de barras apiladas o paralelas</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">3</span>), <span class="at">nrow =</span> <span class="dv">3</span>, <span class="at">ncol =</span> <span class="dv">10</span>)</span>
-<span id="cb10-2"><a></a><span class="fu">colnames</span>(x) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"tr_"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span>
-<span id="cb10-3"><a></a><span class="fu">rownames</span>(x) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"high"</span>, <span class="st">"med"</span>, <span class="st">"low"</span>)</span>
-<span id="cb10-4"><a></a></span>
-<span id="cb10-5"><a></a><span class="fu">barplot</span>(x, <span class="at">legend =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-10-1.png" width="960"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-8-1.png" width="960"></a></p>
 </figure>
 </div>
 </div>
@@ -414,15 +385,15 @@ Diego Nieto Lugilde
 <section id="boxplots" class="slide level2">
 <h2>Boxplots</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
-<span id="cb11-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"high"</span>, <span class="st">"med"</span>, <span class="st">"low"</span>), <span class="dv">10</span>)</span>
-<span id="cb11-3"><a></a>dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">size =</span> x, <span class="at">group =</span> y)</span>
-<span id="cb11-4"><a></a></span>
-<span id="cb11-5"><a></a><span class="fu">boxplot</span>(size <span class="sc">~</span> group, dat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
+<span id="cb9-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"high"</span>, <span class="st">"med"</span>, <span class="st">"low"</span>), <span class="dv">10</span>)</span>
+<span id="cb9-3"><a></a>dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">size =</span> x, <span class="at">group =</span> y)</span>
+<span id="cb9-4"><a></a></span>
+<span id="cb9-5"><a></a><span class="fu">boxplot</span>(size <span class="sc">~</span> group, dat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-11-1.png" width="960"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-9-1.png" width="960"></a></p>
 </figure>
 </div>
 </div>
@@ -438,15 +409,15 @@ Diego Nieto Lugilde
 <section id="puedo-pasarle-múltiples-valores-y-opciones" class="slide level2">
 <h2>Puedo pasarle múltiples valores y opciones</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
-<span id="cb12-2"><a></a>y <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">:</span><span class="dv">1</span></span>
-<span id="cb12-3"><a></a></span>
-<span id="cb12-4"><a></a><span class="fu">plot</span>(x, y, <span class="at">main =</span> <span class="st">"A plot"</span>, <span class="at">xlab =</span> <span class="st">"Temperature"</span>,</span>
-<span id="cb12-5"><a></a>    <span class="at">ylab =</span> <span class="st">"Pirates"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb10-2"><a></a>y <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">:</span><span class="dv">1</span></span>
+<span id="cb10-3"><a></a></span>
+<span id="cb10-4"><a></a><span class="fu">plot</span>(x, y, <span class="at">main =</span> <span class="st">"A plot"</span>, <span class="at">xlab =</span> <span class="st">"Temperature"</span>,</span>
+<span id="cb10-5"><a></a>    <span class="at">ylab =</span> <span class="st">"Pirates"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-12-1.png" width="960"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-10-1.png" width="960"></a></p>
 </figure>
 </div>
 </div>
@@ -456,21 +427,21 @@ Diego Nieto Lugilde
 <h2>Puedo cambiar la conexión entre puntos…</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
-<span id="cb13-2"><a></a>y <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">:</span><span class="dv">1</span></span>
-<span id="cb13-3"><a></a></span>
-<span id="cb13-4"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>))</span>
-<span id="cb13-5"><a></a><span class="fu">plot</span>(x, y)</span>
-<span id="cb13-6"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"l"</span>)</span>
-<span id="cb13-7"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"b"</span>)</span>
-<span id="cb13-8"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"h"</span>)</span>
-<span id="cb13-9"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"o"</span>)</span>
-<span id="cb13-10"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"s"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb11-2"><a></a>y <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">:</span><span class="dv">1</span></span>
+<span id="cb11-3"><a></a></span>
+<span id="cb11-4"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>))</span>
+<span id="cb11-5"><a></a><span class="fu">plot</span>(x, y)</span>
+<span id="cb11-6"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"l"</span>)</span>
+<span id="cb11-7"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"b"</span>)</span>
+<span id="cb11-8"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"h"</span>)</span>
+<span id="cb11-9"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"o"</span>)</span>
+<span id="cb11-10"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"s"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-13-1.png" width="576"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-11-1.png" width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -480,21 +451,21 @@ Diego Nieto Lugilde
 <h2>… pero cuidado con el orden de los datos</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
-<span id="cb14-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
-<span id="cb14-3"><a></a></span>
-<span id="cb14-4"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>))</span>
-<span id="cb14-5"><a></a><span class="fu">plot</span>(x, y)</span>
-<span id="cb14-6"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"l"</span>)</span>
-<span id="cb14-7"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"b"</span>)</span>
-<span id="cb14-8"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"h"</span>)</span>
-<span id="cb14-9"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"o"</span>)</span>
-<span id="cb14-10"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"s"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span id="cb12-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span id="cb12-3"><a></a></span>
+<span id="cb12-4"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>))</span>
+<span id="cb12-5"><a></a><span class="fu">plot</span>(x, y)</span>
+<span id="cb12-6"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"l"</span>)</span>
+<span id="cb12-7"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"b"</span>)</span>
+<span id="cb12-8"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"h"</span>)</span>
+<span id="cb12-9"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"o"</span>)</span>
+<span id="cb12-10"><a></a><span class="fu">plot</span>(x, y, <span class="at">type =</span> <span class="st">"s"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-14-1.png" width="576"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-12-1.png" width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -504,17 +475,17 @@ Diego Nieto Lugilde
 <h2>Puedo cambiar el tipo de puntos</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
-<span id="cb15-2"><a></a></span>
-<span id="cb15-3"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>))</span>
-<span id="cb15-4"><a></a><span class="fu">plot</span>(x, <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">10</span>))</span>
-<span id="cb15-5"><a></a><span class="fu">plot</span>(x, <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">10</span>), <span class="at">pch =</span> <span class="dv">2</span>)</span>
-<span id="cb15-6"><a></a><span class="fu">plot</span>(x, <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">10</span>), <span class="at">pch =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb13-2"><a></a></span>
+<span id="cb13-3"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb13-4"><a></a><span class="fu">plot</span>(x, <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">10</span>))</span>
+<span id="cb13-5"><a></a><span class="fu">plot</span>(x, <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">10</span>), <span class="at">pch =</span> <span class="dv">2</span>)</span>
+<span id="cb13-6"><a></a><span class="fu">plot</span>(x, <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">10</span>), <span class="at">pch =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-15-1.png" width="384"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-13-1.png" width="384"></a></p>
 </figure>
 </div>
 </div>
@@ -524,20 +495,20 @@ Diego Nieto Lugilde
 <h2>Puedo cambiar el tamaño de puntos</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
-<span id="cb16-2"><a></a>y <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
-<span id="cb16-3"><a></a></span>
-<span id="cb16-4"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>))</span>
-<span id="cb16-5"><a></a><span class="fu">plot</span>(x, y)</span>
-<span id="cb16-6"><a></a><span class="fu">plot</span>(x, y, <span class="at">cex =</span> <span class="dv">2</span>)</span>
-<span id="cb16-7"><a></a><span class="fu">plot</span>(x, y, </span>
-<span id="cb16-8"><a></a>     <span class="at">cex =</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">3</span>, </span>
-<span id="cb16-9"><a></a>               <span class="at">length.out =</span> <span class="dv">10</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb14-2"><a></a>y <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb14-3"><a></a></span>
+<span id="cb14-4"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb14-5"><a></a><span class="fu">plot</span>(x, y)</span>
+<span id="cb14-6"><a></a><span class="fu">plot</span>(x, y, <span class="at">cex =</span> <span class="dv">2</span>)</span>
+<span id="cb14-7"><a></a><span class="fu">plot</span>(x, y, </span>
+<span id="cb14-8"><a></a>     <span class="at">cex =</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">3</span>, </span>
+<span id="cb14-9"><a></a>               <span class="at">length.out =</span> <span class="dv">10</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-16-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-16-1.png" width="384"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-14-1.png" width="384"></a></p>
 </figure>
 </div>
 </div>
@@ -551,22 +522,22 @@ Diego Nieto Lugilde
 </ul>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
-<span id="cb17-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">each =</span> <span class="dv">10</span>)</span>
-<span id="cb17-3"><a></a></span>
-<span id="cb17-4"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
-<span id="cb17-5"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">15</span>)</span>
-<span id="cb17-6"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">15</span>,</span>
-<span id="cb17-7"><a></a>     <span class="at">col =</span> <span class="st">"dark green"</span>)</span>
-<span id="cb17-8"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">15</span>,</span>
-<span id="cb17-9"><a></a>     <span class="at">col =</span> <span class="st">"#352575"</span>)</span>
-<span id="cb17-10"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">15</span>,</span>
-<span id="cb17-11"><a></a>     <span class="at">col =</span> <span class="fu">rgb</span>(<span class="fl">0.8</span>,<span class="fl">0.1</span>,<span class="fl">0.2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span id="cb15-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">each =</span> <span class="dv">10</span>)</span>
+<span id="cb15-3"><a></a></span>
+<span id="cb15-4"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb15-5"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">15</span>)</span>
+<span id="cb15-6"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">15</span>,</span>
+<span id="cb15-7"><a></a>     <span class="at">col =</span> <span class="st">"dark green"</span>)</span>
+<span id="cb15-8"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">15</span>,</span>
+<span id="cb15-9"><a></a>     <span class="at">col =</span> <span class="st">"#352575"</span>)</span>
+<span id="cb15-10"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">15</span>,</span>
+<span id="cb15-11"><a></a>     <span class="at">col =</span> <span class="fu">rgb</span>(<span class="fl">0.8</span>,<span class="fl">0.1</span>,<span class="fl">0.2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-17-1.png" width="480"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-15-1.png" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -576,7 +547,7 @@ Diego Nieto Lugilde
 <h2>Muchas más opciones en la función <code>par()</code></h2>
 <p>70 opciones diferentes para controlar los gráficos!</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a>?par</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a>?par</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="cuidado-los-cambios-de-par-se-quedan-activos" class="slide level2 smaller">
@@ -584,26 +555,26 @@ Diego Nieto Lugilde
 <p>Todo lo que cambias con <code>par()</code> afecta a <strong>todos los gráficos siguientes</strong> hasta que lo deshagas. Guarda la configuración original y restáurala al terminar:</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb19-2"><a></a>          <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
-<span id="cb19-3"><a></a><span class="fu">hist</span>(<span class="fu">rnorm</span>(<span class="dv">100</span>))</span>
-<span id="cb19-4"><a></a><span class="fu">hist</span>(<span class="fu">runif</span>(<span class="dv">100</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb17-2"><a></a>          <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb17-3"><a></a><span class="fu">hist</span>(<span class="fu">rnorm</span>(<span class="dv">100</span>))</span>
+<span id="cb17-4"><a></a><span class="fu">hist</span>(<span class="fu">runif</span>(<span class="dv">100</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-19-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-19-1.png" width="480"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-17-1.png" width="480"></a></p>
 </figure>
 </div>
 </div>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a><span class="fu">par</span>(op)  <span class="co"># vuelve a la configuración anterior</span></span>
-<span id="cb20-2"><a></a></span>
-<span id="cb20-3"><a></a><span class="co"># Ahora vuelve a haber un solo gráfico</span></span>
-<span id="cb20-4"><a></a><span class="fu">plot</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a><span class="fu">par</span>(op)  <span class="co"># vuelve a la configuración anterior</span></span>
+<span id="cb18-2"><a></a></span>
+<span id="cb18-3"><a></a><span class="co"># Ahora vuelve a haber un solo gráfico</span></span>
+<span id="cb18-4"><a></a><span class="fu">plot</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-19-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-19-2.png" width="480"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-17-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-17-2.png" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -623,24 +594,24 @@ Diego Nieto Lugilde
 <h2>Texto y leyendas</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">50</span>)</span>
-<span id="cb21-2"><a></a>y <span class="ot">&lt;-</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">50</span>)</span>
-<span id="cb21-3"><a></a>w <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">50</span>)</span>
-<span id="cb21-4"><a></a></span>
-<span id="cb21-5"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"grey40"</span>)</span>
-<span id="cb21-6"><a></a><span class="fu">points</span>(x, w, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"red"</span>)</span>
-<span id="cb21-7"><a></a><span class="co"># cor() calcula la correlación (al final del tema)</span></span>
-<span id="cb21-8"><a></a><span class="fu">text</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="dv">2</span>, <span class="at">labels =</span> <span class="fu">paste</span>(<span class="st">"r ="</span>,</span>
-<span id="cb21-9"><a></a>     <span class="fu">round</span>(<span class="fu">cor</span>(x, y), <span class="dv">2</span>)))</span>
-<span id="cb21-10"><a></a><span class="fu">legend</span>(<span class="st">"bottomright"</span>,</span>
-<span id="cb21-11"><a></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"y"</span>, <span class="st">"w"</span>),</span>
-<span id="cb21-12"><a></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey40"</span>, <span class="st">"red"</span>),</span>
-<span id="cb21-13"><a></a>       <span class="at">pch =</span> <span class="dv">19</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">50</span>)</span>
+<span id="cb19-2"><a></a>y <span class="ot">&lt;-</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">50</span>)</span>
+<span id="cb19-3"><a></a>w <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">50</span>)</span>
+<span id="cb19-4"><a></a></span>
+<span id="cb19-5"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"grey40"</span>)</span>
+<span id="cb19-6"><a></a><span class="fu">points</span>(x, w, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"red"</span>)</span>
+<span id="cb19-7"><a></a><span class="co"># cor() calcula la correlación (al final del tema)</span></span>
+<span id="cb19-8"><a></a><span class="fu">text</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="dv">2</span>, <span class="at">labels =</span> <span class="fu">paste</span>(<span class="st">"r ="</span>,</span>
+<span id="cb19-9"><a></a>     <span class="fu">round</span>(<span class="fu">cor</span>(x, y), <span class="dv">2</span>)))</span>
+<span id="cb19-10"><a></a><span class="fu">legend</span>(<span class="st">"bottomright"</span>,</span>
+<span id="cb19-11"><a></a>       <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"y"</span>, <span class="st">"w"</span>),</span>
+<span id="cb19-12"><a></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey40"</span>, <span class="st">"red"</span>),</span>
+<span id="cb19-13"><a></a>       <span class="at">pch =</span> <span class="dv">19</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-20-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-20-1.png" width="480"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-18-1.png" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -656,14 +627,14 @@ Diego Nieto Lugilde
 <section id="guardando-gráficos-en-el-disco-duro" class="slide level2">
 <h2>Guardando gráficos en el disco duro</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
-<span id="cb22-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">each =</span> <span class="dv">10</span>)</span>
-<span id="cb22-3"><a></a></span>
-<span id="cb22-4"><a></a><span class="fu">pdf</span>(<span class="st">"figures/Figure_1.pdf"</span>) </span>
-<span id="cb22-5"><a></a></span>
-<span id="cb22-6"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">15</span>, <span class="at">cex =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="fu">rgb</span>(<span class="fl">0.8</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span>))</span>
-<span id="cb22-7"><a></a></span>
-<span id="cb22-8"><a></a><span class="fu">dev.off</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span id="cb20-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">each =</span> <span class="dv">10</span>)</span>
+<span id="cb20-3"><a></a></span>
+<span id="cb20-4"><a></a><span class="fu">pdf</span>(<span class="st">"figures/Figure_1.pdf"</span>) </span>
+<span id="cb20-5"><a></a></span>
+<span id="cb20-6"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">15</span>, <span class="at">cex =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="fu">rgb</span>(<span class="fl">0.8</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span>))</span>
+<span id="cb20-7"><a></a></span>
+<span id="cb20-8"><a></a><span class="fu">dev.off</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>png 
   2 </code></pre>
@@ -679,41 +650,23 @@ Diego Nieto Lugilde
 </section>
 <section id="algunos-ejemplos-de-figuras" class="slide level2">
 <h2>Algunos ejemplos de figuras</h2>
-<p><a href="img/Tema2/Example_figures.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img data-src="img/Tema2/Example_figures.png"></a></p>
+<p><a href="img/Tema2/Example_figures.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img data-src="img/Tema2/Example_figures.png"></a></p>
 </section>
-<section id="como-visualizo-cuando-tengo-grandes-cantidades-de-datos" class="slide level2">
-<h2>¿Como visualizo cuando tengo grandes cantidades de datos?</h2>
+<section id="cómo-visualizo-grandes-cantidades-de-datos" class="slide level2">
+<h2>¿Cómo visualizo grandes cantidades de datos?</h2>
+<p>Con miles de puntos, usa colores <strong>semitransparentes</strong>: el cuarto argumento de <code>rgb()</code> es la opacidad (0 a 1)</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">20000</span>)</span>
-<span id="cb24-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">20000</span>)</span>
-<span id="cb24-3"><a></a></span>
-<span id="cb24-4"><a></a><span class="fu">plot</span>(x, y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">20000</span>)</span>
+<span id="cb22-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">20000</span>)</span>
+<span id="cb22-3"><a></a></span>
+<span id="cb22-4"><a></a><span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">16</span>,</span>
+<span id="cb22-5"><a></a>     <span class="at">col =</span> <span class="fu">rgb</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.05</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-22-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-22-1.png" width="960"></a></p>
-</figure>
-</div>
-</div>
-</div></div>
-</section>
-<section id="como-visualizo-cuando-tengo-grandes-cantidades-de-datos-1" class="slide level2">
-<h2>¿Como visualizo cuando tengo grandes cantidades de datos?</h2>
-<div class="cell columns column-output-location">
-<div class="column">
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a></a><span class="fu">install.packages</span>(<span class="st">"hexbin"</span>) </span>
-<span id="cb25-2"><a></a><span class="fu">library</span>(hexbin)</span>
-<span id="cb25-3"><a></a></span>
-<span id="cb25-4"><a></a>hbin <span class="ot">&lt;-</span> <span class="fu">hexbin</span>(x, y, <span class="at">xbins =</span> <span class="dv">40</span>)</span>
-<span id="cb25-5"><a></a></span>
-<span id="cb25-6"><a></a><span class="fu">plot</span>(hbin)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div><div class="column">
-<div class="cell-output-display">
-<div>
-<figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-23-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-23-1.png" width="960"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-20-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-20-1.png" width="960"></a></p>
 </figure>
 </div>
 </div>
@@ -728,20 +681,20 @@ Diego Nieto Lugilde
 <h2>Ya hemos visto algunas funciones en los ejercicios de la clase anterior</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
-<span id="cb26-2"><a></a></span>
-<span id="cb26-3"><a></a><span class="fu">min</span>(x); <span class="fu">mean</span>(x); <span class="fu">median</span>(x); <span class="fu">max</span>(x)</span>
-<span id="cb26-4"><a></a><span class="fu">quantile</span>(x)</span>
-<span id="cb26-5"><a></a><span class="fu">sd</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb23-2"><a></a></span>
+<span id="cb23-3"><a></a><span class="fu">min</span>(x); <span class="fu">mean</span>(x); <span class="fu">median</span>(x); <span class="fu">max</span>(x)</span>
+<span id="cb23-4"><a></a><span class="fu">quantile</span>(x)</span>
+<span id="cb23-5"><a></a><span class="fu">sd</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -2.029563
-[1] -0.0908187
-[1] -0.09398205
-[1] 1.908961
-         0%         25%         50%         75%        100% 
--2.02956287 -0.61711058 -0.09398205  0.46550403  1.90896133 
-[1] 0.8829077</code></pre>
+<pre><code>[1] -2.853655
+[1] -0.1242325
+[1] -0.276711
+[1] 2.000967
+        0%        25%        50%        75%       100% 
+-2.8536553 -0.6768444 -0.2767110  0.4927987  2.0009671 
+[1] 0.9988091</code></pre>
 </div>
 </div></div>
 </section>
@@ -749,14 +702,14 @@ Diego Nieto Lugilde
 <h2>Algunas de ellas para hacerlo de forma gráfica</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>))</span>
-<span id="cb28-2"><a></a><span class="fu">hist</span>(x)</span>
-<span id="cb28-3"><a></a><span class="fu">boxplot</span>(x, x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">50</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>))</span>
+<span id="cb25-2"><a></a><span class="fu">hist</span>(x)</span>
+<span id="cb25-3"><a></a><span class="fu">boxplot</span>(x, x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">50</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-25-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-25-1.png" width="288"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-22-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-22-1.png" width="288"></a></p>
 </figure>
 </div>
 </div>
@@ -767,26 +720,26 @@ Diego Nieto Lugilde
 <p>Para informar del <strong>sentido y la magnitud</strong> de una diferencia necesitamos los valores de cada grupo</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a></a>peso <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="dv">10</span>), <span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="dv">12</span>))</span>
-<span id="cb29-2"><a></a>grupo <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"tratado"</span>), <span class="at">each =</span> <span class="dv">15</span>)</span>
-<span id="cb29-3"><a></a></span>
-<span id="cb29-4"><a></a><span class="co"># ¿Cuántos datos hay en cada grupo?</span></span>
-<span id="cb29-5"><a></a><span class="fu">table</span>(grupo)</span>
-<span id="cb29-6"><a></a></span>
-<span id="cb29-7"><a></a><span class="co"># Media y mediana de cada grupo</span></span>
-<span id="cb29-8"><a></a><span class="fu">tapply</span>(peso, grupo, mean)</span>
-<span id="cb29-9"><a></a><span class="fu">tapply</span>(peso, grupo, median)</span>
-<span id="cb29-10"><a></a></span>
-<span id="cb29-11"><a></a><span class="co"># Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a>peso <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="dv">10</span>), <span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="dv">12</span>))</span>
+<span id="cb26-2"><a></a>grupo <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"tratado"</span>), <span class="at">each =</span> <span class="dv">15</span>)</span>
+<span id="cb26-3"><a></a></span>
+<span id="cb26-4"><a></a><span class="co"># ¿Cuántos datos hay en cada grupo?</span></span>
+<span id="cb26-5"><a></a><span class="fu">table</span>(grupo)</span>
+<span id="cb26-6"><a></a></span>
+<span id="cb26-7"><a></a><span class="co"># Media y mediana de cada grupo</span></span>
+<span id="cb26-8"><a></a><span class="fu">tapply</span>(peso, grupo, mean)</span>
+<span id="cb26-9"><a></a><span class="fu">tapply</span>(peso, grupo, median)</span>
+<span id="cb26-10"><a></a></span>
+<span id="cb26-11"><a></a><span class="co"># Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>grupo
 control tratado 
      15      15 
- control  tratado 
-10.32158 12.31785 
- control  tratado 
-10.37247 12.45750 </code></pre>
+  control   tratado 
+ 9.761328 12.047266 
+  control   tratado 
+ 9.704446 12.228919 </code></pre>
 </div>
 </div></div>
 </section>
@@ -795,24 +748,24 @@ control tratado
 <p><code>cor()</code> mide la fuerza y el sentido de la relación entre dos variables numéricas, de -1 a 1</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">40</span>)</span>
-<span id="cb31-2"><a></a>y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">40</span>)</span>
-<span id="cb31-3"><a></a></span>
-<span id="cb31-4"><a></a><span class="fu">cor</span>(x, y)                       <span class="co"># Pearson</span></span>
-<span id="cb31-5"><a></a><span class="fu">cor</span>(x, y, <span class="at">method =</span> <span class="st">"spearman"</span>)  <span class="co"># no paramétrica</span></span>
-<span id="cb31-6"><a></a></span>
-<span id="cb31-7"><a></a><span class="fu">plot</span>(x, y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">40</span>)</span>
+<span id="cb28-2"><a></a>y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">40</span>)</span>
+<span id="cb28-3"><a></a></span>
+<span id="cb28-4"><a></a><span class="fu">cor</span>(x, y)                       <span class="co"># Pearson</span></span>
+<span id="cb28-5"><a></a><span class="fu">cor</span>(x, y, <span class="at">method =</span> <span class="st">"spearman"</span>)  <span class="co"># no paramétrica</span></span>
+<span id="cb28-6"><a></a></span>
+<span id="cb28-7"><a></a><span class="fu">plot</span>(x, y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-27-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-27-1.png" width="960"></a></p>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-24-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-24-1.png" width="960"></a></p>
 </figure>
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -0.441718
-[1] -0.5026266</code></pre>
+<pre><code>[1] -0.5455355
+[1] -0.5225141</code></pre>
 </div>
 </div></div>
 <div class="callout callout-warning callout-style-simple">

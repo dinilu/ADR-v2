@@ -242,7 +242,7 @@ Diego Nieto Lugilde
 </ul></li>
 <li>Tema 4: Tidyverse
 <ul>
-<li>Datos ordenados (<code>tidyr</code>) y texto (<code>stringr</code>)</li>
+<li>Datos ordenados (<code>tidyr</code>)</li>
 <li>Manipular datos (<code>dplyr</code>)</li>
 <li>Gráficos con <code>ggplot2</code></li>
 </ul></li>
@@ -766,7 +766,7 @@ Diego Nieto Lugilde
 <pre><code>[1] 1 2 3 4
  [1]  1  2  3  4  5  6  7  8  9 10
 [1]  4  2  5 10
-[1] 3.590357 6.481310 7.538728</code></pre>
+[1] 6.708652 5.474339 5.687248</code></pre>
 </div>
 </div></div>
 </section>
@@ -991,14 +991,20 @@ Diego Nieto Lugilde
 <li>El espacio temporal en la memoria del equipo donde R guarda objetos mientras ejecuta un análisis (limitado por la memoria RAM)</li>
 <li>Para enumerar objetos en la sesión de R: <code>ls()</code></li>
 <li>Para eliminar objetos de la sesión de R: <code>rm()</code></li>
-<li>Para guardar la sesión de R: <code>save.image()</code></li>
-<li>Para salir de la sesión de R: <code>q()</code></li>
 </ul>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a></a><span class="fu">ls</span>()</span>
-<span id="cb38-2"><a></a><span class="fu">rm</span>(numeric_object, character_object)</span>
-<span id="cb38-3"><a></a><span class="fu">save.image</span>()</span>
-<span id="cb38-4"><a></a><span class="fu">rm</span>(<span class="at">list=</span><span class="fu">ls</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb38-2"><a></a><span class="fu">rm</span>(numeric_object, character_object)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>No guardes la sesión al salir (<em>Tools &gt; Global Options &gt; General</em>: “Save workspace” en <em>Never</em>). Lo que importa es el <strong>script</strong>: con él puedes volver a crear todos los objetos.</p>
+</div>
+</div>
 </div>
 </section>
 <section id="directorio-de-trabajo-carpeta-del-proyecto" class="slide level2">

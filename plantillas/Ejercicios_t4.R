@@ -55,10 +55,7 @@
 
 
 
-
-# Parte 2 - Texto con stringr --------------------------------------------------
-
-# Ejercicio 1
+# Ejercicio 4
 # Usa separate() para dividir la columna Species de abundancia en dos
 # columnas nuevas, Genus (género) y Epithet (epíteto específico). Usa el
 # argumento remove = FALSE para conservar también la columna original.
@@ -68,20 +65,10 @@
 
 
 
-# Ejercicio 2
+# Ejercicio 5
 # Usa table() sobre la columna Genus de la tabla anterior para saber cuántas
 # especies hay de cada género. ¿Qué género tiene más especies? (En la parte
-# 3 verás count(), que hace lo mismo al estilo de tidyverse).
-
-
-# Respuesta: 
-
-
-
-# Ejercicio 3 (Ampliación)
-# Usa str_which() para saber en qué filas de abundancia hay especies del
-# género Bromus, y str_replace() para cambiar el texto "Site" por "Sitio_"
-# en la columna Site de abundancia_larga.
+# 2 verás count(), que hace lo mismo al estilo de tidyverse).
 
 
 # Respuesta: 
@@ -89,7 +76,7 @@
 
 
 
-# Parte 3 - Manipular datos con dplyr ------------------------------------------
+# Parte 2 - Manipular datos con dplyr ------------------------------------------
 
 # Ejercicio 1
 # Usando abundancia_larga y tuberías (|>), calcula para cada especie su
@@ -129,7 +116,7 @@
 # Ejercicio 4
 # Crea con mutate() e if_else() una columna Acer que diga "Presente" o
 # "Ausente" en lugar de 1 y 0. Guarda el resultado en el mismo objeto (lo
-# usarás en la parte 4) y cuenta cuántas parcelas hay de cada tipo con
+# usarás en la parte 3) y cuenta cuántas parcelas hay de cada tipo con
 # count().
 
 
@@ -138,7 +125,7 @@
 
 
 
-# Parte 4 - Gráficos con ggplot2 -----------------------------------------------
+# Parte 3 - Gráficos con ggplot2 -----------------------------------------------
 
 # Ejercicio 1
 # Con los datos de Maple data.csv y la columna Acer del ejercicio anterior,

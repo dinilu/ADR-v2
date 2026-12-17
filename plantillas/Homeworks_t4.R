@@ -49,8 +49,8 @@
 
 # Ejercicio 3
 # Con group_by() y summarize(), calcula para cada una de las tres especies
-# el número de observaciones y la media y la desviación típica de bio_1,
-# bio_7 y bio_12. Fíjate en los NA (consulta el argumento na.rm).
+# el número de observaciones y la media y la desviación típica de bio_1.
+# Fíjate en los NA (consulta el argumento na.rm).
 # ¿Coinciden las tres especies y sus medias con las que obtuviste en el
 # homework del tema 3? Si no coinciden, busca el motivo y explícalo.
 
