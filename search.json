@@ -21,618 +21,282 @@
     "text": "Parte 2 - Revisa este código de IA\nUn estudiante pidió a una IA que le ayudara con un análisis parecido al de la parte 1, pero con el fichero Traits.csv del tema 1. Este es el script que le devolvió. Parece razonable, pero tiene varios errores: unos impiden que se ejecute y otros no dan ningún mensaje de error pero producen figuras o conclusiones equivocadas.\n\n# Código generado por una IA a partir de esta petición:\n# \"Con los datos Traits.csv del tema 1, dibuja los histogramas de altura y SLA\n#  con el mismo número de barras, y un gráfico de altura frente a SLA con su\n#  recta de regresión. Dime si hay relación entre las dos variables.\"\n\ntraits &lt;- read.csv(\"data/Tema 1/Traits.csv\")\n\n# Histogramas con el mismo número de barras\npar(mfrow = c(1, 2))\nhist(traits$height, breaks = 6, main = \"Altura\", xlab = \"Altura\")\nhist(traits$SLA, breaks = 6, main = \"SLA\", xlab = \"SLA\")\n\n# Relación entre altura y SLA\nplot(traits$Height, traits$SLA, pch = 19,\n     xlab = \"Altura\", ylab = \"Superficie foliar específica (SLA)\")\nabline(lm(traits$Height ~ traits$SLA), col = \"red\")\n\ncor(traits$Height, traits$SLA)\n# Conclusión: la correlación es negativa (r = -0,48), así que no hay\n# relación entre la altura y la SLA.\n\n\n1. Copia el script en tu fichero debajo de un comentario # Parte 2. Ejecútalo línea a línea y localiza todos los errores que encuentres (hay al menos cuatro, contando la conclusión).\n\n\n2. Corrige cada error y escribe encima de cada corrección un comentario que explique qué estaba mal y cómo te diste cuenta.\n\n\n3. Reescribe la conclusión final con tus palabras, indicando el sentido de la relación y si te parece fuerte o débil.\n\n\n\n\n\n\nPista\n\n\n\n\n\nComprueba los nombres de las columnas con names(traits), cuenta las barras de cada histograma, fíjate en el tamaño del último gráfico y en si la recta roja sigue a los puntos. Para la conclusión, recuerda qué significa el signo de un coeficiente de correlación.\n\n\n\n\n\nGuarda la versión completa de tu script, limpialo y asegúrate de que se ejecuta correctamente de principio a fin. Cuando lo tengas listo, súbelo a Moodle!\n\n\nUsa el foro de dudas de Moodle, envíame un correo electrónico o habla conmigo en cualquier momento antes de la siguiente clase si tienes problemas.\n\n\n← Ejercicios del tema 2 Presentación del tema 3 →"
   },
   {
-    "objectID": "ADR-4-Homeworks.html",
-    "href": "ADR-4-Homeworks.html",
-    "title": "Análisis de datos con R",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Análisis de datos en R",
     "section": "",
-    "text": "Nota\n\n\n\n\n\nLos homeworks suponen el 80 % de la nota del curso y se entregan en Moodle antes de la clase siguiente. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado Homeworks_t4.R. Organízalo con comentarios en castellano (con una almohadilla # delante) seguidos del código de cada ejercicio. Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.\nPara empezar, descarga la plantilla Homeworks_t4.R: tiene la cabecera (fecha y declaración de uso de IA) y el enunciado de cada ejercicio, con un hueco para tu código y tu respuesta. Guárdala en la carpeta de tu proyecto de RStudio y complétala.\nAntes de entregar, repasa la lista “antes de entregar” y las normas de uso de IA (marca con # IA: el código escrito o corregido por una IA). Cuando interpretes un test o una figura, sigue la plantilla de interpretación.\nEn este homework vas a rehacer con tidyverse un análisis que ya hiciste en R base en el homework del tema 3. Así podrás comparar las dos formas de trabajar y comprobar que llegas a los mismos resultados."
+    "text": "Del primer objeto a tu propio análisis\nCuatro clases de dos horas para aprender a leer datos, hacer gráficos y contrastar hipótesis con R, con datos ecológicos reales.\nAntes de la clase 1 Normas y entregas Diccionario de datos\nAntes de empezar, lee cómo trabajar y entregar (evaluación, lista “antes de entregar”, uso de IA y cómo interpretar un test). Las variables y unidades de todos los ficheros están en el diccionario de datos."
   },
   {
-    "objectID": "ADR-4-Homeworks.html#parte-1---los-escarabajos-otra-vez",
-    "href": "ADR-4-Homeworks.html#parte-1---los-escarabajos-otra-vez",
-    "title": "Análisis de datos con R",
-    "section": "Parte 1 - Los escarabajos, otra vez",
-    "text": "Parte 1 - Los escarabajos, otra vez\n\n1. Lee el fichero beetles.xlsx con la función read_excel() del paquete readxl (se instala con tidyverse, pero hay que cargarlo aparte con library(readxl)).\n\n\n2. Usa count() y slice_max() para obtener las tres especies con más observaciones. Después, usa filter() y el operador %in% para quedarte solo con las observaciones de esas tres especies.\n\n\n\n\n\n\nPista\n\n\n\n\n\ncount(Species) devuelve una tabla con una fila por especie y una columna n con el número de observaciones. slice_max(n, n = 3) se queda con las tres filas con el valor de n más alto. Con filter(Species %in% top3$Species) te quedas con las filas cuya especie está en ese vector.\n\n\n\n\n\n3. Con group_by() y summarize(), calcula para cada una de las tres especies el número de observaciones y la media y la desviación típica de bio_1. Fíjate en los NA (consulta el argumento na.rm).\n\n¿Coinciden las tres especies y sus medias con las que obtuviste en el homework del tema 3? Si no coinciden, busca el motivo y explícalo.\n\n\n\n4. Dibuja con ggplot2 un diagrama de cajas (geom_boxplot()) de bio_1 para las tres especies. Usa labs() para que los ejes tengan nombres en castellano y con unidades (consulta el diccionario de datos). La figura debe ser aceptable para un documento formal.\n\n\n5. Ajusta de nuevo la ANOVA de bio_1 entre las tres especies (puedes usar aov() con la tabla filtrada) y escribe la interpretación con la plantilla: F, grados de libertad, p, qué especie vive en sitios más cálidos y cuánto más."
+    "objectID": "index.html#las-clases",
+    "href": "index.html#las-clases",
+    "title": "Análisis de datos en R",
+    "section": "Las clases",
+    "text": "Las clases\n\n\n\nCLASE 1\n\n\nIntroducción a R\nObjetos y tipos de datos, vectores, matrices y data frames, proyectos de RStudio y leer tus propios ficheros.\n\nPresentación Ejercicios Homeworks Datos\n\n\n\n\n\nCLASE 2\n\n\nPaquetes, gráficos y estadística descriptiva\nInstalar paquetes, gráficos con R base (personalizar y guardar), resúmenes por grupos y correlación.\n\nPresentación Ejercicios Homeworks Datos\n\n\n\n\n\nCLASE 3\n\n\nContraste de hipótesis\nHipótesis nula y valor p, t de Student, tests no paramétricos, ANOVA y cómo informar de un resultado.\n\nPresentación Ejercicios Homeworks Datos\n\n\n\n\n\nCLASE 4\n\n\nIntroducción a Tidyverse\nDatos ordenados con tidyr, manipular tablas con dplyr y gráficos con ggplot2. Usa los datos de los temas 1 y 3.\n\nPresentación Ejercicios Homeworks\n\n\n\n\nEsta web está hecha con Quarto. Las imágenes de cabecera de cada tema están dibujadas con R."
   },
   {
-    "objectID": "ADR-4-Homeworks.html#parte-2---una-figura-con-varios-paneles",
-    "href": "ADR-4-Homeworks.html#parte-2---una-figura-con-varios-paneles",
-    "title": "Análisis de datos con R",
-    "section": "Parte 2 - Una figura con varios paneles",
-    "text": "Parte 2 - Una figura con varios paneles\n\n1. Usa select() y pivot_longer() para pasar bio_1, bio_7 y bio_12 a formato largo (una columna variable y otra valor).\n\n\n2. Con esa tabla, dibuja los diagramas de cajas de las tres variables para las tres especies en una sola figura, con un panel por variable. Usa facet_wrap() con el argumento scales = \"free_y\".\n\n¿Por qué hace falta scales = \"free_y\"? ¿Qué especie destaca en cada variable? Relaciónalo con lo que sabes del clima de la Península Ibérica."
+    "objectID": "normas.html",
+    "href": "normas.html",
+    "title": "Cómo trabajar y entregar",
+    "section": "",
+    "text": "Esta página reúne las normas comunes a todos los temas. Léela al empezar el curso y vuelve a ella antes de cada entrega."
   },
   {
-    "objectID": "ADR-4-Homeworks.html#parte-3---la-ia-como-traductora",
-    "href": "ADR-4-Homeworks.html#parte-3---la-ia-como-traductora",
-    "title": "Análisis de datos con R",
-    "section": "Parte 3 - La IA como traductora",
-    "text": "Parte 3 - La IA como traductora\n\n1. Elige un bloque de código en R base de alguno de tus homeworks anteriores (por ejemplo, el cálculo de medias por grupo o una de tus figuras). Pide a una IA que lo traduzca a tidyverse. Pega el resultado en tu script marcado con # IA: y la petición que le hiciste.\n\n\n2. Debajo, explica con tus palabras qué hace cada línea del código traducido. Ejecuta las dos versiones y comprueba que dan el mismo resultado; si no es así, explica por qué.\n\n¿Qué versión te resulta más fácil de leer? ¿Cuál preferirías usar en tu TFM? Razona tu respuesta.\n\n\n\n← Ejercicios del tema 4 Homework final →"
+    "objectID": "normas.html#rubrica",
+    "href": "normas.html#rubrica",
+    "title": "Cómo trabajar y entregar",
+    "section": "Rúbrica de los homeworks",
+    "text": "Rúbrica de los homeworks\n\n\n\n\n\n\n\nCriterio\nQué se mira\n\n\n\n\nEl script funciona\nSe ejecuta de principio a fin en otro ordenador sin errores (ver la lista de abajo).\n\n\nCódigo claro y comentado\nComentarios en castellano que dicen qué hace cada bloque. Sin restos de código que no se usa.\n\n\nFiguras\nEjes con nombre y unidades, en castellano, legibles y sin parámetros arrastrados de figuras anteriores.\n\n\nDecisiones justificadas\nPor qué eliges un test, un número de barras o una transformación.\n\n\nInterpretación\nResultado, sentido y magnitud del efecto, y conclusión en términos biológicos (ver la plantilla de abajo)."
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#qué-veremos-en-cada-tema",
-    "href": "ADR-3-Descriptive_hypothesis.html#qué-veremos-en-cada-tema",
-    "title": "Contraste de hipótesis en R",
+    "objectID": "normas.html#usos-de-la-ia-que-te-recomiendo",
+    "href": "normas.html#usos-de-la-ia-que-te-recomiendo",
+    "title": "Cómo trabajar y entregar",
+    "section": "Usos de la IA que te recomiendo",
+    "text": "Usos de la IA que te recomiendo\n\nComo tutor de errores: pega el mensaje de error y tu código y pídele que te explique la causa, no que lo arregle.\nComo generador de código que hay que revisar: la IA se equivoca de formas muy concretas (una alternativa unilateral al revés, una columna que no existe y devuelve NULL, una recta de regresión con las variables cambiadas). Comprueba siempre el resultado con una figura o con lo que sabes de los datos.\nComo traductor: pídele la versión en R base de un código con tidyverse, o al revés, y compáralas."
+  },
+  {
+    "objectID": "ADR-2-Packages_plot.html#qué-veremos-en-cada-tema",
+    "href": "ADR-2-Packages_plot.html#qué-veremos-en-cada-tema",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
     "section": "Qué veremos en cada tema",
     "text": "Qué veremos en cada tema\n\n\nTema 1: Introducción a R\n\nFunciones, objetos y tipos de datos (también NA)\nVectores, matrices y data frames: crear, extraer y filtrar\nProyectos, sesión y directorio de trabajo\nLeer, explorar y escribir ficheros de datos\nEntender los mensajes de error\n\nTema 2: Paquetes, gráficos y estadística descriptiva\n\nInstalar y usar paquetes de CRAN (leer Excel)\nGráficos con R base: histogramas, barras, cajas y puntos\nPersonalizar, añadir texto y leyendas, y guardar\nEstadística descriptiva por grupos y correlación\n\n\nTema 3: Contraste de hipótesis\n\n¿Qué es un contraste? Hipótesis nula, valor p y α\nt de Student: una muestra, dos muestras y pareada\nParamétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)\nANOVA y test de Tukey\nCómo informar de un resultado (también de una correlación)\n\nTema 4: Tidyverse\n\nDatos ordenados (tibble, tidyr)\nManipular datos (dplyr)\nGráficos con ggplot2"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#qué-es-un-contraste-la-hipótesis-nula",
-    "href": "ADR-3-Descriptive_hypothesis.html#qué-es-un-contraste-la-hipótesis-nula",
-    "title": "Contraste de hipótesis en R",
-    "section": "¿Qué es un contraste? La hipótesis nula",
-    "text": "¿Qué es un contraste? La hipótesis nula\nUn contraste compara los datos con una afirmación de partida, la hipótesis nula (H0), que casi siempre dice “no hay diferencia” o “no hay relación”:\n\nRatones: “pesan lo mismo antes y después del tratamiento”\nArce: “el pH del suelo es el mismo con y sin Acer campestre”\n\nEl test mide cuánto se alejan los datos de lo que esperaríamos si H0 fuera cierta.\n\nEscribe siempre tu H0 en palabras antes de hacer el test."
+    "objectID": "ADR-2-Packages_plot.html#qué-son-los-paquetes-en-r",
+    "href": "ADR-2-Packages_plot.html#qué-son-los-paquetes-en-r",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "¿Qué son los paquetes en R?",
+    "text": "¿Qué son los paquetes en R?\nConjuntos de funciones para un objetivo concreto"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#el-valor-p-y-el-nivel-de-significación-α",
-    "href": "ADR-3-Descriptive_hypothesis.html#el-valor-p-y-el-nivel-de-significación-α",
-    "title": "Contraste de hipótesis en R",
-    "section": "El valor p y el nivel de significación (α)",
-    "text": "El valor p y el nivel de significación (α)\n\np es la probabilidad de obtener una diferencia como la observada, o mayor, si H0 fuera cierta\n\np pequeña: los datos encajan mal con H0\np grande: los datos son compatibles con H0 (lo que no demuestra que H0 sea cierta)\n\nPor convenio, rechazamos H0 si p &lt; 0,05 (α = 0,05)\nα es el riesgo que aceptamos de equivocarnos al rechazar una H0 cierta: 1 de cada 20 veces"
+    "objectID": "ADR-2-Packages_plot.html#donde-se-encuentran-esos-paquetes",
+    "href": "ADR-2-Packages_plot.html#donde-se-encuentran-esos-paquetes",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "¿Donde se encuentran esos paquetes?",
+    "text": "¿Donde se encuentran esos paquetes?\nSe encuentran recopilados en un repositorio llamado CRAN (Comprehensive R Archive Network)"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#compruébalo-cuántas-veces-sale-p-005-si-h0-es-cierta",
-    "href": "ADR-3-Descriptive_hypothesis.html#compruébalo-cuántas-veces-sale-p-005-si-h0-es-cierta",
-    "title": "Contraste de hipótesis en R",
-    "section": "Compruébalo: ¿cuántas veces sale p < 0,05 si H0 es cierta?",
-    "text": "Compruébalo: ¿cuántas veces sale p &lt; 0,05 si H0 es cierta?\nDos muestras de la misma población (misma media), 100 veces:\n\n\nset.seed(1)\n# replicate() repite 100 veces el código\np &lt;- replicate(100,\n  t.test(rnorm(20, 10, 2),\n         rnorm(20, 10, 2))$p.value)\n\nsum(p &lt; 0.05)  # unas 5 de 100\nhist(p, breaks = 20,\n     main = \"\", xlab = \"Valor p\")\nabline(v = 0.05, col = \"red\")\n\n\n\n\n\n\n\n\n\n[1] 6"
+    "objectID": "ADR-2-Packages_plot.html#cómo-instalo-paquetes-de-cran",
+    "href": "ADR-2-Packages_plot.html#cómo-instalo-paquetes-de-cran",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "¿Cómo instalo paquetes de CRAN?",
+    "text": "¿Cómo instalo paquetes de CRAN?\n\ninstall.packages(\"openxlsx\")"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#significativo-no-es-lo-mismo-que-importante",
-    "href": "ADR-3-Descriptive_hypothesis.html#significativo-no-es-lo-mismo-que-importante",
-    "title": "Contraste de hipótesis en R",
-    "section": "Significativo no es lo mismo que importante",
-    "text": "Significativo no es lo mismo que importante\nLa misma diferencia de 0,2 °C con muchos datos y con pocos:\n\n\nset.seed(7)  # 4.500 parcelas por grupo\na &lt;- rnorm(4500, 15, 1)\nb &lt;- rnorm(4500, 15.2, 1)\nmean(b) - mean(a)\nt.test(a, b)$p.value\n\nset.seed(13)  # 30 parcelas por grupo\na &lt;- rnorm(30, 15, 1)\nb &lt;- rnorm(30, 15.2, 1)\nmean(b) - mean(a)\nt.test(a, b)$p.value\n\n\n[1] 0.2108335\n[1] 3.789579e-23\n[1] 0.1965044\n[1] 0.4244478\n\n\n\n\n\n\n\n\nCon muchos datos, diferencias minúsculas dan p muy pequeñas. Por eso hay que informar siempre del sentido y la magnitud (y del intervalo de confianza), no solo de la p."
+    "objectID": "ADR-2-Packages_plot.html#cómo-uso-las-funciones-de-una-librería",
+    "href": "ADR-2-Packages_plot.html#cómo-uso-las-funciones-de-una-librería",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "¿Cómo uso las funciones de una librería?",
+    "text": "¿Cómo uso las funciones de una librería?\nTienes dos opciones, dependiendo de si…\n\nVas usar sus funciones de forma continuada\nSólo quieres usar una función de forma puntual\n\n\n# Uso intensivo de sus funciones\nlibrary(openxlsx)\nread.xlsx()\nwrite.xlsx()\n\n# Uso puntual de una función\nopenxlsx::read.xlsx()"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#test-estadísticos-en-r",
-    "href": "ADR-3-Descriptive_hypothesis.html#test-estadísticos-en-r",
-    "title": "Contraste de hipótesis en R",
-    "section": "Test estadísticos en R",
-    "text": "Test estadísticos en R\n\nLos usamos para realizar el contraste de hipótesis\nEste es el motivo principal por el que usamos R (y no C++)!\n\n\n¿Qué test estadísticos de contraste de hipótesis conocéis?"
+    "objectID": "ADR-2-Packages_plot.html#ejemplo-leer-ficheros-excel",
+    "href": "ADR-2-Packages_plot.html#ejemplo-leer-ficheros-excel",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Ejemplo: leer ficheros Excel",
+    "text": "Ejemplo: leer ficheros Excel\nEl paquete openxlsx permite leer y escribir ficheros .xlsx (lo usaremos en el tema 3 con los datos de los ratones)\n\nlibrary(openxlsx)\ndatos &lt;- read.xlsx(\"data/mis_datos.xlsx\", sheet = 1)"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-comparación-de-medias-de-2-muestras",
-    "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-comparación-de-medias-de-2-muestras",
-    "title": "Contraste de hipótesis en R",
-    "section": "T de Student: Comparación de medias de 2 muestras",
-    "text": "T de Student: Comparación de medias de 2 muestras\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 5, 3)\n\nt.test(x, y)\n\n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = 0.3436, df = 37.291, p-value = 0.7331\nalternative hypothesis: true difference in means is not equal to 0\n95 percent confidence interval:\n -0.8692668  1.2243999\nsample estimates:\nmean of x mean of y \n 4.914072  4.736505"
+    "objectID": "ADR-2-Packages_plot.html#puedo-encontrar-paquetes-en-algún-otro-sitio",
+    "href": "ADR-2-Packages_plot.html#puedo-encontrar-paquetes-en-algún-otro-sitio",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "¿Puedo encontrar paquetes en algún otro sitio?",
+    "text": "¿Puedo encontrar paquetes en algún otro sitio?\nSí. Hay paquetes fuera de CRAN, en sitios como GitHub o GitLab (se instalan con devtools::install_github()). En este curso solo usaremos paquetes de CRAN."
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-de-una-muestra",
-    "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-de-una-muestra",
-    "title": "Contraste de hipótesis en R",
-    "section": "T de Student de una muestra",
-    "text": "T de Student de una muestra\nSe usa para comparar una muestra con una distribución teórica. Por defecto, con media 0.\n\n\nx &lt;- rnorm(30, 5, 1)\n\nt.test(x)\n\nt.test(x, mu = 5)\n\n\n\n    One Sample t-test\n\ndata:  x\nt = 26.19, df = 29, p-value &lt; 2.2e-16\nalternative hypothesis: true mean is not equal to 0\n95 percent confidence interval:\n 4.463122 5.219231\nsample estimates:\nmean of x \n 4.841176 \n\n\n    One Sample t-test\n\ndata:  x\nt = -0.85922, df = 29, p-value = 0.3973\nalternative hypothesis: true mean is not equal to 5\n95 percent confidence interval:\n 4.463122 5.219231\nsample estimates:\nmean of x \n 4.841176"
-  },
-  {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-hipótesis-nula",
-    "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-hipótesis-nula",
-    "title": "Contraste de hipótesis en R",
-    "section": "T de Student: Hipótesis nula",
-    "text": "T de Student: Hipótesis nula\nSe puede especificar para realizar un análisis de una cola."
-  },
-  {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-hipótesis-nula-1",
-    "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-hipótesis-nula-1",
-    "title": "Contraste de hipótesis en R",
-    "section": "T de Student: Hipótesis nula",
-    "text": "T de Student: Hipótesis nula\nSe especifica con el argumento alternative\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\n# ¿x es más grande que y?\nt.test(x, y, alternative = \"greater\")\n\n# ¿x es más pequeño que y?\nt.test(x, y, alternative = \"less\")\n\n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = -2.4989, df = 51.299, p-value = 0.9921\nalternative hypothesis: true difference in means is greater than 0\n95 percent confidence interval:\n -1.295731       Inf\nsample estimates:\nmean of x mean of y \n 5.232830  6.008562 \n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = -2.4989, df = 51.299, p-value = 0.00785\nalternative hypothesis: true difference in means is less than 0\n95 percent confidence interval:\n       -Inf -0.2557321\nsample estimates:\nmean of x mean of y \n 5.232830  6.008562"
-  },
-  {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-pruebas-pareadas",
-    "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-pruebas-pareadas",
-    "title": "Contraste de hipótesis en R",
-    "section": "T de Student: Pruebas pareadas",
-    "text": "T de Student: Pruebas pareadas\nSe usa cuando las muestras no son independientes, están interrelacionadas\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\nt.test(x, y, paired = TRUE)\n\n\n\n    Paired t-test\n\ndata:  x and y\nt = -4.2108, df = 29, p-value = 0.0002251\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n -1.7034031 -0.5896366\nsample estimates:\nmean difference \n       -1.14652"
-  },
-  {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-devuelve-un-objeto",
-    "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-devuelve-un-objeto",
-    "title": "Contraste de hipótesis en R",
-    "section": "T de Student: devuelve un objeto",
-    "text": "T de Student: devuelve un objeto\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\ntest &lt;- t.test(x, y)\n\n# Se extraen partes con $\ntest$p.value\ntest$conf.int\n\n\n[1] 0.0001732149\n[1] -1.7104721 -0.5738096\nattr(,\"conf.level\")\n[1] 0.95"
-  },
-  {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#cuidado-con-el-sentido-de-la-hipótesis",
-    "href": "ADR-3-Descriptive_hypothesis.html#cuidado-con-el-sentido-de-la-hipótesis",
-    "title": "Contraste de hipótesis en R",
-    "section": "Cuidado con el sentido de la hipótesis",
-    "text": "Cuidado con el sentido de la hipótesis\nCon dos vectores, alternative = \"greater\" pregunta si el primero es mayor que el segundo.\nCon una fórmula (medida ~ grupo), el “primero” es el primer nivel del factor (por defecto, por orden alfabético):\n\n\npeso &lt;- c(rnorm(20, 10), rnorm(20, 12))\ngrupo &lt;- factor(rep(c(\"control\", \"tratado\"), each = 20))\nlevels(grupo)\n\n# ¿control es MAYOR que tratado?\nt.test(peso ~ grupo, alternative = \"greater\")$p.value\n\n# ¿control es MENOR que tratado?\nt.test(peso ~ grupo, alternative = \"less\")$p.value\n\n\n[1] \"control\" \"tratado\"\n[1] 0.9999998\n[1] 2.249618e-07\n\n\n\n\n\n\n\n\nEscribe siempre en un comentario qué hipótesis estás comprobando y revisa con levels() el orden de los grupos."
-  },
-  {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar",
-    "href": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar",
-    "title": "Contraste de hipótesis en R",
+    "objectID": "ADR-2-Packages_plot.html#vamos-a-practicar",
+    "href": "ADR-2-Packages_plot.html#vamos-a-practicar",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
     "section": "Vamos a practicar",
-    "text": "Vamos a practicar\nEjercicios de clase: Parte 1. t de Student\n⏱ 20 minutos"
+    "text": "Vamos a practicar\nEjercicios de clase: Parte 1. Paquetes\n⏱ 5 minutos"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#los-test-parámetricos",
-    "href": "ADR-3-Descriptive_hypothesis.html#los-test-parámetricos",
-    "title": "Contraste de hipótesis en R",
-    "section": "Los test parámetricos",
-    "text": "Los test parámetricos\n\nAsumen distribuciones estadísticas subyacentes a los datos.\nDeben cumplirse algunas condiciones para que el resultado de la prueba sea fiable.\nTienen más potencia estadística y deberían ser la aproximación usada si se puede."
+    "objectID": "ADR-2-Packages_plot.html#generación-de-gráficos-nuevos",
+    "href": "ADR-2-Packages_plot.html#generación-de-gráficos-nuevos",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Generación de gráficos nuevos",
+    "text": "Generación de gráficos nuevos\nplot() es una función genérica que funciona con muchos objetos diferentes\n\n# plot(x, y)\nplot(5, 1)"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#los-test-no-paramétricos",
-    "href": "ADR-3-Descriptive_hypothesis.html#los-test-no-paramétricos",
-    "title": "Contraste de hipótesis en R",
-    "section": "Los test no paramétricos",
-    "text": "Los test no paramétricos\n\nLas pruebas no paramétricas no deben ajustarse a ninguna distribución.\nPueden aplicarse aunque no se cumplan las condiciones de validez paramétricas.\nSon más robustas, en el sentido de que pueden usarse sin cumplir requisitos, pero tienen menos potencia estadística:\n\nNecesitan más tamaño de muestra\nNecesitan más diferencias para poder detectarlas"
+    "objectID": "ADR-2-Packages_plot.html#histogramas",
+    "href": "ADR-2-Packages_plot.html#histogramas",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Histogramas",
+    "text": "Histogramas\n\nx &lt;- rnorm(10, 5, 3)\n\nhist(x)"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#equivalencias",
-    "href": "ADR-3-Descriptive_hypothesis.html#equivalencias",
-    "title": "Contraste de hipótesis en R",
-    "section": "Equivalencias",
-    "text": "Equivalencias\n\n\n\n\n\n\n\n\nTest\nPruebas paramétricas\nPruebas no paramétricas\n\n\n\n\n1 muestra\nt Student (1 muestra)\nWilcoxon (1 muestra)\n\n\n2 muestras dependientes\nt Student (pareado)\nWilcoxon (pareado)\n\n\n2 muestras independientes\nt Student (no pareado)\nU Mann-Whitney\n\n\n&gt; 2 muestras independientes\nANOVA de una vía\nKruskal-Wallis\n\n\nCorrelación entre dos variables\nPearson\nSpearman"
+    "objectID": "ADR-2-Packages_plot.html#histogramas-número-de-barras",
+    "href": "ADR-2-Packages_plot.html#histogramas-número-de-barras",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Histogramas: número de barras",
+    "text": "Histogramas: número de barras\nbreaks es solo una sugerencia: R elige cortes “bonitos”. Para controlar exactamente las barras, da los cortes con seq()\n\n\nx &lt;- rnorm(200, 5, 3)\n\nop &lt;- par(mfrow = c(2, 1))\nhist(x, breaks = 6)   # quizá no salen 6\ncortes &lt;- seq(min(x), max(x),\n              length.out = 7)\nhist(x, breaks = cortes,  # 6 barras\n     main = \"Seis barras exactas\",\n     xlab = \"Valor\", ylab = \"Frecuencia\")\n\n\n\n\n\n\n\n\npar(op)"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#cómo-se-si-puedo-usar-un-test-paramétrico",
-    "href": "ADR-3-Descriptive_hypothesis.html#cómo-se-si-puedo-usar-un-test-paramétrico",
-    "title": "Contraste de hipótesis en R",
-    "section": "¿Cómo se si puedo usar un test paramétrico?",
-    "text": "¿Cómo se si puedo usar un test paramétrico?\n\nNormalidad\n\nshapiro.test(x)\n\nHomocedasticidad (varianzas iguales en los grupos)\n\nvar.test(x, y)\n\n\n\n\n\n\n\n\nt.test() aplica por defecto la corrección de Welch (var.equal = FALSE), que no exige varianzas iguales. Si var.test() no detecta diferencias, puedes usar var.equal = TRUE."
+    "objectID": "ADR-2-Packages_plot.html#gráficas-de-barras",
+    "href": "ADR-2-Packages_plot.html#gráficas-de-barras",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Gráficas de barras",
+    "text": "Gráficas de barras\n\nx &lt;- rnorm(10, 5, 3)\nnames(x) &lt;- paste0(\"tr_\", 1:10)\n\nbarplot(x)"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#con-muchos-datos-shapiro-casi-siempre-dice-no-normal",
-    "href": "ADR-3-Descriptive_hypothesis.html#con-muchos-datos-shapiro-casi-siempre-dice-no-normal",
-    "title": "Contraste de hipótesis en R",
-    "section": "Con muchos datos, Shapiro casi siempre dice “no normal”",
-    "text": "Con muchos datos, Shapiro casi siempre dice “no normal”\nCon miles de datos, cualquier desviación mínima de la normal da p &lt; 0,05. Mira también el histograma y el gráfico cuantil-cuantil (qqnorm()): si los puntos siguen la recta, la aproximación normal es razonable.\n\n\nx &lt;- rt(4500, df = 10)  # casi normal\nshapiro.test(x)$p.value\n\npar(mfrow = c(1, 2))\nhist(x)\nqqnorm(x); qqline(x)\n\n\n\n\n\n\n\n\n\n[1] 6.263889e-13\n\n\n\n\n\n\n\n\nCon muestras grandes, además, el t de Student y la ANOVA son robustos a desviaciones moderadas de la normalidad."
+    "objectID": "ADR-2-Packages_plot.html#boxplots",
+    "href": "ADR-2-Packages_plot.html#boxplots",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Boxplots",
+    "text": "Boxplots\n\nx &lt;- rnorm(30, 5, 3)\ny &lt;- rep(c(\"high\", \"med\", \"low\"), 10)\ndat &lt;- data.frame(size = x, group = y)\n\nboxplot(size ~ group, dat)"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#en-un-test-pareado-comprueba-las-diferencias",
-    "href": "ADR-3-Descriptive_hypothesis.html#en-un-test-pareado-comprueba-las-diferencias",
-    "title": "Contraste de hipótesis en R",
-    "section": "En un test pareado, comprueba las diferencias",
-    "text": "En un test pareado, comprueba las diferencias\nLo que debe ser normal son las diferencias entre las dos medidas de cada individuo, no cada variable por separado.\n\n\nantes &lt;- rnorm(30, 250, 5)\ndespues &lt;- antes + rnorm(30, 20, 3)\n\ndiferencias &lt;- despues - antes\nshapiro.test(diferencias)\n\nt.test(despues, antes, paired = TRUE)\n\n\n\n    Shapiro-Wilk normality test\n\ndata:  diferencias\nW = 0.96719, p-value = 0.4655\n\n\n    Paired t-test\n\ndata:  despues and antes\nt = 38.944, df = 29, p-value &lt; 2.2e-16\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n 18.84834 20.93782\nsample estimates:\nmean difference \n       19.89308"
-  },
-  {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#cómo-realizo-el-test-no-paramétrico",
-    "href": "ADR-3-Descriptive_hypothesis.html#cómo-realizo-el-test-no-paramétrico",
-    "title": "Contraste de hipótesis en R",
-    "section": "¿Cómo realizo el test no paramétrico?",
-    "text": "¿Cómo realizo el test no paramétrico?\n\n\nx &lt;- rnorm(30, 5, 1)\nwilcox.test(x)\n\n# Más de dos grupos: Kruskal-Wallis\nmedida &lt;- c(rexp(10), rexp(10) + 1,\n            rexp(10) + 2)\ngrupo &lt;- rep(c(\"A\", \"B\", \"C\"),\n             each = 10)\nkruskal.test(medida ~ grupo)\n\n\n\n    Wilcoxon signed rank exact test\n\ndata:  x\nV = 465, p-value = 1.863e-09\nalternative hypothesis: true location is not equal to 0\n\n\n    Kruskal-Wallis rank sum test\n\ndata:  medida by grupo\nKruskal-Wallis chi-squared = 18.126, df = 2, p-value = 0.0001158"
-  },
-  {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#acepta-todos-los-argumentos-de-la-t-de-student",
-    "href": "ADR-3-Descriptive_hypothesis.html#acepta-todos-los-argumentos-de-la-t-de-student",
-    "title": "Contraste de hipótesis en R",
-    "section": "Acepta todos los argumentos de la T de Student",
-    "text": "Acepta todos los argumentos de la T de Student\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\nwilcox.test(x, y, \n            alternative = \"greater\",\n            paired = TRUE)\n\n\n\n    Wilcoxon signed rank exact test\n\ndata:  x and y\nV = 71, p-value = 0.9998\nalternative hypothesis: true location shift is greater than 0"
-  },
-  {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar-1",
-    "href": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar-1",
-    "title": "Contraste de hipótesis en R",
+    "objectID": "ADR-2-Packages_plot.html#vamos-a-practicar-1",
+    "href": "ADR-2-Packages_plot.html#vamos-a-practicar-1",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
     "section": "Vamos a practicar",
-    "text": "Vamos a practicar\nEjercicios de clase: Parte 2. ¿Paramétrico o no paramétrico?\n⏱ 10 minutos"
+    "text": "Vamos a practicar\nEjercicios de clase: Parte 2. Gráficos básicos\n⏱ 10 minutos"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#anova-analysis-of-variance",
-    "href": "ADR-3-Descriptive_hypothesis.html#anova-analysis-of-variance",
-    "title": "Contraste de hipótesis en R",
-    "section": "ANOVA (Analysis of Variance)",
-    "text": "ANOVA (Analysis of Variance)\n\nSe usa para comparar medidas entre grupos\nEs un test paramétrico (normalidad, homocedasticidad)\n\n\n\nx &lt;- c(1:10, \n       rnorm(10, 1, 1), \n       rnorm(10, 3, 1))\ny &lt;- factor(c(rep(\"first\", 10), \n              rep(\"second\", 10), \n              rep(\"third\", 10)))\ndata &lt;- data.frame(medidas = x, \n                   grupos = y)\n\naov(medidas ~ grupos, data)\n\n\nCall:\n   aov(formula = medidas ~ grupos, data = data)\n\nTerms:\n                  grupos Residuals\nSum of Squares  110.4589  103.3280\nDeg. of Freedom        2        27\n\nResidual standard error: 1.956262\nEstimated effects may be unbalanced\n\n\n\n\n\n\n\n\nEl resultado de aov no nos da muchos detalles"
+    "objectID": "ADR-2-Packages_plot.html#puedo-pasarle-múltiples-valores-y-opciones",
+    "href": "ADR-2-Packages_plot.html#puedo-pasarle-múltiples-valores-y-opciones",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Puedo pasarle múltiples valores y opciones",
+    "text": "Puedo pasarle múltiples valores y opciones\n\nx &lt;- 1:10\ny &lt;- 10:1\n\nplot(x, y, main = \"A plot\", xlab = \"Temperature\",\n    ylab = \"Pirates\")"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#analizar-el-resultado",
-    "href": "ADR-3-Descriptive_hypothesis.html#analizar-el-resultado",
-    "title": "Contraste de hipótesis en R",
-    "section": "Analizar el resultado",
-    "text": "Analizar el resultado\nPara saber si las diferencias son significativas usamos la función summary()\n\n\naov.test &lt;- aov(medidas ~ grupos, data)\n\nsummary(aov.test)\n\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \ngrupos       2  110.5   55.23   14.43 5.46e-05 ***\nResiduals   27  103.3    3.83                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\n\n\n\nAún así, no nos dice que grupos son los que difieren entre sí."
+    "objectID": "ADR-2-Packages_plot.html#puedo-cambiar-la-conexión-entre-puntos",
+    "href": "ADR-2-Packages_plot.html#puedo-cambiar-la-conexión-entre-puntos",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Puedo cambiar la conexión entre puntos…",
+    "text": "Puedo cambiar la conexión entre puntos…\n\n\nx &lt;- 1:10\ny &lt;- 10:1\n\npar(mfrow = c(2, 3))\nplot(x, y)\nplot(x, y, type = \"l\")\nplot(x, y, type = \"b\")\nplot(x, y, type = \"h\")\nplot(x, y, type = \"o\")\nplot(x, y, type = \"s\")"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#anova-test-de-tukey",
-    "href": "ADR-3-Descriptive_hypothesis.html#anova-test-de-tukey",
-    "title": "Contraste de hipótesis en R",
-    "section": "ANOVA + Test de Tukey",
-    "text": "ANOVA + Test de Tukey\nSe usa el test de Tukey para ver las diferencias entre los grupos\n\n\naov.test &lt;- aov(medidas ~ grupos, data)\n\nTukeyHSD(aov.test)\n\n\n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = medidas ~ grupos, data = data)\n\n$grupos\n                  diff        lwr        upr     p adj\nsecond-first -4.631098 -6.8002583 -2.4619369 0.0000402\nthird-first  -3.010919 -5.1800799 -0.8417585 0.0052191\nthird-second  1.620178 -0.5489823  3.7893391 0.1722576\n\n\n\n\n\n\n\n\nFíjate en diff (diferencia de medias entre cada pareja de grupos) y en p adj (p corregida por comparaciones múltiples)"
+    "objectID": "ADR-2-Packages_plot.html#pero-cuidado-con-el-orden-de-los-datos",
+    "href": "ADR-2-Packages_plot.html#pero-cuidado-con-el-orden-de-los-datos",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "… pero cuidado con el orden de los datos",
+    "text": "… pero cuidado con el orden de los datos\n\n\nx &lt;- sample(1:10, 10)\ny &lt;- sample(1:10, 10)\n\npar(mfrow = c(2, 3))\nplot(x, y)\nplot(x, y, type = \"l\")\nplot(x, y, type = \"b\")\nplot(x, y, type = \"h\")\nplot(x, y, type = \"o\")\nplot(x, y, type = \"s\")"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#anova-leed-la-documentación-aov",
-    "href": "ADR-3-Descriptive_hypothesis.html#anova-leed-la-documentación-aov",
-    "title": "Contraste de hipótesis en R",
-    "section": "ANOVA: leed la documentación ?aov",
-    "text": "ANOVA: leed la documentación ?aov\n\nCon las pruebas estadísticas, es particularmente importante leer y comprender la documentación de cada función que se utiliza\nEs posible que hagan algunas cosas complicadas con las opciones, y deberíais estar seguros de que hacen lo que queréis\nLos comportamientos predeterminados pueden cambiar (con, por ejemplo, el tamaño de la muestra)"
+    "objectID": "ADR-2-Packages_plot.html#puedo-cambiar-el-tipo-de-puntos",
+    "href": "ADR-2-Packages_plot.html#puedo-cambiar-el-tipo-de-puntos",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Puedo cambiar el tipo de puntos",
+    "text": "Puedo cambiar el tipo de puntos\n\n\nx &lt;- 1:10\n\npar(mfrow = c(3, 1))\nplot(x, rep(1, 10))\nplot(x, rep(1, 10), pch = 2)\nplot(x, rep(1, 10), pch = 1:10)"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#cómo-se-informa-de-un-resultado",
-    "href": "ADR-3-Descriptive_hypothesis.html#cómo-se-informa-de-un-resultado",
-    "title": "Contraste de hipótesis en R",
-    "section": "¿Cómo se informa de un resultado?",
-    "text": "¿Cómo se informa de un resultado?\n\nANOVA: el estadístico F, sus grados de libertad y la p, antes del Tukey\n\nF(2, 27) = 8,4; p = 0,001: Df de grupos y de Residuals en summary()\n\np muy pequeñas: si R dice p-value &lt; 2.2e-16, escribe p &lt; 0,001\n\nNunca “p vale 2.2e-16” ni “p = 0”\n\nSentido y magnitud: no basta con “hay diferencias”\n\nQué grupo tiene más, y cuánto (medias, medianas o diferencia)\nEl intervalo de confianza del 95 % de la diferencia: test$conf.int\n\nCorrelación: cor.test(x, y) da r, su intervalo de confianza y la p (con method = \"spearman\" si no es normal)"
+    "objectID": "ADR-2-Packages_plot.html#puedo-cambiar-el-tamaño-de-puntos",
+    "href": "ADR-2-Packages_plot.html#puedo-cambiar-el-tamaño-de-puntos",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Puedo cambiar el tamaño de puntos",
+    "text": "Puedo cambiar el tamaño de puntos\n\n\nx &lt;- 1:10\ny &lt;- 1:10\n\npar(mfrow = c(3, 1))\nplot(x, y)\nplot(x, y, cex = 2)\nplot(x, y, \n     cex = seq(1, 3, \n               length.out = 10))"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#plantilla-para-interpretar-un-contraste",
-    "href": "ADR-3-Descriptive_hypothesis.html#plantilla-para-interpretar-un-contraste",
-    "title": "Contraste de hipótesis en R",
-    "section": "Plantilla para interpretar un contraste",
-    "text": "Plantilla para interpretar un contraste\nUn bloque de comentarios debajo de cada test (también en el homework):\n\n# Pregunta: ¿difiere la altura de los pinos entre laderas norte y sur?\n# Test: t de Student (datos normales en ambos grupos)\n# Resultado: t = 3,2; gl = 38; p = 0,003\n# Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur (2,3 m más)\n# Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot."
+    "objectID": "ADR-2-Packages_plot.html#puedo-cambiar-los-colores",
+    "href": "ADR-2-Packages_plot.html#puedo-cambiar-los-colores",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Puedo cambiar los colores",
+    "text": "Puedo cambiar los colores\n\nUsando el nombre\nUsando funciones para generar colores\n\n\n\nx &lt;- rep(1:10, 10)\ny &lt;- rep(1:10, each = 10)\n\npar(mfrow = c(2, 2))\nplot(x, y, pch = 15)\nplot(x, y, pch = 15,\n     col = \"dark green\")\nplot(x, y, pch = 15,\n     col = \"#352575\")\nplot(x, y, pch = 15,\n     col = rgb(0.8,0.1,0.2))"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar-2",
-    "href": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar-2",
-    "title": "Contraste de hipótesis en R",
+    "objectID": "ADR-2-Packages_plot.html#muchas-más-opciones-en-la-función-par",
+    "href": "ADR-2-Packages_plot.html#muchas-más-opciones-en-la-función-par",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Muchas más opciones en la función par()",
+    "text": "Muchas más opciones en la función par()\n70 opciones diferentes para controlar los gráficos!\n\n?par"
+  },
+  {
+    "objectID": "ADR-2-Packages_plot.html#cuidado-los-cambios-de-par-se-quedan-activos",
+    "href": "ADR-2-Packages_plot.html#cuidado-los-cambios-de-par-se-quedan-activos",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Cuidado: los cambios de par() se quedan activos",
+    "text": "Cuidado: los cambios de par() se quedan activos\nTodo lo que cambias con par() afecta a todos los gráficos siguientes hasta que lo deshagas. Guarda la configuración original y restáurala al terminar:\n\n\nop &lt;- par(mfrow = c(1, 2),\n          mar = c(4, 4, 1, 1))\nhist(rnorm(100))\nhist(runif(100))\n\n\n\n\n\n\n\n\npar(op)  # vuelve a la configuración anterior\n\n# Ahora vuelve a haber un solo gráfico\nplot(1:10)"
+  },
+  {
+    "objectID": "ADR-2-Packages_plot.html#añadiendo-información-a-gráficos-existentes",
+    "href": "ADR-2-Packages_plot.html#añadiendo-información-a-gráficos-existentes",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Añadiendo información a gráficos existentes",
+    "text": "Añadiendo información a gráficos existentes\n\npoints(x, y) añade puntos a gráficos (opciones similares a plot())\nsegments(x0, y0, x1, y1) añade líneas, desde un punto a otro\npolygon(x, y) añade polígonos\nabline(modelo) añade la recta de un modelo lm(y ~ x): primero la variable del eje y, luego la del eje x\ntext(x, y, labels) añade texto y legend() añade una leyenda"
+  },
+  {
+    "objectID": "ADR-2-Packages_plot.html#texto-y-leyendas",
+    "href": "ADR-2-Packages_plot.html#texto-y-leyendas",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Texto y leyendas",
+    "text": "Texto y leyendas\n\n\nx &lt;- rnorm(50)\ny &lt;- x + rnorm(50)\nw &lt;- 0.5 * x + rnorm(50)\n\nplot(x, y, pch = 19, col = \"grey40\")\npoints(x, w, pch = 19, col = \"red\")\n# cor() calcula la correlación (al final del tema)\ntext(-1.5, 2, labels = paste(\"r =\",\n     round(cor(x, y), 2)))\nlegend(\"bottomright\",\n       legend = c(\"y\", \"w\"),\n       col = c(\"grey40\", \"red\"),\n       pch = 19)"
+  },
+  {
+    "objectID": "ADR-2-Packages_plot.html#vamos-a-practicar-2",
+    "href": "ADR-2-Packages_plot.html#vamos-a-practicar-2",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
     "section": "Vamos a practicar",
-    "text": "Vamos a practicar\nEjercicios de clase: Parte 3. ANOVA y correlación\n⏱ 15 minutos"
+    "text": "Vamos a practicar\nEjercicios de clase: Parte 3. Personalizar y añadir elementos\n⏱ 20 minutos"
   },
   {
-    "objectID": "ADR-3-Descriptive_hypothesis.html#ejercicios-de-casa-homeworks",
-    "href": "ADR-3-Descriptive_hypothesis.html#ejercicios-de-casa-homeworks",
-    "title": "Contraste de hipótesis en R",
-    "section": "Ejercicios de casa (Homeworks)",
-    "text": "Ejercicios de casa (Homeworks)\n\nEn la web de la asignatura (enlace en Moodle)\nEntregar antes de la siguiente clase\nAntes de la clase 4: instala tidyverse desde la consola con install.packages(\"tidyverse\") (tarda varios minutos)"
+    "objectID": "ADR-2-Packages_plot.html#guardando-gráficos-en-el-disco-duro",
+    "href": "ADR-2-Packages_plot.html#guardando-gráficos-en-el-disco-duro",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Guardando gráficos en el disco duro",
+    "text": "Guardando gráficos en el disco duro\n\nx &lt;- rep(1:10, 10)\ny &lt;- rep(1:10, each = 10)\n\npdf(\"figures/Figure_1.pdf\") \n\nplot(x, y, pch = 15, cex = 2, col = rgb(0.8, 0.1, 0.2))\n\ndev.off()\n\npng \n  2"
   },
   {
-    "objectID": "datos.html",
-    "href": "datos.html",
-    "title": "Datos del curso",
-    "section": "",
-    "text": "Antes de analizar unos datos hay que saber qué significa cada columna y en qué unidades está medida. Esta página es el diccionario de datos de todos los ficheros del curso. Consúltala cada vez que interpretes un resultado: un “3,2” no significa nada si no sabes si son metros, gramos o un logaritmo."
-  },
-  {
-    "objectID": "datos.html#abundance.csv",
-    "href": "datos.html#abundance.csv",
-    "title": "Datos del curso",
-    "section": "Abundance.csv",
-    "text": "Abundance.csv\nAbundancia (número de individuos) de 22 especies de plantas en 10 sitios de muestreo. Formato “ancho”: una fila por especie y una columna por sitio.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nSite1 … Site10\nAbundancia de la especie en cada sitio\nNúmero de individuos (entero ≥ 0)"
-  },
-  {
-    "objectID": "datos.html#traits.csv",
-    "href": "datos.html#traits.csv",
-    "title": "Datos del curso",
-    "section": "Traits.csv",
-    "text": "Traits.csv\nRasgos funcionales de las mismas 22 especies de Abundance.csv.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nHeight\nAltura de la planta\nPor confirmar\n\n\nSLA\nSuperficie foliar específica (Specific Leaf Area): área de la hoja por unidad de masa seca\nPor confirmar"
-  },
-  {
-    "objectID": "datos.html#test-presences.csv",
-    "href": "datos.html#test-presences.csv",
-    "title": "Datos del curso",
-    "section": "Test Presences.csv",
-    "text": "Test Presences.csv\nPresencia/ausencia de 48 especies en 176 sitios. Se usa en el homework de depuración. Formato “ancho”, igual que Abundance.csv.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nSite1 … Site176\nPresencia de la especie en el sitio\n1 = presente, 0 = ausente"
-  },
-  {
-    "objectID": "datos.html#test-traits.csv",
-    "href": "datos.html#test-traits.csv",
-    "title": "Datos del curso",
-    "section": "Test Traits.csv",
-    "text": "Test Traits.csv\nRasgos funcionales de 51 especies.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nHeight\nAltura de la planta\nPor confirmar\n\n\nLeaf Mass\nMasa foliar (masa seca de la hoja). Al leerla con read.csv() la columna pasa a llamarse Leaf.Mass\nPor confirmar\n\n\nSLA\nSuperficie foliar específica: área de la hoja por unidad de masa seca. No es lo mismo que la masa foliar\nPor confirmar"
-  },
-  {
-    "objectID": "datos.html#lecture_1-debugging.r",
-    "href": "datos.html#lecture_1-debugging.r",
-    "title": "Datos del curso",
-    "section": "Lecture_1-Debugging.r",
-    "text": "Lecture_1-Debugging.r\nScript con errores para el homework del tema 1. No es un fichero de datos."
-  },
-  {
-    "objectID": "datos.html#mammal-data.csv",
-    "href": "datos.html#mammal-data.csv",
-    "title": "Datos del curso",
-    "section": "Mammal data.csv",
-    "text": "Mammal data.csv\nRiqueza de especies de mamíferos y clima en 367 celdas de una malla mundial de 10° × 10°.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nLongitude, Latitude\nCentro de la celda\nGrados decimales (WGS84)\n\n\nMammal\nRiqueza de especies de mamíferos\nNúmero de especies\n\n\nbio_1 … bio_19\nVariables bioclimáticas de WorldClim (ver tabla de abajo)\nTemperaturas en décimas de °C (bio_1 = 150 son 15,0 °C); precipitación en mm\n\n\nMean.Elevation\nElevación media de la celda\nm\n\n\nSD.Elevation\nDesviación típica de la elevación en la celda\nm"
-  },
-  {
-    "objectID": "datos.html#maple-data.csv",
-    "href": "datos.html#maple-data.csv",
-    "title": "Datos del curso",
-    "section": "Maple data.csv",
-    "text": "Maple data.csv\nParcelas de vegetación con variables ambientales y presencia/ausencia del arce Acer campestre. 4.523 parcelas.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nPlot\nCódigo de la parcela\nTexto\n\n\nX, Y\nCoordenadas de la parcela\nMetros en un sistema proyectado (no son grados de longitud y latitud)\n\n\nElevation\nAltitud\nm\n\n\nTemp_annual\nTemperatura media anual\n°C\n\n\nTemp_jan\nTemperatura media de enero\n°C\n\n\nTemp_july\nTemperatura media de julio\n°C\n\n\nPrecipitation\nPrecipitación anual\nmm\n\n\npH\npH del suelo\nSin unidades (escala 0-14)\n\n\nC_N\nRelación carbono/nitrógeno del suelo\nCociente sin unidades. Hay valores extremos (0 y 124) que conviene revisar\n\n\nAcer.campestre\nPresencia de Acer campestre en la parcela\n1 = presente, 0 = ausente\n\n\n\nHay datos ausentes (NA) en varias variables, sobre todo en Elevation y C_N."
-  },
-  {
-    "objectID": "datos.html#mouse_weight.xlsx-y-mouse_weight2.xlsx",
-    "href": "datos.html#mouse_weight.xlsx-y-mouse_weight2.xlsx",
-    "title": "Datos del curso",
-    "section": "mouse_weight.xlsx y mouse_weight2.xlsx",
-    "text": "mouse_weight.xlsx y mouse_weight2.xlsx\nPeso de ratones antes y después de un tratamiento farmacológico (datos simulados). Cada fichero corresponde a un fármaco distinto.\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nid\nIdentificador del ratón\nEntero\n\n\nbefore\nPeso antes del tratamiento\ng\n\n\nafter\nPeso después del tratamiento\ng\n\n\n\nCada fila es un ratón medido dos veces, así que before y after son muestras pareadas."
-  },
-  {
-    "objectID": "datos.html#beetles.xlsx",
-    "href": "datos.html#beetles.xlsx",
-    "title": "Datos del curso",
-    "section": "beetles.xlsx",
-    "text": "beetles.xlsx\nObservaciones de escarabajos coprófagos en la Península Ibérica y Baleares (conjunto Beetles del paquete KnowBR), con el clima de cada punto. 15.142 filas.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nLongitude, Latitude\nPunto de observación\nGrados decimales (WGS84)\n\n\nCounts\nNúmero de ejemplares registrados\nEntero\n\n\nbio_1 … bio_19\nVariables bioclimáticas de WorldClim 2.1 (ver tabla de abajo)\nTemperaturas en °C (sin multiplicar por 10); precipitación en mm"
-  },
-  {
-    "objectID": "datos.html#variables-bioclimáticas-bio_1-a-bio_19",
-    "href": "datos.html#variables-bioclimáticas-bio_1-a-bio_19",
-    "title": "Datos del curso",
-    "section": "Variables bioclimáticas (bio_1 a bio_19)",
-    "text": "Variables bioclimáticas (bio_1 a bio_19)\n\n\n\n\n\n\n\nVariable\nSignificado\n\n\n\n\nbio_1\nTemperatura media anual\n\n\nbio_2\nRango diurno medio (media mensual de máxima − mínima)\n\n\nbio_3\nIsotermalidad (bio_2 / bio_7 × 100), %\n\n\nbio_4\nEstacionalidad de la temperatura (desviación típica × 100)\n\n\nbio_5\nTemperatura máxima del mes más cálido\n\n\nbio_6\nTemperatura mínima del mes más frío\n\n\nbio_7\nRango anual de temperatura (bio_5 − bio_6)\n\n\nbio_8\nTemperatura media del trimestre más húmedo\n\n\nbio_9\nTemperatura media del trimestre más seco\n\n\nbio_10\nTemperatura media del trimestre más cálido\n\n\nbio_11\nTemperatura media del trimestre más frío\n\n\nbio_12\nPrecipitación anual (mm)\n\n\nbio_13\nPrecipitación del mes más húmedo (mm)\n\n\nbio_14\nPrecipitación del mes más seco (mm)\n\n\nbio_15\nEstacionalidad de la precipitación (coeficiente de variación, %)\n\n\nbio_16\nPrecipitación del trimestre más húmedo (mm)\n\n\nbio_17\nPrecipitación del trimestre más seco (mm)\n\n\nbio_18\nPrecipitación del trimestre más cálido (mm)\n\n\nbio_19\nPrecipitación del trimestre más frío (mm)\n\n\n\nFuente: WorldClim."
-  },
-  {
-    "objectID": "ADR-1_Intro.html#qué-veremos-en-cada-tema",
-    "href": "ADR-1_Intro.html#qué-veremos-en-cada-tema",
-    "title": "Introducción a R",
-    "section": "Qué veremos en cada tema",
-    "text": "Qué veremos en cada tema\n\n\nTema 1: Introducción a R\n\nFunciones, objetos y tipos de datos (también NA)\nVectores, matrices y data frames: crear, extraer y filtrar\nProyectos, sesión y directorio de trabajo\nLeer, explorar y escribir ficheros de datos\nEntender los mensajes de error\n\nTema 2: Paquetes, gráficos y estadística descriptiva\n\nInstalar y usar paquetes de CRAN (leer Excel)\nGráficos con R base: histogramas, barras, cajas y puntos\nPersonalizar, añadir texto y leyendas, y guardar\nEstadística descriptiva por grupos y correlación\n\n\nTema 3: Contraste de hipótesis\n\n¿Qué es un contraste? Hipótesis nula, valor p y α\nt de Student: una muestra, dos muestras y pareada\nParamétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)\nANOVA y test de Tukey\nCómo informar de un resultado (también de una correlación)\n\nTema 4: Tidyverse\n\nDatos ordenados (tibble, tidyr)\nManipular datos (dplyr)\nGráficos con ggplot2"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#la-estructura-de-r",
-    "href": "ADR-1_Intro.html#la-estructura-de-r",
-    "title": "Introducción a R",
-    "section": "La estructura de R",
-    "text": "La estructura de R\n\nFunciones: ¿qué deseas hacer?\nObjetos: ¿con qué o sobre qué quieres hacerlo?\n\n\nsqrt(16)\n\n[1] 4\n\n\n\n\n\n\n\n\nNote\n\n\nAquí, 16 es el objeto sobre el que aplicamos la función sqrt() (raíz cuadrada)"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#la-estructura-de-r-1",
-    "href": "ADR-1_Intro.html#la-estructura-de-r-1",
-    "title": "Introducción a R",
-    "section": "La estructura de R",
-    "text": "La estructura de R\n\n\n\n\n\n\n\n\n\n\nObjeto\n\nObjeto\n\n\n\nFunción\n\nFunción\n\n\n\nObjeto-&gt;Función\n\n\n\n\n\nNuevo objeto\n\nNuevo objeto\n\n\n\nFunción-&gt;Nuevo objeto"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#llamar-a-una-función",
-    "href": "ADR-1_Intro.html#llamar-a-una-función",
-    "title": "Introducción a R",
-    "section": "Llamar a una función",
-    "text": "Llamar a una función\n\nCall: Una función con un conjunto particular de objetos\n\nfunción( argumento 1 )\n\n\n\nsqrt(16)\n\n[1] 4\n\n\n\n\n\n\n\n\nNote\n\n\nEl resultado de la función se imprime directamente en pantalla"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#asignación-de-valores-a-objetos",
-    "href": "ADR-1_Intro.html#asignación-de-valores-a-objetos",
-    "title": "Introducción a R",
-    "section": "Asignación de valores a objetos",
-    "text": "Asignación de valores a objetos\n\nAssign: Una función especial para crear/modificar un objeto\n\nValor específico\nEl resultado de una llamada a una función\n\n\n\nx &lt;- 2\n\n\n\n\n\n\n\nNote\n\n\nFijaros que el resultado no se imprime en pantalla como antes\n\n\n\n\nx\n\n[1] 2"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#múltiples-asignaciones-para-crear-objetos",
-    "href": "ADR-1_Intro.html#múltiples-asignaciones-para-crear-objetos",
-    "title": "Introducción a R",
-    "section": "Múltiples asignaciones para crear objetos",
-    "text": "Múltiples asignaciones para crear objetos\n\na = 10\n\na &lt;- 10\n\n10 -&gt; a\n\n\nEstas tres líneas hacen lo mismo"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#números-de-cualquier-tipo",
-    "href": "ADR-1_Intro.html#números-de-cualquier-tipo",
-    "title": "Introducción a R",
-    "section": "Números de cualquier tipo",
-    "text": "Números de cualquier tipo\n\n0, 0.2, Inf\n\n\nnumeric_object &lt;- 0.5"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#caracteres-texto",
-    "href": "ADR-1_Intro.html#caracteres-texto",
-    "title": "Introducción a R",
-    "section": "Caracteres (texto)",
-    "text": "Caracteres (texto)\n\nTexto libre\n\n\ncharacter_object &lt;- \"Bromus diandrus\"\n\n\n\n\n\n\n\nWarning\n\n\nLas cadenas de texto se ponen entre comillas para poder usar espacios y para distinguirlos de los objetos"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#valores-lógicos",
-    "href": "ADR-1_Intro.html#valores-lógicos",
-    "title": "Introducción a R",
-    "section": "Valores lógicos",
-    "text": "Valores lógicos\n\nTRUE (T), FALSE (F)\n\n\nlogical_object &lt;- TRUE"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#factores",
-    "href": "ADR-1_Intro.html#factores",
-    "title": "Introducción a R",
-    "section": "Factores",
-    "text": "Factores\n\nCategorías (e.g., “Planta”, “Animal”, “Hongo”)\n\n\nfactor_object &lt;- factor(\"Plant\")"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#no-data-na",
-    "href": "ADR-1_Intro.html#no-data-na",
-    "title": "Introducción a R",
-    "section": "No data: NA",
-    "text": "No data: NA\nNA marca un dato ausente. Casi cualquier cálculo con un NA devuelve NA, salvo que se lo indiquemos\n\n\nna_object &lt;- NA\n\nx &lt;- c(3, NA, 5)\nis.na(x)        # ¿qué valores faltan?\nsum(is.na(x))   # ¿cuántos?\nmean(x)\nmean(x, na.rm = TRUE)\n\n\n[1] FALSE  TRUE FALSE\n[1] 1\n[1] NA\n[1] 4\n\n\n\n\n\n\n\n\nEn una tabla, colSums(is.na(datos)) cuenta los NA de cada columna"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#qué-hace-interesantes-a-los-objetos",
-    "href": "ADR-1_Intro.html#qué-hace-interesantes-a-los-objetos",
-    "title": "Introducción a R",
-    "section": "¿Qué hace interesantes a los objetos?",
-    "text": "¿Qué hace interesantes a los objetos?\n\nEntidad con información\nSe puede reutilizar tantas veces como se quiera\nPertenece a una clase, lo que le dota de propiedades propias\nCada clase tiene una estructura propia"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#class-te-dice-la-clase-de-un-objeto",
-    "href": "ADR-1_Intro.html#class-te-dice-la-clase-de-un-objeto",
-    "title": "Introducción a R",
-    "section": "class() te dice la clase de un objeto",
-    "text": "class() te dice la clase de un objeto\n\nclass(numeric_object)\nclass(logical_object)\nclass(factor_object)\nclass(character_object)\nclass(\"x\")\nclass(x)"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#cómo-se-reutilizan-los-objetos",
-    "href": "ADR-1_Intro.html#cómo-se-reutilizan-los-objetos",
-    "title": "Introducción a R",
-    "section": "¿Cómo se reutilizan los objetos?",
-    "text": "¿Cómo se reutilizan los objetos?\n\na &lt;- a + 1\nb &lt;- a * a\nx &lt;- sqrt(b)\nx\n\n[1] 11"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#muchas-funciones-aceptan-varios-objetos-separados-por-comas",
-    "href": "ADR-1_Intro.html#muchas-funciones-aceptan-varios-objetos-separados-por-comas",
-    "title": "Introducción a R",
-    "section": "Muchas funciones aceptan varios objetos, separados por comas",
-    "text": "Muchas funciones aceptan varios objetos, separados por comas\n\n\n\n\n\n\n\n\n\n\n\n\nObjeto1\n\nObjeto1\n\n\n\nFunción\n\nFunción\n\n\n\nObjeto1-&gt;Función\n\n\n\n\n\nNuevo objeto\n\nNuevo objeto\n\n\n\nFunción-&gt;Nuevo objeto\n\n\n\n\n\nObjeto2\n\nObjeto2\n\n\n\nObjeto2-&gt;Función\n\n\n\n\n\nObjeto3\n\nObjeto3\n\n\n\nObjeto3-&gt;Función\n\n\n\n\n\n\n\n\n\n\n\n\nsum(15, 16, 17, 24, 10)\n\n[1] 82"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#algunos-objetos-son-opciones-que-modifican-el-comportamiento-de-la-función",
-    "href": "ADR-1_Intro.html#algunos-objetos-son-opciones-que-modifican-el-comportamiento-de-la-función",
-    "title": "Introducción a R",
-    "section": "Algunos objetos son opciones que modifican el comportamiento de la función",
-    "text": "Algunos objetos son opciones que modifican el comportamiento de la función\n\n\n\n\n\n\n\n\n\n\n\n\nObjeto1\n\nObjeto1\n\n\n\nFunción\n\nFunción\n\n\n\nObjeto1-&gt;Función\n\n\n\n\n\nNuevo objeto\n\nNuevo objeto\n\n\n\nFunción-&gt;Nuevo objeto\n\n\n\n\n\nObjeto2\n\nObjeto2\n\n\n\nObjeto2-&gt;Función\n\n\n\n\n\nObjeto3\n\nObjeto3\n\n\n\nObjeto3-&gt;Función\n\n\n\n\n\nOpción\n\nOpción\n\n\n\nOpción-&gt;Función\n\n\n\n\n\n\n\n\n\n\n\n\nseveral_data &lt;- c(15, 16, 17, 24, 10, NA)\nmean(several_data)\n\n[1] NA\n\nmean(several_data, na.rm = TRUE)\n\n[1] 16.4\n\n\n\n\n\n\n\n\n\nNote\n\n\nLas opciones también se separan por comas. Los objetos y opciones que acepta una función se llaman argumentos."
-  },
-  {
-    "objectID": "ADR-1_Intro.html#cómo-se-cuales-son-los-argumentos-de-una-función",
-    "href": "ADR-1_Intro.html#cómo-se-cuales-son-los-argumentos-de-una-función",
-    "title": "Introducción a R",
-    "section": "¿Cómo se cuales son los argumentos de una función?",
-    "text": "¿Cómo se cuales son los argumentos de una función?\n\nMuchas funciones tendrán valores predeterminados para los argumentos\n\nSi no se especifica, el argumento tomará ese valor\n\nPara encontrar estos valores y una lista de todos los argumentos, puedes usar cualquiera de las siguientes opciones:\n\n?funcion\nhelp(funcion)\nUsar la pestaña Help de Rstudio\n\n\n\nhelp(mean)"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#los-objetos-pueden-tener-muchos-datos-organizados-en-dimensiones",
-    "href": "ADR-1_Intro.html#los-objetos-pueden-tener-muchos-datos-organizados-en-dimensiones",
-    "title": "Introducción a R",
-    "section": "Los objetos pueden tener muchos datos organizados en dimensiones",
-    "text": "Los objetos pueden tener muchos datos organizados en dimensiones"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#vectores-numéricos",
-    "href": "ADR-1_Intro.html#vectores-numéricos",
-    "title": "Introducción a R",
-    "section": "Vectores numéricos",
-    "text": "Vectores numéricos\n\n\n# Secuencias de números consecutivos\na &lt;- 1:4\na\n\n# Secuencias con seq(), muy flexible\na &lt;- seq(1, 10)\na\n\n# Números cualesquiera con c()\na &lt;- c(4, 2, 5, 10)\na\n\n# Números aleatorios de una normal\nrnorm(3, mean = 5, sd = 2)\n\n\n[1] 1 2 3 4\n [1]  1  2  3  4  5  6  7  8  9 10\n[1]  4  2  5 10\n[1] 6.528786 6.195546 3.429999"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#vectores-de-texto-y-factores",
-    "href": "ADR-1_Intro.html#vectores-de-texto-y-factores",
-    "title": "Introducción a R",
-    "section": "Vectores de texto y factores",
-    "text": "Vectores de texto y factores\n\nspecies &lt;- c(\"Bromus diandrus\", \"Bromus carinatu\", \"Bison biso\")\n\nkingdom &lt;- factor(c(\"Plant\", \"Plant\", \"Animal\"))"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#vectores-lógicos",
-    "href": "ADR-1_Intro.html#vectores-lógicos",
-    "title": "Introducción a R",
-    "section": "Vectores lógicos",
-    "text": "Vectores lógicos\nOperadores condicionales: &lt; &gt; &lt;= &gt;= == != %in%\n\n\n3 &lt; 5\nx &lt;- 5\nx != 5\n\nx &lt;- 1:10\nx &lt; 5\n\nx == 2\n\nspecies == (\"Bromus diandrus\")\n\n\n[1] TRUE\n[1] FALSE\n [1]  TRUE  TRUE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE\n [1] FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE\n[1]  TRUE FALSE FALSE"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#extrayendo-valores-de-vectores",
-    "href": "ADR-1_Intro.html#extrayendo-valores-de-vectores",
-    "title": "Introducción a R",
-    "section": "Extrayendo valores de vectores",
-    "text": "Extrayendo valores de vectores\n\nR usa [ ] para referirse a elementos de objetos\n\nV[5] devuelve el 5º elemento de un vector llamado V\n\nEl número entre corchetes se denomina índice (i)\n\n\na &lt;- c(3,2,7,8)\n\na[3]\n# ????\n\na[1:3]\n# ????\n\na[seq(2, 4)]\n# ???"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#qué-posiciones-cumplen-una-condición",
-    "href": "ADR-1_Intro.html#qué-posiciones-cumplen-una-condición",
-    "title": "Introducción a R",
-    "section": "¿Qué posiciones cumplen una condición?",
-    "text": "¿Qué posiciones cumplen una condición?\n\nUn vector lógico dentro de los corchetes extrae los valores TRUE\nwhich() devuelve las posiciones que son TRUE\n\n\n\npeso &lt;- c(60, 85, 72, 95)\nnombres &lt;- c(\"Ana\", \"Luis\", \"Eva\", \"Juan\")\n\npeso &gt; 80\nnombres[peso &gt; 80]\n\ni &lt;- which(peso &gt; 80)\ni\nnombres[i]\n\n\n[1] FALSE  TRUE FALSE  TRUE\n[1] \"Luis\" \"Juan\"\n[1] 2 4\n[1] \"Luis\" \"Juan\""
-  },
-  {
-    "objectID": "ADR-1_Intro.html#vamos-a-practicar",
-    "href": "ADR-1_Intro.html#vamos-a-practicar",
-    "title": "Introducción a R",
+    "objectID": "ADR-2-Packages_plot.html#vamos-a-practicar-3",
+    "href": "ADR-2-Packages_plot.html#vamos-a-practicar-3",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
     "section": "Vamos a practicar",
-    "text": "Vamos a practicar\nEjercicios de clase: Parte 1. Trabajando con vectores\n⏱ 20 minutos"
+    "text": "Vamos a practicar\nEjercicios de clase: Parte 4. Guardar gráficos\n⏱ 5 minutos"
   },
   {
-    "objectID": "ADR-1_Intro.html#matrices",
-    "href": "ADR-1_Intro.html#matrices",
-    "title": "Introducción a R",
-    "section": "Matrices",
-    "text": "Matrices\n\n\nA &lt;- matrix(data = 0, nrow = 6, ncol = 5)\nA\n\nA &lt;- matrix(data = 1:30, nrow = 6, ncol = 5)\n# ¿En qué orden se rellena?\n\n\n     [,1] [,2] [,3] [,4] [,5]\n[1,]    0    0    0    0    0\n[2,]    0    0    0    0    0\n[3,]    0    0    0    0    0\n[4,]    0    0    0    0    0\n[5,]    0    0    0    0    0\n[6,]    0    0    0    0    0"
+    "objectID": "ADR-2-Packages_plot.html#algunos-ejemplos-de-figuras",
+    "href": "ADR-2-Packages_plot.html#algunos-ejemplos-de-figuras",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Algunos ejemplos de figuras",
+    "text": "Algunos ejemplos de figuras"
   },
   {
-    "objectID": "ADR-1_Intro.html#extrayendo-valores-de-matrices",
-    "href": "ADR-1_Intro.html#extrayendo-valores-de-matrices",
-    "title": "Introducción a R",
-    "section": "Extrayendo valores de matrices",
-    "text": "Extrayendo valores de matrices\n\nEl orden es siempre [filas, columnas]: M[2, 3] es el elemento de la 2ª fila y 3ª columna; M[2, ], toda la 2ª fila\nLos números entre corchetes se denominan índices (i y j)\n\n\n\nA &lt;- matrix(data = 1:30, nrow = 6, ncol = 5)\n\nA[3, 4]\n\nA[c(1:3), 4]\n# ???\n\n\n[1] 21\n[1] 19 20 21"
+    "objectID": "ADR-2-Packages_plot.html#cómo-visualizo-grandes-cantidades-de-datos",
+    "href": "ADR-2-Packages_plot.html#cómo-visualizo-grandes-cantidades-de-datos",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "¿Cómo visualizo grandes cantidades de datos?",
+    "text": "¿Cómo visualizo grandes cantidades de datos?\nCon miles de puntos, usa colores semitransparentes: el cuarto argumento de rgb() es la opacidad (0 a 1)\n\n\nx &lt;- rnorm(20000)\ny &lt;- rnorm(20000)\n\nplot(x, y, pch = 16,\n     col = rgb(0, 0, 0, 0.05))"
   },
   {
-    "objectID": "ADR-1_Intro.html#pueden-los-objetos-mezclar-tipos-de-datos",
-    "href": "ADR-1_Intro.html#pueden-los-objetos-mezclar-tipos-de-datos",
-    "title": "Introducción a R",
-    "section": "¿Pueden los objetos mezclar tipos de datos?",
-    "text": "¿Pueden los objetos mezclar tipos de datos?"
+    "objectID": "ADR-2-Packages_plot.html#ya-hemos-visto-algunas-funciones-en-los-ejercicios-de-la-clase-anterior",
+    "href": "ADR-2-Packages_plot.html#ya-hemos-visto-algunas-funciones-en-los-ejercicios-de-la-clase-anterior",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Ya hemos visto algunas funciones en los ejercicios de la clase anterior",
+    "text": "Ya hemos visto algunas funciones en los ejercicios de la clase anterior\n\n\nx &lt;- rnorm(50, 0, 1)\n\nmin(x); mean(x); median(x); max(x)\nquantile(x)\nsd(x)\n\n\n[1] -2.292926\n[1] -0.1988437\n[1] -0.1476394\n[1] 2.416609\n        0%        25%        50%        75%       100% \n-2.2929261 -1.0962244 -0.1476394  0.3201662  2.4166094 \n[1] 0.9689023"
   },
   {
-    "objectID": "ADR-1_Intro.html#data-frame",
-    "href": "ADR-1_Intro.html#data-frame",
-    "title": "Introducción a R",
-    "section": "Data frame",
-    "text": "Data frame\n\nUn data frame es una lista de vectores de la misma longitud\nSon equivalente a matrices con diferentes tipos de datos en cada columna\nSe usan para almacenar diferentes variables a partir de las mismas mediciones"
+    "objectID": "ADR-2-Packages_plot.html#algunas-de-ellas-para-hacerlo-de-forma-gráfica",
+    "href": "ADR-2-Packages_plot.html#algunas-de-ellas-para-hacerlo-de-forma-gráfica",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Algunas de ellas para hacerlo de forma gráfica",
+    "text": "Algunas de ellas para hacerlo de forma gráfica\n\n\npar(mfrow = c(2, 1))\nhist(x)\nboxplot(x, x + rnorm(50))"
   },
   {
-    "objectID": "ADR-1_Intro.html#data-frame-1",
-    "href": "ADR-1_Intro.html#data-frame-1",
-    "title": "Introducción a R",
-    "section": "Data frame",
-    "text": "Data frame\n\ndf &lt;- data.frame(\n    name = c(\"Diego\", \"Lucía\", \"Paco\"),\n    age = c(27, 23, 24)\n    )"
+    "objectID": "ADR-2-Packages_plot.html#resumir-por-grupos-table-y-tapply",
+    "href": "ADR-2-Packages_plot.html#resumir-por-grupos-table-y-tapply",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Resumir por grupos: table() y tapply()",
+    "text": "Resumir por grupos: table() y tapply()\nPara informar del sentido y la magnitud de una diferencia necesitamos los valores de cada grupo\n\n\npeso &lt;- c(rnorm(15, 10), rnorm(15, 12))\ngrupo &lt;- rep(c(\"control\", \"tratado\"), each = 15)\n\n# ¿Cuántos datos hay en cada grupo?\ntable(grupo)\n\n# Media y mediana de cada grupo\ntapply(peso, grupo, mean)\ntapply(peso, grupo, median)\n\n# Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)\n\n\ngrupo\ncontrol tratado \n     15      15 \n control  tratado \n10.39441 12.04187 \n control  tratado \n10.69862 12.08264"
   },
   {
-    "objectID": "ADR-1_Intro.html#extrayendo-información-de-un-data-frame",
-    "href": "ADR-1_Intro.html#extrayendo-información-de-un-data-frame",
-    "title": "Introducción a R",
-    "section": "Extrayendo información de un data frame",
-    "text": "Extrayendo información de un data frame\n\nExtracción de columnas\n\nData$columnname\nData[, \"columnname\"]\nData[, 3]\n\nExtracción de filas que cumplen una condición\n\nData[Data$age &gt; 23, ]\n\nNombre de filas y de columnas\n\nrownames(Data), colnames(Data)"
+    "objectID": "ADR-2-Packages_plot.html#correlación-entre-dos-variables",
+    "href": "ADR-2-Packages_plot.html#correlación-entre-dos-variables",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "section": "Correlación entre dos variables",
+    "text": "Correlación entre dos variables\ncor() mide la fuerza y el sentido de la relación entre dos variables numéricas, de -1 a 1\n\n\nx &lt;- rnorm(40)\ny &lt;- -0.5 * x + rnorm(40)\n\ncor(x, y)                       # Pearson\ncor(x, y, method = \"spearman\")  # no paramétrica\n\nplot(x, y)\n\n\n\n\n\n\n\n\n\n[1] -0.5624699\n[1] -0.5575985\n\n\n\n\n\n\n\n\nUn r negativo indica una relación negativa, no la ausencia de relación. Valores cercanos a 0 indican relación débil. En el tema 3 veremos cor.test() para saber si es significativa. Con NA, usa cor(x, y, use = \"complete.obs\")."
   },
   {
-    "objectID": "ADR-1_Intro.html#vamos-a-practicar-1",
-    "href": "ADR-1_Intro.html#vamos-a-practicar-1",
-    "title": "Introducción a R",
+    "objectID": "ADR-2-Packages_plot.html#vamos-a-practicar-4",
+    "href": "ADR-2-Packages_plot.html#vamos-a-practicar-4",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
     "section": "Vamos a practicar",
-    "text": "Vamos a practicar\nEjercicios de clase: Parte 2. Trabajando con matrices y data frames\n⏱ 15 minutos"
+    "text": "Vamos a practicar\nEjercicios de clase: Parte 5. Estadística descriptiva y correlación\n⏱ 15 minutos"
   },
   {
-    "objectID": "ADR-1_Intro.html#archivos-objetos-y-proyectos",
-    "href": "ADR-1_Intro.html#archivos-objetos-y-proyectos",
-    "title": "Introducción a R",
-    "section": "Archivos, objetos y proyectos",
-    "text": "Archivos, objetos y proyectos\n\nLos tres son cosas diferentes en R…\n\n\n\n\nLos archivos son scripts (e.g., un archivo de texto) o archivos de datos (e.g., Excel) en el disco duro\nLos objetos son datos en la sesión de R. Sólo existen en la memoria temporal del ordenador\nUn proyecto es una carpeta con un montón de archivos y objetos de R\n\nEs recomendable usar una estructura de carpetas lógica\n\n\n\n\n\nCarpeta/\n\nDatos/\nFiguras/\nTablas/\nScript_1\nScript_2\nScript_3"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#entorno-sesión-o-environment-de-r",
-    "href": "ADR-1_Intro.html#entorno-sesión-o-environment-de-r",
-    "title": "Introducción a R",
-    "section": "Entorno, sesión o environment de R",
-    "text": "Entorno, sesión o environment de R\n\nEl espacio temporal en la memoria del equipo donde R guarda objetos mientras ejecuta un análisis (limitado por la memoria RAM)\nPara enumerar objetos en la sesión de R: ls()\nPara eliminar objetos de la sesión de R: rm()\n\n\nls()\nrm(numeric_object, character_object)\n\n\n\n\n\n\n\nNo guardes la sesión al salir (Tools &gt; Global Options &gt; General: “Save workspace” en Never). Lo que importa es el script: con él puedes volver a crear todos los objetos."
-  },
-  {
-    "objectID": "ADR-1_Intro.html#directorio-de-trabajo-carpeta-del-proyecto",
-    "href": "ADR-1_Intro.html#directorio-de-trabajo-carpeta-del-proyecto",
-    "title": "Introducción a R",
-    "section": "Directorio de trabajo (= carpeta del proyecto)",
-    "text": "Directorio de trabajo (= carpeta del proyecto)\n\nEs el directorio donde R busca archivos o escribe archivos\nEn una sesión de R, las referencias a archivos se hacen desde el directorio de trabajo\n\nEs conveniente usar rutas relativas a los ficheros\n\n\ngetwd() obtener el directorio de trabajo\nsetwd() lo cambia\n\n\n\n\n\n\nMejor aún: crea un proyecto de RStudio (File &gt; New Project). El directorio de trabajo será siempre la carpeta del proyecto y tu script funcionará en cualquier ordenador sin setwd()."
-  },
-  {
-    "objectID": "ADR-1_Intro.html#trabajar-con-datos",
-    "href": "ADR-1_Intro.html#trabajar-con-datos",
-    "title": "Introducción a R",
-    "section": "Trabajar con datos",
-    "text": "Trabajar con datos\n\nLectura de datos del disco duro\nR lo almacena como un objeto (guardado en la memoria de su computadora)\nTrata ese objeto como cualquier otro objeto\nLos cambios en el objeto están restringidos al objeto, no afectan a los datos del disco duro\n\n\nmyData &lt;- read.csv(\"some data.csv\")"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#escribir-un-archivo-de-datos",
-    "href": "ADR-1_Intro.html#escribir-un-archivo-de-datos",
-    "title": "Introducción a R",
-    "section": "Escribir un archivo de datos",
-    "text": "Escribir un archivo de datos\n\nwrite.csv(myData, \"updated data.csv\")"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#explorar-un-data-frame-recién-leído",
-    "href": "ADR-1_Intro.html#explorar-un-data-frame-recién-leído",
-    "title": "Introducción a R",
-    "section": "Explorar un data frame recién leído",
-    "text": "Explorar un data frame recién leído\n\n\nabundancia &lt;- read.csv(\"data/Tema 1/Abundance.csv\")\n\ndim(abundancia)    # filas y columnas\nnames(abundancia)  # nombres de las columnas\nhead(abundancia, 3)  # primeras filas\nstr(abundancia)    # tipo de cada columna\n\n\n[1] 22 11\n [1] \"Species\" \"Site1\"   \"Site2\"   \"Site3\"   \"Site4\"   \"Site5\"   \"Site6\"  \n [8] \"Site7\"   \"Site8\"   \"Site9\"   \"Site10\" \n              Species Site1 Site2 Site3 Site4 Site5 Site6 Site7 Site8 Site9\n1   Aira caryophyllea    18    18     8    22     6     7    14     1     0\n2  Anagallis arvensis    13    18    15    24    25    29    25     7     8\n3 Baccharis pilularis     0     1     0     0     2     3     1     0     1\n  Site10\n1      8\n2      4\n3     12\n'data.frame':   22 obs. of  11 variables:\n $ Species: chr  \"Aira caryophyllea\" \"Anagallis arvensis\" \"Baccharis pilularis\" \"Bromus carinatus\" ...\n $ Site1  : int  18 13 0 13 29 30 1 17 32 7 ...\n $ Site2  : int  18 18 1 15 21 30 1 21 34 4 ...\n $ Site3  : int  8 15 0 24 22 26 6 5 38 14 ...\n $ Site4  : int  22 24 0 11 18 37 0 20 40 23 ...\n $ Site5  : int  6 25 2 13 29 30 1 8 31 26 ...\n $ Site6  : int  7 29 3 1 36 33 2 21 19 26 ...\n $ Site7  : int  14 25 1 2 36 28 0 19 36 27 ...\n $ Site8  : int  1 7 0 10 21 21 2 7 40 13 ...\n $ Site9  : int  0 8 1 19 15 16 0 17 32 6 ...\n $ Site10 : int  8 4 12 13 9 16 0 2 40 3 ..."
-  },
-  {
-    "objectID": "ADR-1_Intro.html#repetir-una-operación-en-todas-las-filas-o-columnas-apply",
-    "href": "ADR-1_Intro.html#repetir-una-operación-en-todas-las-filas-o-columnas-apply",
-    "title": "Introducción a R",
-    "section": "Repetir una operación en todas las filas o columnas: apply()",
-    "text": "Repetir una operación en todas las filas o columnas: apply()\napply(X, MARGIN, FUN): MARGIN = 1 para filas y MARGIN = 2 para columnas\n\n\n# Solo las columnas numéricas (quitamos Species)\ndatos &lt;- abundancia[, -1]\n\n# Total de individuos en cada sitio (columnas)\napply(datos, 2, sum)\n\n# Abundancia máxima de cada especie (filas)\napply(datos, 1, max)\n\n# ifelse(): un valor si se cumple la condición y otro si no\nifelse(datos[1:3, 1:4] &gt; 20, \"abundante\", \"escasa\")\n\n\n Site1  Site2  Site3  Site4  Site5  Site6  Site7  Site8  Site9 Site10 \n   298    293    264    326    303    315    299    218    217    227 \n [1] 22 29 12 24 36 37  6 21 40 27 41  7 23  0 17  9 40  5  3  2 21 34\n  Site1    Site2    Site3    Site4      \n1 \"escasa\" \"escasa\" \"escasa\" \"abundante\"\n2 \"escasa\" \"escasa\" \"escasa\" \"abundante\"\n3 \"escasa\" \"escasa\" \"escasa\" \"escasa\""
-  },
-  {
-    "objectID": "ADR-1_Intro.html#cuando-algo-falla-lee-el-mensaje-de-error",
-    "href": "ADR-1_Intro.html#cuando-algo-falla-lee-el-mensaje-de-error",
-    "title": "Introducción a R",
-    "section": "Cuando algo falla: lee el mensaje de error",
-    "text": "Cuando algo falla: lee el mensaje de error\nEl mensaje dice qué ha fallado y, a menudo, dónde. Los más frecuentes:\n\n\n\n\n\n\n\nMensaje\nQué suele significar\n\n\n\n\nobject 'x' not found\nEl objeto no existe: no lo has creado o está mal escrito (R distingue mayúsculas)\n\n\ncould not find function \"read.xlsx\"\nFalta cargar el paquete con library()\n\n\nunexpected symbol / unexpected ')'\nFalta o sobra una coma, comilla o paréntesis\n\n\ncannot open file 'datos.csv'\nEl fichero no está en esa ruta: revisa el proyecto y la carpeta\n\n\n\n\nMean(c(1, 2, 3))\n\nError in Mean(c(1, 2, 3)): could not find function \"Mean\"\n\n\n\n\n\n\n\n\nSi usas IA, pégale el error y tu código y pídele que te explique la causa, no solo que lo arregle."
-  },
-  {
-    "objectID": "ADR-1_Intro.html#scripts",
-    "href": "ADR-1_Intro.html#scripts",
-    "title": "Introducción a R",
-    "section": "Scripts",
-    "text": "Scripts\n\nArchivos de texto\nCon llamadas a funciones (código)\nOrdenado y secuencial:\n\nCargar datos\nModificar datos\nAnálisis de datos\nGuardar/trazar resultados\n\nPuede/debe contener comentarios legibles por humanos\n\nUsar # antes del comentario\n\n\n\nNo se manejan desde la consola de R, si no desde la interfaz de Rstudio."
-  },
-  {
-    "objectID": "ADR-1_Intro.html#vamos-a-practicar-2",
-    "href": "ADR-1_Intro.html#vamos-a-practicar-2",
-    "title": "Introducción a R",
-    "section": "Vamos a practicar",
-    "text": "Vamos a practicar\nEjercicios de clase: Parte 3. Usando ficheros de datos\n⏱ 25 minutos"
-  },
-  {
-    "objectID": "ADR-1_Intro.html#ejercicios-de-casa-homeworks",
-    "href": "ADR-1_Intro.html#ejercicios-de-casa-homeworks",
-    "title": "Introducción a R",
+    "objectID": "ADR-2-Packages_plot.html#ejercicios-de-casa-homeworks",
+    "href": "ADR-2-Packages_plot.html#ejercicios-de-casa-homeworks",
+    "title": "Paquetes, gráficos y estadística descriptiva en R",
     "section": "Ejercicios de casa (Homeworks)",
     "text": "Ejercicios de casa (Homeworks)\n\nEn la web de la asignatura (enlace en Moodle)\nEntregar antes de la siguiente clase"
   },
@@ -903,360 +567,619 @@
     "text": "Nota\n\n\n\n\n\nEstos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por entrega completa y razonada, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado Ejercicios_t4.R. Organízalo con comentarios en castellano (con una almohadilla # delante) seguidos del código de cada ejercicio. Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.\nCada parte indica un tiempo orientativo para hacerla en clase. Los ejercicios marcados como Ampliación son para quien termine antes o quiera practicar más en casa: la entrega está completa sin ellos.\nPara empezar, descarga la plantilla Ejercicios_t4.R: tiene la cabecera (fecha y declaración de uso de IA) y el enunciado de cada ejercicio, con un hueco para tu código y tu respuesta. Guárdala en la carpeta de tu proyecto de RStudio y complétala.\nAntes de entregar, repasa la lista “antes de entregar” y las normas de uso de IA (marca con # IA: el código escrito o corregido por una IA).\n\n\n\nEn este tema vamos a usar datos que ya conoces, los de los temas 1 y 3, para que puedas comparar el código de tidyverse con el de R base. Empieza tu script cargando el paquete. Instálalo antes de venir a clase, una sola vez y desde la consola, con install.packages(\"tidyverse\"): tarda varios minutos y en clase no hay tiempo.\n\nlibrary(tidyverse)\n\n\nParte 1: Datos ordenados con tidyr\n15 minutos en clase\n\n1. Lee el fichero Abundance.csv del tema 1 con la función read_csv() (con guion bajo) y guárdalo en un objeto llamado abundancia. Compara lo que se ve en la consola con lo que obtenías con read.csv(). ¿Qué tipo de objeto es ahora?\n\n\n2. La tabla está en formato “ancho”: una columna por sitio. ¿Es una tabla tidy? Usa pivot_longer() para convertirla en una tabla “larga” con tres columnas: Species, Site y Abundance. Guárdala como abundancia_larga. ¿Cuántas filas tiene? ¿Por qué?\n\n\n\n\n\n\nPista\n\n\n\n\n\nEn pivot_longer(), el argumento cols indica qué columnas se “apilan”. Puedes indicarlas por posición (cols = 2:11) o diciendo cuáles no se apilan (cols = -Species). Los argumentos names_to y values_to dan nombre a las dos columnas nuevas.\n\n\n\n\n\n3. Usa pivot_wider() para volver a la tabla original a partir de abundancia_larga. Comprueba con dim() que tiene las mismas dimensiones que abundancia.\n\n\n4. Usa separate() para dividir la columna Species de abundancia en dos columnas nuevas, Genus (género) y Epithet (epíteto específico). Usa el argumento remove = FALSE para conservar también la columna original.\n\n\n5. Usa table() sobre la columna Genus de la tabla anterior para saber cuántas especies hay de cada género. ¿Qué género tiene más especies? (En la parte 2 verás count(), que hace lo mismo al estilo de tidyverse).\n\n\n\nParte 2: Manipular datos con dplyr\n15 minutos en clase\n\n1. Usando abundancia_larga y tuberías (|&gt;), calcula para cada especie su abundancia media y en cuántos sitios está presente. Ordena el resultado de mayor a menor abundancia media. ¿Cuáles son las tres especies más abundantes?\n\n\n\n\n\n\nPista\n\n\n\n\n\nEncadena group_by(Species), summarize() y arrange(). Dentro de summarize() puedes crear varias columnas a la vez: summarize(media = mean(Abundance), presente = sum(Abundance &gt; 0)). Para ordenar de mayor a menor usa desc().\n\n\n\n\nCompara este código con el que usaste en el tema 1 con apply() para calcular la abundancia media de cada especie. ¿Cuál te resulta más fácil de leer?\n\n\n\n2. Lee el fichero Maple data.csv del tema 3 con read_csv(). Quédate solo con las parcelas que tienen dato de Temp_july (con filter() y is.na()) y calcula, para las parcelas con y sin Acer campestre, el número de parcelas, la temperatura media de julio y la mediana del pH.\n\n\n3. Ampliación Usa mutate() para crear una columna Rango_temp con la diferencia entre la temperatura de julio y la de enero. Con select() y arrange(), muestra las tres parcelas con mayor rango de temperatura.\n\n\n4. Crea con mutate() e if_else() una columna Acer que diga \"Presente\" o \"Ausente\" en lugar de 1 y 0. Guarda el resultado en el mismo objeto (lo usarás en la parte 3) y cuenta cuántas parcelas hay de cada tipo con count().\n\n\n\nParte 3: Gráficos con ggplot2\n15 minutos en clase\n\n1. Con los datos de Maple data.csv y la columna Acer del ejercicio anterior, dibuja con ggplot() y geom_histogram() el histograma del pH, coloreando las barras según la presencia de Acer campestre.\n\n\n\n\n\n\nPista\n\n\n\n\n\nEl color de relleno de las barras se indica dentro de aes() con fill = Acer. Prueba los argumentos bins, position = \"identity\" y alpha de geom_histogram() para que las dos distribuciones se vean bien superpuestas.\n\n\n\n\n\n2. Dibuja la localización de las parcelas (X e Y) con geom_point(), coloreando los puntos según la presencia de Acer campestre. Añade títulos a los ejes y a la leyenda en castellano con labs().\n\n\n3. Ampliación Guarda la figura del ejercicio 2 en la carpeta figuras/ de tu proyecto con ggsave().\n\n¿Qué diferencias ves entre dibujar con ggplot2 y con las funciones de R base que usaste en los temas 2 y 3?\n\n\n\n← Presentación del tema 4 Homeworks del tema 4 →"
   },
   {
-    "objectID": "ADR-Homework-final.html",
-    "href": "ADR-Homework-final.html",
-    "title": "Análisis de datos con R",
-    "section": "",
-    "text": "Nota\n\n\n\n\n\nEste homework cierra el curso y forma parte del 80 % de la nota correspondiente a los homeworks. Crea un script de R con RStudio llamado Homework_final.R y entrégalo en la actividad correspondiente de Moodle en la fecha que se indique allí.\nPara empezar, descarga la plantilla Homework_final.R: tiene la cabecera y una sección para cada parte (pregunta, exploración, figura, contraste y párrafo de resultados).\nAntes de entregar, repasa la lista “antes de entregar” y las normas de uso de IA (marca con # IA: el código escrito o corregido por una IA). Para interpretar tu test, sigue la plantilla de interpretación.\nHasta ahora has respondido a preguntas que te he planteado yo. En este homework la pregunta la eliges tú, y la respondes de principio a fin como lo harías en tu TFM: datos, figura, contraste y un párrafo de resultados."
-  },
-  {
-    "objectID": "ADR-Homework-final.html#qué-datos-usar",
-    "href": "ADR-Homework-final.html#qué-datos-usar",
-    "title": "Análisis de datos con R",
-    "section": "Qué datos usar",
-    "text": "Qué datos usar\nElige una de estas opciones:\n\nCualquiera de los conjuntos de datos del curso (Maple data.csv, beetles.xlsx, Mammal data.csv, penguins…), con una pregunta distinta de las que ya hemos trabajado en clase o en los homeworks.\nDatos de tu TFM o de tu trabajo, si ya los tienes. En ese caso, incluye un pequeño diccionario de datos (variable, significado y unidades) como comentario al principio del script, como los del diccionario de datos del curso."
-  },
-  {
-    "objectID": "ADR-Homework-final.html#qué-tiene-que-tener-tu-script",
-    "href": "ADR-Homework-final.html#qué-tiene-que-tener-tu-script",
-    "title": "Análisis de datos con R",
-    "section": "Qué tiene que tener tu script",
-    "text": "Qué tiene que tener tu script\n\n1. La pregunta. Al principio del script, en un comentario, escribe tu pregunta en una frase y por qué te parece interesante desde el punto de vista ecológico o ambiental. Por ejemplo: “¿Viven las tres especies de escarabajos más frecuentes en sitios con distinta precipitación?”.\n\n\n2. Exploración. Carga los datos, comprueba cuántas observaciones hay, si hay NA y los valores mínimos, medios y máximos de las variables que vas a usar.\n\n\n3. Una figura. Una figura que responda visualmente a tu pregunta, aceptable para un documento formal en castellano: ejes con nombre y unidades, leyenda si hace falta. Puedes usar R base o ggplot2. Guárdala en un fichero .png o .pdf.\n\n\n4. Un contraste. El test estadístico adecuado para tu pregunta. Justifica en un comentario por qué lo eliges (tipo de variables, número de grupos, normalidad, datos pareados o independientes).\n\n\n5. Un párrafo de resultados. Un párrafo de 5 a 10 líneas, como comentario al final del script, escrito como en la sección de resultados de un artículo: qué encontraste, con el sentido y la magnitud del efecto y el resultado del test (por ejemplo, “La precipitación anual fue mayor en los sitios con O. similis (783 mm) que con O. vacca (670 mm; ANOVA, F(2, 3473) = …, p &lt; 0,001)”), y qué significa para la especie o el sistema que estudias."
-  },
-  {
-    "objectID": "ADR-Homework-final.html#cómo-se-valora",
-    "href": "ADR-Homework-final.html#cómo-se-valora",
-    "title": "Análisis de datos con R",
-    "section": "Cómo se valora",
-    "text": "Cómo se valora\nSe aplica la rúbrica de los homeworks, con especial peso en la pregunta (clara y respondible con los datos), la justificación del test y el párrafo de resultados. Una pregunta sencilla bien respondida vale más que un análisis complicado que no sabes explicar.\n\n← Homeworks del tema 4 Cuestionario final →"
-  },
-  {
-    "objectID": "ADR-2-Packages_plot.html#qué-veremos-en-cada-tema",
-    "href": "ADR-2-Packages_plot.html#qué-veremos-en-cada-tema",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "objectID": "ADR-1_Intro.html#qué-veremos-en-cada-tema",
+    "href": "ADR-1_Intro.html#qué-veremos-en-cada-tema",
+    "title": "Introducción a R",
     "section": "Qué veremos en cada tema",
     "text": "Qué veremos en cada tema\n\n\nTema 1: Introducción a R\n\nFunciones, objetos y tipos de datos (también NA)\nVectores, matrices y data frames: crear, extraer y filtrar\nProyectos, sesión y directorio de trabajo\nLeer, explorar y escribir ficheros de datos\nEntender los mensajes de error\n\nTema 2: Paquetes, gráficos y estadística descriptiva\n\nInstalar y usar paquetes de CRAN (leer Excel)\nGráficos con R base: histogramas, barras, cajas y puntos\nPersonalizar, añadir texto y leyendas, y guardar\nEstadística descriptiva por grupos y correlación\n\n\nTema 3: Contraste de hipótesis\n\n¿Qué es un contraste? Hipótesis nula, valor p y α\nt de Student: una muestra, dos muestras y pareada\nParamétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)\nANOVA y test de Tukey\nCómo informar de un resultado (también de una correlación)\n\nTema 4: Tidyverse\n\nDatos ordenados (tibble, tidyr)\nManipular datos (dplyr)\nGráficos con ggplot2"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#qué-son-los-paquetes-en-r",
-    "href": "ADR-2-Packages_plot.html#qué-son-los-paquetes-en-r",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "¿Qué son los paquetes en R?",
-    "text": "¿Qué son los paquetes en R?\nConjuntos de funciones para un objetivo concreto"
+    "objectID": "ADR-1_Intro.html#la-estructura-de-r",
+    "href": "ADR-1_Intro.html#la-estructura-de-r",
+    "title": "Introducción a R",
+    "section": "La estructura de R",
+    "text": "La estructura de R\n\nFunciones: ¿qué deseas hacer?\nObjetos: ¿con qué o sobre qué quieres hacerlo?\n\n\nsqrt(16)\n\n[1] 4\n\n\n\n\n\n\n\n\nNote\n\n\nAquí, 16 es el objeto sobre el que aplicamos la función sqrt() (raíz cuadrada)"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#donde-se-encuentran-esos-paquetes",
-    "href": "ADR-2-Packages_plot.html#donde-se-encuentran-esos-paquetes",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "¿Donde se encuentran esos paquetes?",
-    "text": "¿Donde se encuentran esos paquetes?\nSe encuentran recopilados en un repositorio llamado CRAN (Comprehensive R Archive Network)"
+    "objectID": "ADR-1_Intro.html#la-estructura-de-r-1",
+    "href": "ADR-1_Intro.html#la-estructura-de-r-1",
+    "title": "Introducción a R",
+    "section": "La estructura de R",
+    "text": "La estructura de R\n\n\n\n\n\n\n\n\n\n\nObjeto\n\nObjeto\n\n\n\nFunción\n\nFunción\n\n\n\nObjeto-&gt;Función\n\n\n\n\n\nNuevo objeto\n\nNuevo objeto\n\n\n\nFunción-&gt;Nuevo objeto"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#cómo-instalo-paquetes-de-cran",
-    "href": "ADR-2-Packages_plot.html#cómo-instalo-paquetes-de-cran",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "¿Cómo instalo paquetes de CRAN?",
-    "text": "¿Cómo instalo paquetes de CRAN?\n\ninstall.packages(\"openxlsx\")"
+    "objectID": "ADR-1_Intro.html#llamar-a-una-función",
+    "href": "ADR-1_Intro.html#llamar-a-una-función",
+    "title": "Introducción a R",
+    "section": "Llamar a una función",
+    "text": "Llamar a una función\n\nCall: Una función con un conjunto particular de objetos\n\nfunción( argumento 1 )\n\n\n\nsqrt(16)\n\n[1] 4\n\n\n\n\n\n\n\n\nNote\n\n\nEl resultado de la función se imprime directamente en pantalla"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#cómo-uso-las-funciones-de-una-librería",
-    "href": "ADR-2-Packages_plot.html#cómo-uso-las-funciones-de-una-librería",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "¿Cómo uso las funciones de una librería?",
-    "text": "¿Cómo uso las funciones de una librería?\nTienes dos opciones, dependiendo de si…\n\nVas usar sus funciones de forma continuada\nSólo quieres usar una función de forma puntual\n\n\n# Uso intensivo de sus funciones\nlibrary(openxlsx)\nread.xlsx()\nwrite.xlsx()\n\n# Uso puntual de una función\nopenxlsx::read.xlsx()"
+    "objectID": "ADR-1_Intro.html#asignación-de-valores-a-objetos",
+    "href": "ADR-1_Intro.html#asignación-de-valores-a-objetos",
+    "title": "Introducción a R",
+    "section": "Asignación de valores a objetos",
+    "text": "Asignación de valores a objetos\n\nAssign: Una función especial para crear/modificar un objeto\n\nValor específico\nEl resultado de una llamada a una función\n\n\n\nx &lt;- 2\n\n\n\n\n\n\n\nNote\n\n\nFijaros que el resultado no se imprime en pantalla como antes\n\n\n\n\nx\n\n[1] 2"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#ejemplo-leer-ficheros-excel",
-    "href": "ADR-2-Packages_plot.html#ejemplo-leer-ficheros-excel",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Ejemplo: leer ficheros Excel",
-    "text": "Ejemplo: leer ficheros Excel\nEl paquete openxlsx permite leer y escribir ficheros .xlsx (lo usaremos en el tema 3 con los datos de los ratones)\n\nlibrary(openxlsx)\ndatos &lt;- read.xlsx(\"data/mis_datos.xlsx\", sheet = 1)"
+    "objectID": "ADR-1_Intro.html#múltiples-asignaciones-para-crear-objetos",
+    "href": "ADR-1_Intro.html#múltiples-asignaciones-para-crear-objetos",
+    "title": "Introducción a R",
+    "section": "Múltiples asignaciones para crear objetos",
+    "text": "Múltiples asignaciones para crear objetos\n\na = 10\n\na &lt;- 10\n\n10 -&gt; a\n\n\nEstas tres líneas hacen lo mismo"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#puedo-encontrar-paquetes-en-algún-otro-sitio",
-    "href": "ADR-2-Packages_plot.html#puedo-encontrar-paquetes-en-algún-otro-sitio",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "¿Puedo encontrar paquetes en algún otro sitio?",
-    "text": "¿Puedo encontrar paquetes en algún otro sitio?\nSí. Hay paquetes fuera de CRAN, en sitios como GitHub o GitLab (se instalan con devtools::install_github()). En este curso solo usaremos paquetes de CRAN."
+    "objectID": "ADR-1_Intro.html#números-de-cualquier-tipo",
+    "href": "ADR-1_Intro.html#números-de-cualquier-tipo",
+    "title": "Introducción a R",
+    "section": "Números de cualquier tipo",
+    "text": "Números de cualquier tipo\n\n0, 0.2, Inf\n\n\nnumeric_object &lt;- 0.5"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#vamos-a-practicar",
-    "href": "ADR-2-Packages_plot.html#vamos-a-practicar",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "objectID": "ADR-1_Intro.html#caracteres-texto",
+    "href": "ADR-1_Intro.html#caracteres-texto",
+    "title": "Introducción a R",
+    "section": "Caracteres (texto)",
+    "text": "Caracteres (texto)\n\nTexto libre\n\n\ncharacter_object &lt;- \"Bromus diandrus\"\n\n\n\n\n\n\n\nWarning\n\n\nLas cadenas de texto se ponen entre comillas para poder usar espacios y para distinguirlos de los objetos"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#valores-lógicos",
+    "href": "ADR-1_Intro.html#valores-lógicos",
+    "title": "Introducción a R",
+    "section": "Valores lógicos",
+    "text": "Valores lógicos\n\nTRUE (T), FALSE (F)\n\n\nlogical_object &lt;- TRUE"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#factores",
+    "href": "ADR-1_Intro.html#factores",
+    "title": "Introducción a R",
+    "section": "Factores",
+    "text": "Factores\n\nCategorías (e.g., “Planta”, “Animal”, “Hongo”)\n\n\nfactor_object &lt;- factor(\"Plant\")"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#no-data-na",
+    "href": "ADR-1_Intro.html#no-data-na",
+    "title": "Introducción a R",
+    "section": "No data: NA",
+    "text": "No data: NA\nNA marca un dato ausente. Casi cualquier cálculo con un NA devuelve NA, salvo que se lo indiquemos\n\n\nna_object &lt;- NA\n\nx &lt;- c(3, NA, 5)\nis.na(x)        # ¿qué valores faltan?\nsum(is.na(x))   # ¿cuántos?\nmean(x)\nmean(x, na.rm = TRUE)\n\n\n[1] FALSE  TRUE FALSE\n[1] 1\n[1] NA\n[1] 4\n\n\n\n\n\n\n\n\nEn una tabla, colSums(is.na(datos)) cuenta los NA de cada columna"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#qué-hace-interesantes-a-los-objetos",
+    "href": "ADR-1_Intro.html#qué-hace-interesantes-a-los-objetos",
+    "title": "Introducción a R",
+    "section": "¿Qué hace interesantes a los objetos?",
+    "text": "¿Qué hace interesantes a los objetos?\n\nEntidad con información\nSe puede reutilizar tantas veces como se quiera\nPertenece a una clase, lo que le dota de propiedades propias\nCada clase tiene una estructura propia"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#class-te-dice-la-clase-de-un-objeto",
+    "href": "ADR-1_Intro.html#class-te-dice-la-clase-de-un-objeto",
+    "title": "Introducción a R",
+    "section": "class() te dice la clase de un objeto",
+    "text": "class() te dice la clase de un objeto\n\nclass(numeric_object)\nclass(logical_object)\nclass(factor_object)\nclass(character_object)\nclass(\"x\")\nclass(x)"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#cómo-se-reutilizan-los-objetos",
+    "href": "ADR-1_Intro.html#cómo-se-reutilizan-los-objetos",
+    "title": "Introducción a R",
+    "section": "¿Cómo se reutilizan los objetos?",
+    "text": "¿Cómo se reutilizan los objetos?\n\na &lt;- a + 1\nb &lt;- a * a\nx &lt;- sqrt(b)\nx\n\n[1] 11"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#muchas-funciones-aceptan-varios-objetos-separados-por-comas",
+    "href": "ADR-1_Intro.html#muchas-funciones-aceptan-varios-objetos-separados-por-comas",
+    "title": "Introducción a R",
+    "section": "Muchas funciones aceptan varios objetos, separados por comas",
+    "text": "Muchas funciones aceptan varios objetos, separados por comas\n\n\n\n\n\n\n\n\n\n\n\n\nObjeto1\n\nObjeto1\n\n\n\nFunción\n\nFunción\n\n\n\nObjeto1-&gt;Función\n\n\n\n\n\nNuevo objeto\n\nNuevo objeto\n\n\n\nFunción-&gt;Nuevo objeto\n\n\n\n\n\nObjeto2\n\nObjeto2\n\n\n\nObjeto2-&gt;Función\n\n\n\n\n\nObjeto3\n\nObjeto3\n\n\n\nObjeto3-&gt;Función\n\n\n\n\n\n\n\n\n\n\n\n\nsum(15, 16, 17, 24, 10)\n\n[1] 82"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#algunos-objetos-son-opciones-que-modifican-el-comportamiento-de-la-función",
+    "href": "ADR-1_Intro.html#algunos-objetos-son-opciones-que-modifican-el-comportamiento-de-la-función",
+    "title": "Introducción a R",
+    "section": "Algunos objetos son opciones que modifican el comportamiento de la función",
+    "text": "Algunos objetos son opciones que modifican el comportamiento de la función\n\n\n\n\n\n\n\n\n\n\n\n\nObjeto1\n\nObjeto1\n\n\n\nFunción\n\nFunción\n\n\n\nObjeto1-&gt;Función\n\n\n\n\n\nNuevo objeto\n\nNuevo objeto\n\n\n\nFunción-&gt;Nuevo objeto\n\n\n\n\n\nObjeto2\n\nObjeto2\n\n\n\nObjeto2-&gt;Función\n\n\n\n\n\nObjeto3\n\nObjeto3\n\n\n\nObjeto3-&gt;Función\n\n\n\n\n\nOpción\n\nOpción\n\n\n\nOpción-&gt;Función\n\n\n\n\n\n\n\n\n\n\n\n\nseveral_data &lt;- c(15, 16, 17, 24, 10, NA)\nmean(several_data)\n\n[1] NA\n\nmean(several_data, na.rm = TRUE)\n\n[1] 16.4\n\n\n\n\n\n\n\n\n\nNote\n\n\nLas opciones también se separan por comas. Los objetos y opciones que acepta una función se llaman argumentos."
+  },
+  {
+    "objectID": "ADR-1_Intro.html#cómo-se-cuales-son-los-argumentos-de-una-función",
+    "href": "ADR-1_Intro.html#cómo-se-cuales-son-los-argumentos-de-una-función",
+    "title": "Introducción a R",
+    "section": "¿Cómo se cuales son los argumentos de una función?",
+    "text": "¿Cómo se cuales son los argumentos de una función?\n\nMuchas funciones tendrán valores predeterminados para los argumentos\n\nSi no se especifica, el argumento tomará ese valor\n\nPara encontrar estos valores y una lista de todos los argumentos, puedes usar cualquiera de las siguientes opciones:\n\n?funcion\nhelp(funcion)\nUsar la pestaña Help de Rstudio\n\n\n\nhelp(mean)"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#los-objetos-pueden-tener-muchos-datos-organizados-en-dimensiones",
+    "href": "ADR-1_Intro.html#los-objetos-pueden-tener-muchos-datos-organizados-en-dimensiones",
+    "title": "Introducción a R",
+    "section": "Los objetos pueden tener muchos datos organizados en dimensiones",
+    "text": "Los objetos pueden tener muchos datos organizados en dimensiones"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#vectores-numéricos",
+    "href": "ADR-1_Intro.html#vectores-numéricos",
+    "title": "Introducción a R",
+    "section": "Vectores numéricos",
+    "text": "Vectores numéricos\n\n\n# Secuencias de números consecutivos\na &lt;- 1:4\na\n\n# Secuencias con seq(), muy flexible\na &lt;- seq(1, 10)\na\n\n# Números cualesquiera con c()\na &lt;- c(4, 2, 5, 10)\na\n\n# Números aleatorios de una normal\nrnorm(3, mean = 5, sd = 2)\n\n\n[1] 1 2 3 4\n [1]  1  2  3  4  5  6  7  8  9 10\n[1]  4  2  5 10\n[1] 9.146949 6.459630 1.751520"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#vectores-de-texto-y-factores",
+    "href": "ADR-1_Intro.html#vectores-de-texto-y-factores",
+    "title": "Introducción a R",
+    "section": "Vectores de texto y factores",
+    "text": "Vectores de texto y factores\n\nspecies &lt;- c(\"Bromus diandrus\", \"Bromus carinatu\", \"Bison biso\")\n\nkingdom &lt;- factor(c(\"Plant\", \"Plant\", \"Animal\"))"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#vectores-lógicos",
+    "href": "ADR-1_Intro.html#vectores-lógicos",
+    "title": "Introducción a R",
+    "section": "Vectores lógicos",
+    "text": "Vectores lógicos\nOperadores condicionales: &lt; &gt; &lt;= &gt;= == != %in%\n\n\n3 &lt; 5\nx &lt;- 5\nx != 5\n\nx &lt;- 1:10\nx &lt; 5\n\nx == 2\n\nspecies == (\"Bromus diandrus\")\n\n\n[1] TRUE\n[1] FALSE\n [1]  TRUE  TRUE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE\n [1] FALSE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE\n[1]  TRUE FALSE FALSE"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#extrayendo-valores-de-vectores",
+    "href": "ADR-1_Intro.html#extrayendo-valores-de-vectores",
+    "title": "Introducción a R",
+    "section": "Extrayendo valores de vectores",
+    "text": "Extrayendo valores de vectores\n\nR usa [ ] para referirse a elementos de objetos\n\nV[5] devuelve el 5º elemento de un vector llamado V\n\nEl número entre corchetes se denomina índice (i)\n\n\na &lt;- c(3,2,7,8)\n\na[3]\n# ????\n\na[1:3]\n# ????\n\na[seq(2, 4)]\n# ???"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#qué-posiciones-cumplen-una-condición",
+    "href": "ADR-1_Intro.html#qué-posiciones-cumplen-una-condición",
+    "title": "Introducción a R",
+    "section": "¿Qué posiciones cumplen una condición?",
+    "text": "¿Qué posiciones cumplen una condición?\n\nUn vector lógico dentro de los corchetes extrae los valores TRUE\nwhich() devuelve las posiciones que son TRUE\n\n\n\npeso &lt;- c(60, 85, 72, 95)\nnombres &lt;- c(\"Ana\", \"Luis\", \"Eva\", \"Juan\")\n\npeso &gt; 80\nnombres[peso &gt; 80]\n\ni &lt;- which(peso &gt; 80)\ni\nnombres[i]\n\n\n[1] FALSE  TRUE FALSE  TRUE\n[1] \"Luis\" \"Juan\"\n[1] 2 4\n[1] \"Luis\" \"Juan\""
+  },
+  {
+    "objectID": "ADR-1_Intro.html#vamos-a-practicar",
+    "href": "ADR-1_Intro.html#vamos-a-practicar",
+    "title": "Introducción a R",
     "section": "Vamos a practicar",
-    "text": "Vamos a practicar\nEjercicios de clase: Parte 1. Paquetes\n⏱ 5 minutos"
+    "text": "Vamos a practicar\nEjercicios de clase: Parte 1. Trabajando con vectores\n⏱ 20 minutos"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#generación-de-gráficos-nuevos",
-    "href": "ADR-2-Packages_plot.html#generación-de-gráficos-nuevos",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Generación de gráficos nuevos",
-    "text": "Generación de gráficos nuevos\nplot() es una función genérica que funciona con muchos objetos diferentes\n\n# plot(x, y)\nplot(5, 1)"
+    "objectID": "ADR-1_Intro.html#matrices",
+    "href": "ADR-1_Intro.html#matrices",
+    "title": "Introducción a R",
+    "section": "Matrices",
+    "text": "Matrices\n\n\nA &lt;- matrix(data = 0, nrow = 6, ncol = 5)\nA\n\nA &lt;- matrix(data = 1:30, nrow = 6, ncol = 5)\n# ¿En qué orden se rellena?\n\n\n     [,1] [,2] [,3] [,4] [,5]\n[1,]    0    0    0    0    0\n[2,]    0    0    0    0    0\n[3,]    0    0    0    0    0\n[4,]    0    0    0    0    0\n[5,]    0    0    0    0    0\n[6,]    0    0    0    0    0"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#histogramas",
-    "href": "ADR-2-Packages_plot.html#histogramas",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Histogramas",
-    "text": "Histogramas\n\nx &lt;- rnorm(10, 5, 3)\n\nhist(x)"
+    "objectID": "ADR-1_Intro.html#extrayendo-valores-de-matrices",
+    "href": "ADR-1_Intro.html#extrayendo-valores-de-matrices",
+    "title": "Introducción a R",
+    "section": "Extrayendo valores de matrices",
+    "text": "Extrayendo valores de matrices\n\nEl orden es siempre [filas, columnas]: M[2, 3] es el elemento de la 2ª fila y 3ª columna; M[2, ], toda la 2ª fila\nLos números entre corchetes se denominan índices (i y j)\n\n\n\nA &lt;- matrix(data = 1:30, nrow = 6, ncol = 5)\n\nA[3, 4]\n\nA[c(1:3), 4]\n# ???\n\n\n[1] 21\n[1] 19 20 21"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#histogramas-número-de-barras",
-    "href": "ADR-2-Packages_plot.html#histogramas-número-de-barras",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Histogramas: número de barras",
-    "text": "Histogramas: número de barras\nbreaks es solo una sugerencia: R elige cortes “bonitos”. Para controlar exactamente las barras, da los cortes con seq()\n\n\nx &lt;- rnorm(200, 5, 3)\n\nop &lt;- par(mfrow = c(2, 1))\nhist(x, breaks = 6)   # quizá no salen 6\ncortes &lt;- seq(min(x), max(x),\n              length.out = 7)\nhist(x, breaks = cortes,  # 6 barras\n     main = \"Seis barras exactas\",\n     xlab = \"Valor\", ylab = \"Frecuencia\")\n\n\n\n\n\n\n\n\npar(op)"
+    "objectID": "ADR-1_Intro.html#pueden-los-objetos-mezclar-tipos-de-datos",
+    "href": "ADR-1_Intro.html#pueden-los-objetos-mezclar-tipos-de-datos",
+    "title": "Introducción a R",
+    "section": "¿Pueden los objetos mezclar tipos de datos?",
+    "text": "¿Pueden los objetos mezclar tipos de datos?"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#gráficas-de-barras",
-    "href": "ADR-2-Packages_plot.html#gráficas-de-barras",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Gráficas de barras",
-    "text": "Gráficas de barras\n\nx &lt;- rnorm(10, 5, 3)\nnames(x) &lt;- paste0(\"tr_\", 1:10)\n\nbarplot(x)"
+    "objectID": "ADR-1_Intro.html#data-frame",
+    "href": "ADR-1_Intro.html#data-frame",
+    "title": "Introducción a R",
+    "section": "Data frame",
+    "text": "Data frame\n\nUn data frame es una lista de vectores de la misma longitud\nSon equivalente a matrices con diferentes tipos de datos en cada columna\nSe usan para almacenar diferentes variables a partir de las mismas mediciones"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#boxplots",
-    "href": "ADR-2-Packages_plot.html#boxplots",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Boxplots",
-    "text": "Boxplots\n\nx &lt;- rnorm(30, 5, 3)\ny &lt;- rep(c(\"high\", \"med\", \"low\"), 10)\ndat &lt;- data.frame(size = x, group = y)\n\nboxplot(size ~ group, dat)"
+    "objectID": "ADR-1_Intro.html#data-frame-1",
+    "href": "ADR-1_Intro.html#data-frame-1",
+    "title": "Introducción a R",
+    "section": "Data frame",
+    "text": "Data frame\n\ndf &lt;- data.frame(\n    name = c(\"Diego\", \"Lucía\", \"Paco\"),\n    age = c(27, 23, 24)\n    )"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#vamos-a-practicar-1",
-    "href": "ADR-2-Packages_plot.html#vamos-a-practicar-1",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "objectID": "ADR-1_Intro.html#extrayendo-información-de-un-data-frame",
+    "href": "ADR-1_Intro.html#extrayendo-información-de-un-data-frame",
+    "title": "Introducción a R",
+    "section": "Extrayendo información de un data frame",
+    "text": "Extrayendo información de un data frame\n\nExtracción de columnas\n\nData$columnname\nData[, \"columnname\"]\nData[, 3]\n\nExtracción de filas que cumplen una condición\n\nData[Data$age &gt; 23, ]\n\nNombre de filas y de columnas\n\nrownames(Data), colnames(Data)"
+  },
+  {
+    "objectID": "ADR-1_Intro.html#vamos-a-practicar-1",
+    "href": "ADR-1_Intro.html#vamos-a-practicar-1",
+    "title": "Introducción a R",
     "section": "Vamos a practicar",
-    "text": "Vamos a practicar\nEjercicios de clase: Parte 2. Gráficos básicos\n⏱ 10 minutos"
+    "text": "Vamos a practicar\nEjercicios de clase: Parte 2. Trabajando con matrices y data frames\n⏱ 15 minutos"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#puedo-pasarle-múltiples-valores-y-opciones",
-    "href": "ADR-2-Packages_plot.html#puedo-pasarle-múltiples-valores-y-opciones",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Puedo pasarle múltiples valores y opciones",
-    "text": "Puedo pasarle múltiples valores y opciones\n\nx &lt;- 1:10\ny &lt;- 10:1\n\nplot(x, y, main = \"A plot\", xlab = \"Temperature\",\n    ylab = \"Pirates\")"
+    "objectID": "ADR-1_Intro.html#archivos-objetos-y-proyectos",
+    "href": "ADR-1_Intro.html#archivos-objetos-y-proyectos",
+    "title": "Introducción a R",
+    "section": "Archivos, objetos y proyectos",
+    "text": "Archivos, objetos y proyectos\n\nLos tres son cosas diferentes en R…\n\n\n\n\nLos archivos son scripts (e.g., un archivo de texto) o archivos de datos (e.g., Excel) en el disco duro\nLos objetos son datos en la sesión de R. Sólo existen en la memoria temporal del ordenador\nUn proyecto es una carpeta con un montón de archivos y objetos de R\n\nEs recomendable usar una estructura de carpetas lógica\n\n\n\n\n\nCarpeta/\n\nDatos/\nFiguras/\nTablas/\nScript_1\nScript_2\nScript_3"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#puedo-cambiar-la-conexión-entre-puntos",
-    "href": "ADR-2-Packages_plot.html#puedo-cambiar-la-conexión-entre-puntos",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Puedo cambiar la conexión entre puntos…",
-    "text": "Puedo cambiar la conexión entre puntos…\n\n\nx &lt;- 1:10\ny &lt;- 10:1\n\npar(mfrow = c(2, 3))\nplot(x, y)\nplot(x, y, type = \"l\")\nplot(x, y, type = \"b\")\nplot(x, y, type = \"h\")\nplot(x, y, type = \"o\")\nplot(x, y, type = \"s\")"
+    "objectID": "ADR-1_Intro.html#entorno-sesión-o-environment-de-r",
+    "href": "ADR-1_Intro.html#entorno-sesión-o-environment-de-r",
+    "title": "Introducción a R",
+    "section": "Entorno, sesión o environment de R",
+    "text": "Entorno, sesión o environment de R\n\nEl espacio temporal en la memoria del equipo donde R guarda objetos mientras ejecuta un análisis (limitado por la memoria RAM)\nPara enumerar objetos en la sesión de R: ls()\nPara eliminar objetos de la sesión de R: rm()\n\n\nls()\nrm(numeric_object, character_object)\n\n\n\n\n\n\n\nNo guardes la sesión al salir (Tools &gt; Global Options &gt; General: “Save workspace” en Never). Lo que importa es el script: con él puedes volver a crear todos los objetos."
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#pero-cuidado-con-el-orden-de-los-datos",
-    "href": "ADR-2-Packages_plot.html#pero-cuidado-con-el-orden-de-los-datos",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "… pero cuidado con el orden de los datos",
-    "text": "… pero cuidado con el orden de los datos\n\n\nx &lt;- sample(1:10, 10)\ny &lt;- sample(1:10, 10)\n\npar(mfrow = c(2, 3))\nplot(x, y)\nplot(x, y, type = \"l\")\nplot(x, y, type = \"b\")\nplot(x, y, type = \"h\")\nplot(x, y, type = \"o\")\nplot(x, y, type = \"s\")"
+    "objectID": "ADR-1_Intro.html#directorio-de-trabajo-carpeta-del-proyecto",
+    "href": "ADR-1_Intro.html#directorio-de-trabajo-carpeta-del-proyecto",
+    "title": "Introducción a R",
+    "section": "Directorio de trabajo (= carpeta del proyecto)",
+    "text": "Directorio de trabajo (= carpeta del proyecto)\n\nEs el directorio donde R busca archivos o escribe archivos\nEn una sesión de R, las referencias a archivos se hacen desde el directorio de trabajo\n\nEs conveniente usar rutas relativas a los ficheros\n\n\ngetwd() obtener el directorio de trabajo\nsetwd() lo cambia\n\n\n\n\n\n\nMejor aún: crea un proyecto de RStudio (File &gt; New Project). El directorio de trabajo será siempre la carpeta del proyecto y tu script funcionará en cualquier ordenador sin setwd()."
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#puedo-cambiar-el-tipo-de-puntos",
-    "href": "ADR-2-Packages_plot.html#puedo-cambiar-el-tipo-de-puntos",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Puedo cambiar el tipo de puntos",
-    "text": "Puedo cambiar el tipo de puntos\n\n\nx &lt;- 1:10\n\npar(mfrow = c(3, 1))\nplot(x, rep(1, 10))\nplot(x, rep(1, 10), pch = 2)\nplot(x, rep(1, 10), pch = 1:10)"
+    "objectID": "ADR-1_Intro.html#trabajar-con-datos",
+    "href": "ADR-1_Intro.html#trabajar-con-datos",
+    "title": "Introducción a R",
+    "section": "Trabajar con datos",
+    "text": "Trabajar con datos\n\nLectura de datos del disco duro\nR lo almacena como un objeto (guardado en la memoria de su computadora)\nTrata ese objeto como cualquier otro objeto\nLos cambios en el objeto están restringidos al objeto, no afectan a los datos del disco duro\n\n\nmyData &lt;- read.csv(\"some data.csv\")"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#puedo-cambiar-el-tamaño-de-puntos",
-    "href": "ADR-2-Packages_plot.html#puedo-cambiar-el-tamaño-de-puntos",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Puedo cambiar el tamaño de puntos",
-    "text": "Puedo cambiar el tamaño de puntos\n\n\nx &lt;- 1:10\ny &lt;- 1:10\n\npar(mfrow = c(3, 1))\nplot(x, y)\nplot(x, y, cex = 2)\nplot(x, y, \n     cex = seq(1, 3, \n               length.out = 10))"
+    "objectID": "ADR-1_Intro.html#escribir-un-archivo-de-datos",
+    "href": "ADR-1_Intro.html#escribir-un-archivo-de-datos",
+    "title": "Introducción a R",
+    "section": "Escribir un archivo de datos",
+    "text": "Escribir un archivo de datos\n\nwrite.csv(myData, \"updated data.csv\")"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#puedo-cambiar-los-colores",
-    "href": "ADR-2-Packages_plot.html#puedo-cambiar-los-colores",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Puedo cambiar los colores",
-    "text": "Puedo cambiar los colores\n\nUsando el nombre\nUsando funciones para generar colores\n\n\n\nx &lt;- rep(1:10, 10)\ny &lt;- rep(1:10, each = 10)\n\npar(mfrow = c(2, 2))\nplot(x, y, pch = 15)\nplot(x, y, pch = 15,\n     col = \"dark green\")\nplot(x, y, pch = 15,\n     col = \"#352575\")\nplot(x, y, pch = 15,\n     col = rgb(0.8,0.1,0.2))"
+    "objectID": "ADR-1_Intro.html#explorar-un-data-frame-recién-leído",
+    "href": "ADR-1_Intro.html#explorar-un-data-frame-recién-leído",
+    "title": "Introducción a R",
+    "section": "Explorar un data frame recién leído",
+    "text": "Explorar un data frame recién leído\n\n\nabundancia &lt;- read.csv(\"data/Tema 1/Abundance.csv\")\n\ndim(abundancia)    # filas y columnas\nnames(abundancia)  # nombres de las columnas\nhead(abundancia, 3)  # primeras filas\nstr(abundancia)    # tipo de cada columna\n\n\n[1] 22 11\n [1] \"Species\" \"Site1\"   \"Site2\"   \"Site3\"   \"Site4\"   \"Site5\"   \"Site6\"  \n [8] \"Site7\"   \"Site8\"   \"Site9\"   \"Site10\" \n              Species Site1 Site2 Site3 Site4 Site5 Site6 Site7 Site8 Site9\n1   Aira caryophyllea    18    18     8    22     6     7    14     1     0\n2  Anagallis arvensis    13    18    15    24    25    29    25     7     8\n3 Baccharis pilularis     0     1     0     0     2     3     1     0     1\n  Site10\n1      8\n2      4\n3     12\n'data.frame':   22 obs. of  11 variables:\n $ Species: chr  \"Aira caryophyllea\" \"Anagallis arvensis\" \"Baccharis pilularis\" \"Bromus carinatus\" ...\n $ Site1  : int  18 13 0 13 29 30 1 17 32 7 ...\n $ Site2  : int  18 18 1 15 21 30 1 21 34 4 ...\n $ Site3  : int  8 15 0 24 22 26 6 5 38 14 ...\n $ Site4  : int  22 24 0 11 18 37 0 20 40 23 ...\n $ Site5  : int  6 25 2 13 29 30 1 8 31 26 ...\n $ Site6  : int  7 29 3 1 36 33 2 21 19 26 ...\n $ Site7  : int  14 25 1 2 36 28 0 19 36 27 ...\n $ Site8  : int  1 7 0 10 21 21 2 7 40 13 ...\n $ Site9  : int  0 8 1 19 15 16 0 17 32 6 ...\n $ Site10 : int  8 4 12 13 9 16 0 2 40 3 ..."
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#muchas-más-opciones-en-la-función-par",
-    "href": "ADR-2-Packages_plot.html#muchas-más-opciones-en-la-función-par",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Muchas más opciones en la función par()",
-    "text": "Muchas más opciones en la función par()\n70 opciones diferentes para controlar los gráficos!\n\n?par"
+    "objectID": "ADR-1_Intro.html#repetir-una-operación-en-todas-las-filas-o-columnas-apply",
+    "href": "ADR-1_Intro.html#repetir-una-operación-en-todas-las-filas-o-columnas-apply",
+    "title": "Introducción a R",
+    "section": "Repetir una operación en todas las filas o columnas: apply()",
+    "text": "Repetir una operación en todas las filas o columnas: apply()\napply(X, MARGIN, FUN): MARGIN = 1 para filas y MARGIN = 2 para columnas\n\n\n# Solo las columnas numéricas (quitamos Species)\ndatos &lt;- abundancia[, -1]\n\n# Total de individuos en cada sitio (columnas)\napply(datos, 2, sum)\n\n# Abundancia máxima de cada especie (filas)\napply(datos, 1, max)\n\n# ifelse(): un valor si se cumple la condición y otro si no\nifelse(datos[1:3, 1:4] &gt; 20, \"abundante\", \"escasa\")\n\n\n Site1  Site2  Site3  Site4  Site5  Site6  Site7  Site8  Site9 Site10 \n   298    293    264    326    303    315    299    218    217    227 \n [1] 22 29 12 24 36 37  6 21 40 27 41  7 23  0 17  9 40  5  3  2 21 34\n  Site1    Site2    Site3    Site4      \n1 \"escasa\" \"escasa\" \"escasa\" \"abundante\"\n2 \"escasa\" \"escasa\" \"escasa\" \"abundante\"\n3 \"escasa\" \"escasa\" \"escasa\" \"escasa\""
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#cuidado-los-cambios-de-par-se-quedan-activos",
-    "href": "ADR-2-Packages_plot.html#cuidado-los-cambios-de-par-se-quedan-activos",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Cuidado: los cambios de par() se quedan activos",
-    "text": "Cuidado: los cambios de par() se quedan activos\nTodo lo que cambias con par() afecta a todos los gráficos siguientes hasta que lo deshagas. Guarda la configuración original y restáurala al terminar:\n\n\nop &lt;- par(mfrow = c(1, 2),\n          mar = c(4, 4, 1, 1))\nhist(rnorm(100))\nhist(runif(100))\n\n\n\n\n\n\n\n\npar(op)  # vuelve a la configuración anterior\n\n# Ahora vuelve a haber un solo gráfico\nplot(1:10)"
+    "objectID": "ADR-1_Intro.html#cuando-algo-falla-lee-el-mensaje-de-error",
+    "href": "ADR-1_Intro.html#cuando-algo-falla-lee-el-mensaje-de-error",
+    "title": "Introducción a R",
+    "section": "Cuando algo falla: lee el mensaje de error",
+    "text": "Cuando algo falla: lee el mensaje de error\nEl mensaje dice qué ha fallado y, a menudo, dónde. Los más frecuentes:\n\n\n\n\n\n\n\nMensaje\nQué suele significar\n\n\n\n\nobject 'x' not found\nEl objeto no existe: no lo has creado o está mal escrito (R distingue mayúsculas)\n\n\ncould not find function \"read.xlsx\"\nFalta cargar el paquete con library()\n\n\nunexpected symbol / unexpected ')'\nFalta o sobra una coma, comilla o paréntesis\n\n\ncannot open file 'datos.csv'\nEl fichero no está en esa ruta: revisa el proyecto y la carpeta\n\n\n\n\nMean(c(1, 2, 3))\n\nError in Mean(c(1, 2, 3)): could not find function \"Mean\"\n\n\n\n\n\n\n\n\nSi usas IA, pégale el error y tu código y pídele que te explique la causa, no solo que lo arregle."
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#añadiendo-información-a-gráficos-existentes",
-    "href": "ADR-2-Packages_plot.html#añadiendo-información-a-gráficos-existentes",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Añadiendo información a gráficos existentes",
-    "text": "Añadiendo información a gráficos existentes\n\npoints(x, y) añade puntos a gráficos (opciones similares a plot())\nsegments(x0, y0, x1, y1) añade líneas, desde un punto a otro\npolygon(x, y) añade polígonos\nabline(modelo) añade la recta de un modelo lm(y ~ x): primero la variable del eje y, luego la del eje x\ntext(x, y, labels) añade texto y legend() añade una leyenda"
+    "objectID": "ADR-1_Intro.html#scripts",
+    "href": "ADR-1_Intro.html#scripts",
+    "title": "Introducción a R",
+    "section": "Scripts",
+    "text": "Scripts\n\nArchivos de texto\nCon llamadas a funciones (código)\nOrdenado y secuencial:\n\nCargar datos\nModificar datos\nAnálisis de datos\nGuardar/trazar resultados\n\nPuede/debe contener comentarios legibles por humanos\n\nUsar # antes del comentario\n\n\n\nNo se manejan desde la consola de R, si no desde la interfaz de Rstudio."
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#texto-y-leyendas",
-    "href": "ADR-2-Packages_plot.html#texto-y-leyendas",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Texto y leyendas",
-    "text": "Texto y leyendas\n\n\nx &lt;- rnorm(50)\ny &lt;- x + rnorm(50)\nw &lt;- 0.5 * x + rnorm(50)\n\nplot(x, y, pch = 19, col = \"grey40\")\npoints(x, w, pch = 19, col = \"red\")\n# cor() calcula la correlación (al final del tema)\ntext(-1.5, 2, labels = paste(\"r =\",\n     round(cor(x, y), 2)))\nlegend(\"bottomright\",\n       legend = c(\"y\", \"w\"),\n       col = c(\"grey40\", \"red\"),\n       pch = 19)"
-  },
-  {
-    "objectID": "ADR-2-Packages_plot.html#vamos-a-practicar-2",
-    "href": "ADR-2-Packages_plot.html#vamos-a-practicar-2",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "objectID": "ADR-1_Intro.html#vamos-a-practicar-2",
+    "href": "ADR-1_Intro.html#vamos-a-practicar-2",
+    "title": "Introducción a R",
     "section": "Vamos a practicar",
-    "text": "Vamos a practicar\nEjercicios de clase: Parte 3. Personalizar y añadir elementos\n⏱ 20 minutos"
+    "text": "Vamos a practicar\nEjercicios de clase: Parte 3. Usando ficheros de datos\n⏱ 25 minutos"
   },
   {
-    "objectID": "ADR-2-Packages_plot.html#guardando-gráficos-en-el-disco-duro",
-    "href": "ADR-2-Packages_plot.html#guardando-gráficos-en-el-disco-duro",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Guardando gráficos en el disco duro",
-    "text": "Guardando gráficos en el disco duro\n\nx &lt;- rep(1:10, 10)\ny &lt;- rep(1:10, each = 10)\n\npdf(\"figures/Figure_1.pdf\") \n\nplot(x, y, pch = 15, cex = 2, col = rgb(0.8, 0.1, 0.2))\n\ndev.off()\n\npng \n  2"
-  },
-  {
-    "objectID": "ADR-2-Packages_plot.html#vamos-a-practicar-3",
-    "href": "ADR-2-Packages_plot.html#vamos-a-practicar-3",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Vamos a practicar",
-    "text": "Vamos a practicar\nEjercicios de clase: Parte 4. Guardar gráficos\n⏱ 5 minutos"
-  },
-  {
-    "objectID": "ADR-2-Packages_plot.html#algunos-ejemplos-de-figuras",
-    "href": "ADR-2-Packages_plot.html#algunos-ejemplos-de-figuras",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Algunos ejemplos de figuras",
-    "text": "Algunos ejemplos de figuras"
-  },
-  {
-    "objectID": "ADR-2-Packages_plot.html#cómo-visualizo-grandes-cantidades-de-datos",
-    "href": "ADR-2-Packages_plot.html#cómo-visualizo-grandes-cantidades-de-datos",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "¿Cómo visualizo grandes cantidades de datos?",
-    "text": "¿Cómo visualizo grandes cantidades de datos?\nCon miles de puntos, usa colores semitransparentes: el cuarto argumento de rgb() es la opacidad (0 a 1)\n\n\nx &lt;- rnorm(20000)\ny &lt;- rnorm(20000)\n\nplot(x, y, pch = 16,\n     col = rgb(0, 0, 0, 0.05))"
-  },
-  {
-    "objectID": "ADR-2-Packages_plot.html#ya-hemos-visto-algunas-funciones-en-los-ejercicios-de-la-clase-anterior",
-    "href": "ADR-2-Packages_plot.html#ya-hemos-visto-algunas-funciones-en-los-ejercicios-de-la-clase-anterior",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Ya hemos visto algunas funciones en los ejercicios de la clase anterior",
-    "text": "Ya hemos visto algunas funciones en los ejercicios de la clase anterior\n\n\nx &lt;- rnorm(50, 0, 1)\n\nmin(x); mean(x); median(x); max(x)\nquantile(x)\nsd(x)\n\n\n[1] -1.897099\n[1] -0.0119461\n[1] -0.083776\n[1] 2.454536\n        0%        25%        50%        75%       100% \n-1.8970986 -0.5782851 -0.0837760  0.7270345  2.4545359 \n[1] 1.010694"
-  },
-  {
-    "objectID": "ADR-2-Packages_plot.html#algunas-de-ellas-para-hacerlo-de-forma-gráfica",
-    "href": "ADR-2-Packages_plot.html#algunas-de-ellas-para-hacerlo-de-forma-gráfica",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Algunas de ellas para hacerlo de forma gráfica",
-    "text": "Algunas de ellas para hacerlo de forma gráfica\n\n\npar(mfrow = c(2, 1))\nhist(x)\nboxplot(x, x + rnorm(50))"
-  },
-  {
-    "objectID": "ADR-2-Packages_plot.html#resumir-por-grupos-table-y-tapply",
-    "href": "ADR-2-Packages_plot.html#resumir-por-grupos-table-y-tapply",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Resumir por grupos: table() y tapply()",
-    "text": "Resumir por grupos: table() y tapply()\nPara informar del sentido y la magnitud de una diferencia necesitamos los valores de cada grupo\n\n\npeso &lt;- c(rnorm(15, 10), rnorm(15, 12))\ngrupo &lt;- rep(c(\"control\", \"tratado\"), each = 15)\n\n# ¿Cuántos datos hay en cada grupo?\ntable(grupo)\n\n# Media y mediana de cada grupo\ntapply(peso, grupo, mean)\ntapply(peso, grupo, median)\n\n# Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)\n\n\ngrupo\ncontrol tratado \n     15      15 \n control  tratado \n10.11518 11.76473 \n control  tratado \n10.02578 11.90122"
-  },
-  {
-    "objectID": "ADR-2-Packages_plot.html#correlación-entre-dos-variables",
-    "href": "ADR-2-Packages_plot.html#correlación-entre-dos-variables",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Correlación entre dos variables",
-    "text": "Correlación entre dos variables\ncor() mide la fuerza y el sentido de la relación entre dos variables numéricas, de -1 a 1\n\n\nx &lt;- rnorm(40)\ny &lt;- -0.5 * x + rnorm(40)\n\ncor(x, y)                       # Pearson\ncor(x, y, method = \"spearman\")  # no paramétrica\n\nplot(x, y)\n\n\n\n\n\n\n\n\n\n[1] -0.1422146\n[1] -0.35197\n\n\n\n\n\n\n\n\nUn r negativo indica una relación negativa, no la ausencia de relación. Valores cercanos a 0 indican relación débil. En el tema 3 veremos cor.test() para saber si es significativa. Con NA, usa cor(x, y, use = \"complete.obs\")."
-  },
-  {
-    "objectID": "ADR-2-Packages_plot.html#vamos-a-practicar-4",
-    "href": "ADR-2-Packages_plot.html#vamos-a-practicar-4",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
-    "section": "Vamos a practicar",
-    "text": "Vamos a practicar\nEjercicios de clase: Parte 5. Estadística descriptiva y correlación\n⏱ 15 minutos"
-  },
-  {
-    "objectID": "ADR-2-Packages_plot.html#ejercicios-de-casa-homeworks",
-    "href": "ADR-2-Packages_plot.html#ejercicios-de-casa-homeworks",
-    "title": "Paquetes, gráficos y estadística descriptiva en R",
+    "objectID": "ADR-1_Intro.html#ejercicios-de-casa-homeworks",
+    "href": "ADR-1_Intro.html#ejercicios-de-casa-homeworks",
+    "title": "Introducción a R",
     "section": "Ejercicios de casa (Homeworks)",
     "text": "Ejercicios de casa (Homeworks)\n\nEn la web de la asignatura (enlace en Moodle)\nEntregar antes de la siguiente clase"
   },
   {
-    "objectID": "normas.html",
-    "href": "normas.html",
-    "title": "Cómo trabajar y entregar",
+    "objectID": "datos.html",
+    "href": "datos.html",
+    "title": "Datos del curso",
     "section": "",
-    "text": "Esta página reúne las normas comunes a todos los temas. Léela al empezar el curso y vuelve a ella antes de cada entrega."
+    "text": "Antes de analizar unos datos hay que saber qué significa cada columna y en qué unidades está medida. Esta página es el diccionario de datos de todos los ficheros del curso. Consúltala cada vez que interpretes un resultado: un “3,2” no significa nada si no sabes si son metros, gramos o un logaritmo."
   },
   {
-    "objectID": "normas.html#rubrica",
-    "href": "normas.html#rubrica",
-    "title": "Cómo trabajar y entregar",
-    "section": "Rúbrica de los homeworks",
-    "text": "Rúbrica de los homeworks\n\n\n\n\n\n\n\nCriterio\nQué se mira\n\n\n\n\nEl script funciona\nSe ejecuta de principio a fin en otro ordenador sin errores (ver la lista de abajo).\n\n\nCódigo claro y comentado\nComentarios en castellano que dicen qué hace cada bloque. Sin restos de código que no se usa.\n\n\nFiguras\nEjes con nombre y unidades, en castellano, legibles y sin parámetros arrastrados de figuras anteriores.\n\n\nDecisiones justificadas\nPor qué eliges un test, un número de barras o una transformación.\n\n\nInterpretación\nResultado, sentido y magnitud del efecto, y conclusión en términos biológicos (ver la plantilla de abajo)."
+    "objectID": "datos.html#abundance.csv",
+    "href": "datos.html#abundance.csv",
+    "title": "Datos del curso",
+    "section": "Abundance.csv",
+    "text": "Abundance.csv\nAbundancia (número de individuos) de 22 especies de plantas en 10 sitios de muestreo. Formato “ancho”: una fila por especie y una columna por sitio.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nSite1 … Site10\nAbundancia de la especie en cada sitio\nNúmero de individuos (entero ≥ 0)"
   },
   {
-    "objectID": "normas.html#usos-de-la-ia-que-te-recomiendo",
-    "href": "normas.html#usos-de-la-ia-que-te-recomiendo",
-    "title": "Cómo trabajar y entregar",
-    "section": "Usos de la IA que te recomiendo",
-    "text": "Usos de la IA que te recomiendo\n\nComo tutor de errores: pega el mensaje de error y tu código y pídele que te explique la causa, no que lo arregle.\nComo generador de código que hay que revisar: la IA se equivoca de formas muy concretas (una alternativa unilateral al revés, una columna que no existe y devuelve NULL, una recta de regresión con las variables cambiadas). Comprueba siempre el resultado con una figura o con lo que sabes de los datos.\nComo traductor: pídele la versión en R base de un código con tidyverse, o al revés, y compáralas."
+    "objectID": "datos.html#traits.csv",
+    "href": "datos.html#traits.csv",
+    "title": "Datos del curso",
+    "section": "Traits.csv",
+    "text": "Traits.csv\nRasgos funcionales de las mismas 22 especies de Abundance.csv.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nHeight\nAltura de la planta\nPor confirmar\n\n\nSLA\nSuperficie foliar específica (Specific Leaf Area): área de la hoja por unidad de masa seca\nPor confirmar"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Análisis de datos en R",
+    "objectID": "datos.html#test-presences.csv",
+    "href": "datos.html#test-presences.csv",
+    "title": "Datos del curso",
+    "section": "Test Presences.csv",
+    "text": "Test Presences.csv\nPresencia/ausencia de 48 especies en 176 sitios. Se usa en el homework de depuración. Formato “ancho”, igual que Abundance.csv.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nSite1 … Site176\nPresencia de la especie en el sitio\n1 = presente, 0 = ausente"
+  },
+  {
+    "objectID": "datos.html#test-traits.csv",
+    "href": "datos.html#test-traits.csv",
+    "title": "Datos del curso",
+    "section": "Test Traits.csv",
+    "text": "Test Traits.csv\nRasgos funcionales de 51 especies.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nHeight\nAltura de la planta\nPor confirmar\n\n\nLeaf Mass\nMasa foliar (masa seca de la hoja). Al leerla con read.csv() la columna pasa a llamarse Leaf.Mass\nPor confirmar\n\n\nSLA\nSuperficie foliar específica: área de la hoja por unidad de masa seca. No es lo mismo que la masa foliar\nPor confirmar"
+  },
+  {
+    "objectID": "datos.html#lecture_1-debugging.r",
+    "href": "datos.html#lecture_1-debugging.r",
+    "title": "Datos del curso",
+    "section": "Lecture_1-Debugging.r",
+    "text": "Lecture_1-Debugging.r\nScript con errores para el homework del tema 1. No es un fichero de datos."
+  },
+  {
+    "objectID": "datos.html#mammal-data.csv",
+    "href": "datos.html#mammal-data.csv",
+    "title": "Datos del curso",
+    "section": "Mammal data.csv",
+    "text": "Mammal data.csv\nRiqueza de especies de mamíferos y clima en 367 celdas de una malla mundial de 10° × 10°.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nLongitude, Latitude\nCentro de la celda\nGrados decimales (WGS84)\n\n\nMammal\nRiqueza de especies de mamíferos\nNúmero de especies\n\n\nbio_1 … bio_19\nVariables bioclimáticas de WorldClim (ver tabla de abajo)\nTemperaturas en décimas de °C (bio_1 = 150 son 15,0 °C); precipitación en mm\n\n\nMean.Elevation\nElevación media de la celda\nm\n\n\nSD.Elevation\nDesviación típica de la elevación en la celda\nm"
+  },
+  {
+    "objectID": "datos.html#maple-data.csv",
+    "href": "datos.html#maple-data.csv",
+    "title": "Datos del curso",
+    "section": "Maple data.csv",
+    "text": "Maple data.csv\nParcelas de vegetación con variables ambientales y presencia/ausencia del arce Acer campestre. 4.523 parcelas.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nPlot\nCódigo de la parcela\nTexto\n\n\nX, Y\nCoordenadas de la parcela\nMetros en un sistema proyectado (no son grados de longitud y latitud)\n\n\nElevation\nAltitud\nm\n\n\nTemp_annual\nTemperatura media anual\n°C\n\n\nTemp_jan\nTemperatura media de enero\n°C\n\n\nTemp_july\nTemperatura media de julio\n°C\n\n\nPrecipitation\nPrecipitación anual\nmm\n\n\npH\npH del suelo\nSin unidades (escala 0-14)\n\n\nC_N\nRelación carbono/nitrógeno del suelo\nCociente sin unidades. Hay valores extremos (0 y 124) que conviene revisar\n\n\nAcer.campestre\nPresencia de Acer campestre en la parcela\n1 = presente, 0 = ausente\n\n\n\nHay datos ausentes (NA) en varias variables, sobre todo en Elevation y C_N."
+  },
+  {
+    "objectID": "datos.html#mouse_weight.xlsx-y-mouse_weight2.xlsx",
+    "href": "datos.html#mouse_weight.xlsx-y-mouse_weight2.xlsx",
+    "title": "Datos del curso",
+    "section": "mouse_weight.xlsx y mouse_weight2.xlsx",
+    "text": "mouse_weight.xlsx y mouse_weight2.xlsx\nPeso de ratones antes y después de un tratamiento farmacológico (datos simulados). Cada fichero corresponde a un fármaco distinto.\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nid\nIdentificador del ratón\nEntero\n\n\nbefore\nPeso antes del tratamiento\ng\n\n\nafter\nPeso después del tratamiento\ng\n\n\n\nCada fila es un ratón medido dos veces, así que before y after son muestras pareadas."
+  },
+  {
+    "objectID": "datos.html#beetles.xlsx",
+    "href": "datos.html#beetles.xlsx",
+    "title": "Datos del curso",
+    "section": "beetles.xlsx",
+    "text": "beetles.xlsx\nObservaciones de escarabajos coprófagos en la Península Ibérica y Baleares (conjunto Beetles del paquete KnowBR), con el clima de cada punto. 15.142 filas.\n\n\n\n\n\n\n\n\nVariable\nSignificado\nUnidades / valores\n\n\n\n\nSpecies\nNombre científico de la especie\nTexto\n\n\nLongitude, Latitude\nPunto de observación\nGrados decimales (WGS84)\n\n\nCounts\nNúmero de ejemplares registrados\nEntero\n\n\nbio_1 … bio_19\nVariables bioclimáticas de WorldClim 2.1 (ver tabla de abajo)\nTemperaturas en °C (sin multiplicar por 10); precipitación en mm"
+  },
+  {
+    "objectID": "datos.html#variables-bioclimáticas-bio_1-a-bio_19",
+    "href": "datos.html#variables-bioclimáticas-bio_1-a-bio_19",
+    "title": "Datos del curso",
+    "section": "Variables bioclimáticas (bio_1 a bio_19)",
+    "text": "Variables bioclimáticas (bio_1 a bio_19)\n\n\n\n\n\n\n\nVariable\nSignificado\n\n\n\n\nbio_1\nTemperatura media anual\n\n\nbio_2\nRango diurno medio (media mensual de máxima − mínima)\n\n\nbio_3\nIsotermalidad (bio_2 / bio_7 × 100), %\n\n\nbio_4\nEstacionalidad de la temperatura (desviación típica × 100)\n\n\nbio_5\nTemperatura máxima del mes más cálido\n\n\nbio_6\nTemperatura mínima del mes más frío\n\n\nbio_7\nRango anual de temperatura (bio_5 − bio_6)\n\n\nbio_8\nTemperatura media del trimestre más húmedo\n\n\nbio_9\nTemperatura media del trimestre más seco\n\n\nbio_10\nTemperatura media del trimestre más cálido\n\n\nbio_11\nTemperatura media del trimestre más frío\n\n\nbio_12\nPrecipitación anual (mm)\n\n\nbio_13\nPrecipitación del mes más húmedo (mm)\n\n\nbio_14\nPrecipitación del mes más seco (mm)\n\n\nbio_15\nEstacionalidad de la precipitación (coeficiente de variación, %)\n\n\nbio_16\nPrecipitación del trimestre más húmedo (mm)\n\n\nbio_17\nPrecipitación del trimestre más seco (mm)\n\n\nbio_18\nPrecipitación del trimestre más cálido (mm)\n\n\nbio_19\nPrecipitación del trimestre más frío (mm)\n\n\n\nFuente: WorldClim."
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#qué-veremos-en-cada-tema",
+    "href": "ADR-3-Descriptive_hypothesis.html#qué-veremos-en-cada-tema",
+    "title": "Contraste de hipótesis en R",
+    "section": "Qué veremos en cada tema",
+    "text": "Qué veremos en cada tema\n\n\nTema 1: Introducción a R\n\nFunciones, objetos y tipos de datos (también NA)\nVectores, matrices y data frames: crear, extraer y filtrar\nProyectos, sesión y directorio de trabajo\nLeer, explorar y escribir ficheros de datos\nEntender los mensajes de error\n\nTema 2: Paquetes, gráficos y estadística descriptiva\n\nInstalar y usar paquetes de CRAN (leer Excel)\nGráficos con R base: histogramas, barras, cajas y puntos\nPersonalizar, añadir texto y leyendas, y guardar\nEstadística descriptiva por grupos y correlación\n\n\nTema 3: Contraste de hipótesis\n\n¿Qué es un contraste? Hipótesis nula, valor p y α\nt de Student: una muestra, dos muestras y pareada\nParamétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)\nANOVA y test de Tukey\nCómo informar de un resultado (también de una correlación)\n\nTema 4: Tidyverse\n\nDatos ordenados (tibble, tidyr)\nManipular datos (dplyr)\nGráficos con ggplot2"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#qué-es-un-contraste-la-hipótesis-nula",
+    "href": "ADR-3-Descriptive_hypothesis.html#qué-es-un-contraste-la-hipótesis-nula",
+    "title": "Contraste de hipótesis en R",
+    "section": "¿Qué es un contraste? La hipótesis nula",
+    "text": "¿Qué es un contraste? La hipótesis nula\nUn contraste compara los datos con una afirmación de partida, la hipótesis nula (H0), que casi siempre dice “no hay diferencia” o “no hay relación”:\n\nRatones: “pesan lo mismo antes y después del tratamiento”\nArce: “el pH del suelo es el mismo con y sin Acer campestre”\n\nEl test mide cuánto se alejan los datos de lo que esperaríamos si H0 fuera cierta.\n\nEscribe siempre tu H0 en palabras antes de hacer el test."
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#el-valor-p-y-el-nivel-de-significación-α",
+    "href": "ADR-3-Descriptive_hypothesis.html#el-valor-p-y-el-nivel-de-significación-α",
+    "title": "Contraste de hipótesis en R",
+    "section": "El valor p y el nivel de significación (α)",
+    "text": "El valor p y el nivel de significación (α)\n\np es la probabilidad de obtener una diferencia como la observada, o mayor, si H0 fuera cierta\n\np pequeña: los datos encajan mal con H0\np grande: los datos son compatibles con H0 (lo que no demuestra que H0 sea cierta)\n\nPor convenio, rechazamos H0 si p &lt; 0,05 (α = 0,05)\nα es el riesgo que aceptamos de equivocarnos al rechazar una H0 cierta: 1 de cada 20 veces"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#compruébalo-cuántas-veces-sale-p-005-si-h0-es-cierta",
+    "href": "ADR-3-Descriptive_hypothesis.html#compruébalo-cuántas-veces-sale-p-005-si-h0-es-cierta",
+    "title": "Contraste de hipótesis en R",
+    "section": "Compruébalo: ¿cuántas veces sale p < 0,05 si H0 es cierta?",
+    "text": "Compruébalo: ¿cuántas veces sale p &lt; 0,05 si H0 es cierta?\nDos muestras de la misma población (misma media), 100 veces:\n\n\nset.seed(1)\n# replicate() repite 100 veces el código\np &lt;- replicate(100,\n  t.test(rnorm(20, 10, 2),\n         rnorm(20, 10, 2))$p.value)\n\nsum(p &lt; 0.05)  # unas 5 de 100\nhist(p, breaks = 20,\n     main = \"\", xlab = \"Valor p\")\nabline(v = 0.05, col = \"red\")\n\n\n\n\n\n\n\n\n\n[1] 6"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#significativo-no-es-lo-mismo-que-importante",
+    "href": "ADR-3-Descriptive_hypothesis.html#significativo-no-es-lo-mismo-que-importante",
+    "title": "Contraste de hipótesis en R",
+    "section": "Significativo no es lo mismo que importante",
+    "text": "Significativo no es lo mismo que importante\nLa misma diferencia de 0,2 °C con muchos datos y con pocos:\n\n\nset.seed(7)  # 4.500 parcelas por grupo\na &lt;- rnorm(4500, 15, 1)\nb &lt;- rnorm(4500, 15.2, 1)\nmean(b) - mean(a)\nt.test(a, b)$p.value\n\nset.seed(13)  # 30 parcelas por grupo\na &lt;- rnorm(30, 15, 1)\nb &lt;- rnorm(30, 15.2, 1)\nmean(b) - mean(a)\nt.test(a, b)$p.value\n\n\n[1] 0.2108335\n[1] 3.789579e-23\n[1] 0.1965044\n[1] 0.4244478\n\n\n\n\n\n\n\n\nCon muchos datos, diferencias minúsculas dan p muy pequeñas. Por eso hay que informar siempre del sentido y la magnitud (y del intervalo de confianza), no solo de la p."
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#test-estadísticos-en-r",
+    "href": "ADR-3-Descriptive_hypothesis.html#test-estadísticos-en-r",
+    "title": "Contraste de hipótesis en R",
+    "section": "Test estadísticos en R",
+    "text": "Test estadísticos en R\n\nLos usamos para realizar el contraste de hipótesis\nEste es el motivo principal por el que usamos R (y no C++)!\n\n\n¿Qué test estadísticos de contraste de hipótesis conocéis?"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-comparación-de-medias-de-2-muestras",
+    "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-comparación-de-medias-de-2-muestras",
+    "title": "Contraste de hipótesis en R",
+    "section": "T de Student: Comparación de medias de 2 muestras",
+    "text": "T de Student: Comparación de medias de 2 muestras\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 5, 3)\n\nt.test(x, y)\n\n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = 0.3436, df = 37.291, p-value = 0.7331\nalternative hypothesis: true difference in means is not equal to 0\n95 percent confidence interval:\n -0.8692668  1.2243999\nsample estimates:\nmean of x mean of y \n 4.914072  4.736505"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-de-una-muestra",
+    "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-de-una-muestra",
+    "title": "Contraste de hipótesis en R",
+    "section": "T de Student de una muestra",
+    "text": "T de Student de una muestra\nSe usa para comparar una muestra con una distribución teórica. Por defecto, con media 0.\n\n\nx &lt;- rnorm(30, 5, 1)\n\nt.test(x)\n\nt.test(x, mu = 5)\n\n\n\n    One Sample t-test\n\ndata:  x\nt = 26.19, df = 29, p-value &lt; 2.2e-16\nalternative hypothesis: true mean is not equal to 0\n95 percent confidence interval:\n 4.463122 5.219231\nsample estimates:\nmean of x \n 4.841176 \n\n\n    One Sample t-test\n\ndata:  x\nt = -0.85922, df = 29, p-value = 0.3973\nalternative hypothesis: true mean is not equal to 5\n95 percent confidence interval:\n 4.463122 5.219231\nsample estimates:\nmean of x \n 4.841176"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-hipótesis-nula",
+    "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-hipótesis-nula",
+    "title": "Contraste de hipótesis en R",
+    "section": "T de Student: Hipótesis nula",
+    "text": "T de Student: Hipótesis nula\nSe puede especificar para realizar un análisis de una cola."
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-hipótesis-nula-1",
+    "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-hipótesis-nula-1",
+    "title": "Contraste de hipótesis en R",
+    "section": "T de Student: Hipótesis nula",
+    "text": "T de Student: Hipótesis nula\nSe especifica con el argumento alternative\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\n# ¿x es más grande que y?\nt.test(x, y, alternative = \"greater\")\n\n# ¿x es más pequeño que y?\nt.test(x, y, alternative = \"less\")\n\n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = -2.4989, df = 51.299, p-value = 0.9921\nalternative hypothesis: true difference in means is greater than 0\n95 percent confidence interval:\n -1.295731       Inf\nsample estimates:\nmean of x mean of y \n 5.232830  6.008562 \n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = -2.4989, df = 51.299, p-value = 0.00785\nalternative hypothesis: true difference in means is less than 0\n95 percent confidence interval:\n       -Inf -0.2557321\nsample estimates:\nmean of x mean of y \n 5.232830  6.008562"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-pruebas-pareadas",
+    "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-pruebas-pareadas",
+    "title": "Contraste de hipótesis en R",
+    "section": "T de Student: Pruebas pareadas",
+    "text": "T de Student: Pruebas pareadas\nSe usa cuando las muestras no son independientes, están interrelacionadas\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\nt.test(x, y, paired = TRUE)\n\n\n\n    Paired t-test\n\ndata:  x and y\nt = -4.2108, df = 29, p-value = 0.0002251\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n -1.7034031 -0.5896366\nsample estimates:\nmean difference \n       -1.14652"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-devuelve-un-objeto",
+    "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-devuelve-un-objeto",
+    "title": "Contraste de hipótesis en R",
+    "section": "T de Student: devuelve un objeto",
+    "text": "T de Student: devuelve un objeto\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\ntest &lt;- t.test(x, y)\n\n# Se extraen partes con $\ntest$p.value\ntest$conf.int\n\n\n[1] 0.0001732149\n[1] -1.7104721 -0.5738096\nattr(,\"conf.level\")\n[1] 0.95"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#cuidado-con-el-sentido-de-la-hipótesis",
+    "href": "ADR-3-Descriptive_hypothesis.html#cuidado-con-el-sentido-de-la-hipótesis",
+    "title": "Contraste de hipótesis en R",
+    "section": "Cuidado con el sentido de la hipótesis",
+    "text": "Cuidado con el sentido de la hipótesis\nCon dos vectores, alternative = \"greater\" pregunta si el primero es mayor que el segundo.\nCon una fórmula (medida ~ grupo), el “primero” es el primer nivel del factor (por defecto, por orden alfabético):\n\n\npeso &lt;- c(rnorm(20, 10), rnorm(20, 12))\ngrupo &lt;- factor(rep(c(\"control\", \"tratado\"), each = 20))\nlevels(grupo)\n\n# ¿control es MAYOR que tratado?\nt.test(peso ~ grupo, alternative = \"greater\")$p.value\n\n# ¿control es MENOR que tratado?\nt.test(peso ~ grupo, alternative = \"less\")$p.value\n\n\n[1] \"control\" \"tratado\"\n[1] 0.9999998\n[1] 2.249618e-07\n\n\n\n\n\n\n\n\nEscribe siempre en un comentario qué hipótesis estás comprobando y revisa con levels() el orden de los grupos."
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar",
+    "href": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar",
+    "title": "Contraste de hipótesis en R",
+    "section": "Vamos a practicar",
+    "text": "Vamos a practicar\nEjercicios de clase: Parte 1. t de Student\n⏱ 20 minutos"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#los-test-parámetricos",
+    "href": "ADR-3-Descriptive_hypothesis.html#los-test-parámetricos",
+    "title": "Contraste de hipótesis en R",
+    "section": "Los test parámetricos",
+    "text": "Los test parámetricos\n\nAsumen distribuciones estadísticas subyacentes a los datos.\nDeben cumplirse algunas condiciones para que el resultado de la prueba sea fiable.\nTienen más potencia estadística y deberían ser la aproximación usada si se puede."
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#los-test-no-paramétricos",
+    "href": "ADR-3-Descriptive_hypothesis.html#los-test-no-paramétricos",
+    "title": "Contraste de hipótesis en R",
+    "section": "Los test no paramétricos",
+    "text": "Los test no paramétricos\n\nLas pruebas no paramétricas no deben ajustarse a ninguna distribución.\nPueden aplicarse aunque no se cumplan las condiciones de validez paramétricas.\nSon más robustas, en el sentido de que pueden usarse sin cumplir requisitos, pero tienen menos potencia estadística:\n\nNecesitan más tamaño de muestra\nNecesitan más diferencias para poder detectarlas"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#equivalencias",
+    "href": "ADR-3-Descriptive_hypothesis.html#equivalencias",
+    "title": "Contraste de hipótesis en R",
+    "section": "Equivalencias",
+    "text": "Equivalencias\n\n\n\n\n\n\n\n\nTest\nPruebas paramétricas\nPruebas no paramétricas\n\n\n\n\n1 muestra\nt Student (1 muestra)\nWilcoxon (1 muestra)\n\n\n2 muestras dependientes\nt Student (pareado)\nWilcoxon (pareado)\n\n\n2 muestras independientes\nt Student (no pareado)\nU Mann-Whitney\n\n\n&gt; 2 muestras independientes\nANOVA de una vía\nKruskal-Wallis\n\n\nCorrelación entre dos variables\nPearson\nSpearman"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#cómo-se-si-puedo-usar-un-test-paramétrico",
+    "href": "ADR-3-Descriptive_hypothesis.html#cómo-se-si-puedo-usar-un-test-paramétrico",
+    "title": "Contraste de hipótesis en R",
+    "section": "¿Cómo se si puedo usar un test paramétrico?",
+    "text": "¿Cómo se si puedo usar un test paramétrico?\n\nNormalidad\n\nshapiro.test(x)\n\nHomocedasticidad (varianzas iguales en los grupos)\n\nvar.test(x, y)\n\n\n\n\n\n\n\n\nt.test() aplica por defecto la corrección de Welch (var.equal = FALSE), que no exige varianzas iguales. Si var.test() no detecta diferencias, puedes usar var.equal = TRUE."
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#con-muchos-datos-shapiro-casi-siempre-dice-no-normal",
+    "href": "ADR-3-Descriptive_hypothesis.html#con-muchos-datos-shapiro-casi-siempre-dice-no-normal",
+    "title": "Contraste de hipótesis en R",
+    "section": "Con muchos datos, Shapiro casi siempre dice “no normal”",
+    "text": "Con muchos datos, Shapiro casi siempre dice “no normal”\nCon miles de datos, cualquier desviación mínima de la normal da p &lt; 0,05. Mira también el histograma y el gráfico cuantil-cuantil (qqnorm()): si los puntos siguen la recta, la aproximación normal es razonable.\n\n\nx &lt;- rt(4500, df = 10)  # casi normal\nshapiro.test(x)$p.value\n\npar(mfrow = c(1, 2))\nhist(x)\nqqnorm(x); qqline(x)\n\n\n\n\n\n\n\n\n\n[1] 6.263889e-13\n\n\n\n\n\n\n\n\nCon muestras grandes, además, el t de Student y la ANOVA son robustos a desviaciones moderadas de la normalidad."
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#en-un-test-pareado-comprueba-las-diferencias",
+    "href": "ADR-3-Descriptive_hypothesis.html#en-un-test-pareado-comprueba-las-diferencias",
+    "title": "Contraste de hipótesis en R",
+    "section": "En un test pareado, comprueba las diferencias",
+    "text": "En un test pareado, comprueba las diferencias\nLo que debe ser normal son las diferencias entre las dos medidas de cada individuo, no cada variable por separado.\n\n\nantes &lt;- rnorm(30, 250, 5)\ndespues &lt;- antes + rnorm(30, 20, 3)\n\ndiferencias &lt;- despues - antes\nshapiro.test(diferencias)\n\nt.test(despues, antes, paired = TRUE)\n\n\n\n    Shapiro-Wilk normality test\n\ndata:  diferencias\nW = 0.96719, p-value = 0.4655\n\n\n    Paired t-test\n\ndata:  despues and antes\nt = 38.944, df = 29, p-value &lt; 2.2e-16\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n 18.84834 20.93782\nsample estimates:\nmean difference \n       19.89308"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#cómo-realizo-el-test-no-paramétrico",
+    "href": "ADR-3-Descriptive_hypothesis.html#cómo-realizo-el-test-no-paramétrico",
+    "title": "Contraste de hipótesis en R",
+    "section": "¿Cómo realizo el test no paramétrico?",
+    "text": "¿Cómo realizo el test no paramétrico?\n\n\nx &lt;- rnorm(30, 5, 1)\nwilcox.test(x)\n\n# Más de dos grupos: Kruskal-Wallis\nmedida &lt;- c(rexp(10), rexp(10) + 1,\n            rexp(10) + 2)\ngrupo &lt;- rep(c(\"A\", \"B\", \"C\"),\n             each = 10)\nkruskal.test(medida ~ grupo)\n\n\n\n    Wilcoxon signed rank exact test\n\ndata:  x\nV = 465, p-value = 1.863e-09\nalternative hypothesis: true location is not equal to 0\n\n\n    Kruskal-Wallis rank sum test\n\ndata:  medida by grupo\nKruskal-Wallis chi-squared = 18.126, df = 2, p-value = 0.0001158"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#acepta-todos-los-argumentos-de-la-t-de-student",
+    "href": "ADR-3-Descriptive_hypothesis.html#acepta-todos-los-argumentos-de-la-t-de-student",
+    "title": "Contraste de hipótesis en R",
+    "section": "Acepta todos los argumentos de la T de Student",
+    "text": "Acepta todos los argumentos de la T de Student\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\nwilcox.test(x, y, \n            alternative = \"greater\",\n            paired = TRUE)\n\n\n\n    Wilcoxon signed rank exact test\n\ndata:  x and y\nV = 71, p-value = 0.9998\nalternative hypothesis: true location shift is greater than 0"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar-1",
+    "href": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar-1",
+    "title": "Contraste de hipótesis en R",
+    "section": "Vamos a practicar",
+    "text": "Vamos a practicar\nEjercicios de clase: Parte 2. ¿Paramétrico o no paramétrico?\n⏱ 10 minutos"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#anova-analysis-of-variance",
+    "href": "ADR-3-Descriptive_hypothesis.html#anova-analysis-of-variance",
+    "title": "Contraste de hipótesis en R",
+    "section": "ANOVA (Analysis of Variance)",
+    "text": "ANOVA (Analysis of Variance)\n\nSe usa para comparar medidas entre grupos\nEs un test paramétrico (normalidad, homocedasticidad)\n\n\n\nx &lt;- c(1:10, \n       rnorm(10, 1, 1), \n       rnorm(10, 3, 1))\ny &lt;- factor(c(rep(\"first\", 10), \n              rep(\"second\", 10), \n              rep(\"third\", 10)))\ndata &lt;- data.frame(medidas = x, \n                   grupos = y)\n\naov(medidas ~ grupos, data)\n\n\nCall:\n   aov(formula = medidas ~ grupos, data = data)\n\nTerms:\n                  grupos Residuals\nSum of Squares  110.4589  103.3280\nDeg. of Freedom        2        27\n\nResidual standard error: 1.956262\nEstimated effects may be unbalanced\n\n\n\n\n\n\n\n\nEl resultado de aov no nos da muchos detalles"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#analizar-el-resultado",
+    "href": "ADR-3-Descriptive_hypothesis.html#analizar-el-resultado",
+    "title": "Contraste de hipótesis en R",
+    "section": "Analizar el resultado",
+    "text": "Analizar el resultado\nPara saber si las diferencias son significativas usamos la función summary()\n\n\naov.test &lt;- aov(medidas ~ grupos, data)\n\nsummary(aov.test)\n\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \ngrupos       2  110.5   55.23   14.43 5.46e-05 ***\nResiduals   27  103.3    3.83                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\n\n\n\nAún así, no nos dice que grupos son los que difieren entre sí."
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#anova-test-de-tukey",
+    "href": "ADR-3-Descriptive_hypothesis.html#anova-test-de-tukey",
+    "title": "Contraste de hipótesis en R",
+    "section": "ANOVA + Test de Tukey",
+    "text": "ANOVA + Test de Tukey\nSe usa el test de Tukey para ver las diferencias entre los grupos\n\n\naov.test &lt;- aov(medidas ~ grupos, data)\n\nTukeyHSD(aov.test)\n\n\n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = medidas ~ grupos, data = data)\n\n$grupos\n                  diff        lwr        upr     p adj\nsecond-first -4.631098 -6.8002583 -2.4619369 0.0000402\nthird-first  -3.010919 -5.1800799 -0.8417585 0.0052191\nthird-second  1.620178 -0.5489823  3.7893391 0.1722576\n\n\n\n\n\n\n\n\nFíjate en diff (diferencia de medias entre cada pareja de grupos) y en p adj (p corregida por comparaciones múltiples)"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#anova-leed-la-documentación-aov",
+    "href": "ADR-3-Descriptive_hypothesis.html#anova-leed-la-documentación-aov",
+    "title": "Contraste de hipótesis en R",
+    "section": "ANOVA: leed la documentación ?aov",
+    "text": "ANOVA: leed la documentación ?aov\n\nCon las pruebas estadísticas, es particularmente importante leer y comprender la documentación de cada función que se utiliza\nEs posible que hagan algunas cosas complicadas con las opciones, y deberíais estar seguros de que hacen lo que queréis\nLos comportamientos predeterminados pueden cambiar (con, por ejemplo, el tamaño de la muestra)"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#cómo-se-informa-de-un-resultado",
+    "href": "ADR-3-Descriptive_hypothesis.html#cómo-se-informa-de-un-resultado",
+    "title": "Contraste de hipótesis en R",
+    "section": "¿Cómo se informa de un resultado?",
+    "text": "¿Cómo se informa de un resultado?\n\nANOVA: el estadístico F, sus grados de libertad y la p, antes del Tukey\n\nF(2, 27) = 8,4; p = 0,001: Df de grupos y de Residuals en summary()\n\np muy pequeñas: si R dice p-value &lt; 2.2e-16, escribe p &lt; 0,001\n\nNunca “p vale 2.2e-16” ni “p = 0”\n\nSentido y magnitud: no basta con “hay diferencias”\n\nQué grupo tiene más, y cuánto (medias, medianas o diferencia)\nEl intervalo de confianza del 95 % de la diferencia: test$conf.int\n\nCorrelación: cor.test(x, y) da r, su intervalo de confianza y la p (con method = \"spearman\" si no es normal)"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#plantilla-para-interpretar-un-contraste",
+    "href": "ADR-3-Descriptive_hypothesis.html#plantilla-para-interpretar-un-contraste",
+    "title": "Contraste de hipótesis en R",
+    "section": "Plantilla para interpretar un contraste",
+    "text": "Plantilla para interpretar un contraste\nUn bloque de comentarios debajo de cada test (también en el homework):\n\n# Pregunta: ¿difiere la altura de los pinos entre laderas norte y sur?\n# Test: t de Student (datos normales en ambos grupos)\n# Resultado: t = 3,2; gl = 38; p = 0,003\n# Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur (2,3 m más)\n# Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot."
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar-2",
+    "href": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar-2",
+    "title": "Contraste de hipótesis en R",
+    "section": "Vamos a practicar",
+    "text": "Vamos a practicar\nEjercicios de clase: Parte 3. ANOVA y correlación\n⏱ 15 minutos"
+  },
+  {
+    "objectID": "ADR-3-Descriptive_hypothesis.html#ejercicios-de-casa-homeworks",
+    "href": "ADR-3-Descriptive_hypothesis.html#ejercicios-de-casa-homeworks",
+    "title": "Contraste de hipótesis en R",
+    "section": "Ejercicios de casa (Homeworks)",
+    "text": "Ejercicios de casa (Homeworks)\n\nEn la web de la asignatura (enlace en Moodle)\nEntregar antes de la siguiente clase\nAntes de la clase 4: instala tidyverse desde la consola con install.packages(\"tidyverse\") (tarda varios minutos)"
+  },
+  {
+    "objectID": "ADR-4-Homeworks.html",
+    "href": "ADR-4-Homeworks.html",
+    "title": "Análisis de datos con R",
     "section": "",
-    "text": "Del primer objeto a tu propio análisis\nCuatro clases de dos horas para aprender a leer datos, hacer gráficos y contrastar hipótesis con R, con datos ecológicos reales.\nAntes de la clase 1 Normas y entregas Diccionario de datos\nAntes de empezar, lee cómo trabajar y entregar (evaluación, lista “antes de entregar”, uso de IA y cómo interpretar un test). Las variables y unidades de todos los ficheros están en el diccionario de datos."
+    "text": "Nota\n\n\n\n\n\nLos homeworks suponen el 80 % de la nota del curso y se entregan en Moodle antes de la clase siguiente. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado Homeworks_t4.R. Organízalo con comentarios en castellano (con una almohadilla # delante) seguidos del código de cada ejercicio. Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.\nPara empezar, descarga la plantilla Homeworks_t4.R: tiene la cabecera (fecha y declaración de uso de IA) y el enunciado de cada ejercicio, con un hueco para tu código y tu respuesta. Guárdala en la carpeta de tu proyecto de RStudio y complétala.\nAntes de entregar, repasa la lista “antes de entregar” y las normas de uso de IA (marca con # IA: el código escrito o corregido por una IA). Cuando interpretes un test o una figura, sigue la plantilla de interpretación.\nEn este homework vas a rehacer con tidyverse un análisis que ya hiciste en R base en el homework del tema 3. Así podrás comparar las dos formas de trabajar y comprobar que llegas a los mismos resultados."
   },
   {
-    "objectID": "index.html#las-clases",
-    "href": "index.html#las-clases",
-    "title": "Análisis de datos en R",
-    "section": "Las clases",
-    "text": "Las clases\n\n\n\nCLASE 1\n\n\nIntroducción a R\nObjetos y tipos de datos, vectores, matrices y data frames, proyectos de RStudio y leer tus propios ficheros.\n\nPresentación Ejercicios Homeworks Datos\n\n\n\n\n\nCLASE 2\n\n\nPaquetes, gráficos y estadística descriptiva\nInstalar paquetes, gráficos con R base (personalizar y guardar), resúmenes por grupos y correlación.\n\nPresentación Ejercicios Homeworks Datos\n\n\n\n\n\nCLASE 3\n\n\nContraste de hipótesis\nHipótesis nula y valor p, t de Student, tests no paramétricos, ANOVA y cómo informar de un resultado.\n\nPresentación Ejercicios Homeworks Datos\n\n\n\n\n\nCLASE 4\n\n\nIntroducción a Tidyverse\nDatos ordenados con tidyr, manipular tablas con dplyr y gráficos con ggplot2. Usa los datos de los temas 1 y 3.\n\nPresentación Ejercicios Homeworks\n\n\n\n\n\n Cuestionario final\nPreguntas cortas sobre lo visto en clase: interpretar una salida de R, elegir el test adecuado o encontrar un error.\n\nPreguntas de ejemplo\n\n\n\n\n\n Homework final\nTu propia pregunta, respondida con una figura, un contraste y un párrafo de resultados.\n\nVer el enunciado\n\n\n\n\nEsta web está hecha con Quarto. Las imágenes de cabecera de cada tema están dibujadas con R."
+    "objectID": "ADR-4-Homeworks.html#parte-1---los-escarabajos-otra-vez",
+    "href": "ADR-4-Homeworks.html#parte-1---los-escarabajos-otra-vez",
+    "title": "Análisis de datos con R",
+    "section": "Parte 1 - Los escarabajos, otra vez",
+    "text": "Parte 1 - Los escarabajos, otra vez\n\n1. Lee el fichero beetles.xlsx con la función read_excel() del paquete readxl (se instala con tidyverse, pero hay que cargarlo aparte con library(readxl)).\n\n\n2. Usa count() y slice_max() para obtener las tres especies con más observaciones. Después, usa filter() y el operador %in% para quedarte solo con las observaciones de esas tres especies.\n\n\n\n\n\n\nPista\n\n\n\n\n\ncount(Species) devuelve una tabla con una fila por especie y una columna n con el número de observaciones. slice_max(n, n = 3) se queda con las tres filas con el valor de n más alto. Con filter(Species %in% top3$Species) te quedas con las filas cuya especie está en ese vector.\n\n\n\n\n\n3. Con group_by() y summarize(), calcula para cada una de las tres especies el número de observaciones y la media y la desviación típica de bio_1. Fíjate en los NA (consulta el argumento na.rm).\n\n¿Coinciden las tres especies y sus medias con las que obtuviste en el homework del tema 3? Si no coinciden, busca el motivo y explícalo.\n\n\n\n4. Dibuja con ggplot2 un diagrama de cajas (geom_boxplot()) de bio_1 para las tres especies. Usa labs() para que los ejes tengan nombres en castellano y con unidades (consulta el diccionario de datos). La figura debe ser aceptable para un documento formal.\n\n\n5. Ajusta de nuevo la ANOVA de bio_1 entre las tres especies (puedes usar aov() con la tabla filtrada) y escribe la interpretación con la plantilla: F, grados de libertad, p, qué especie vive en sitios más cálidos y cuánto más.\n\n\n6. Escribe un párrafo de resultados (de 5 a 10 líneas, como comentario al final de esta parte) tal y como lo pondrías en la sección de resultados de un artículo o de tu TFM. Incluye qué encontraste, el sentido y la magnitud de las diferencias (medias de cada especie) y el resultado del test entre paréntesis, y termina con qué puede significar para estas especies.\n\n\n\n\n\n\nPista\n\n\n\n\n\nUn ejemplo de cómo se escribe, con otros datos: “Los pinos de la ladera norte fueron más altos (14,1 m de media) que los de la ladera sur (11,8 m; t de Student, t = 3,2, gl = 38, p = 0,003), probablemente por la mayor disponibilidad de agua en las laderas de umbría.” Escribe frases completas, sin copiar la salida de R, y no pongas p = 0: si es muy pequeña, escribe p &lt; 0,001."
   },
   {
-    "objectID": "cuestionario.html",
-    "href": "cuestionario.html",
-    "title": "Cuestionario final: preguntas de ejemplo",
-    "section": "",
-    "text": "El cuestionario final vale un 10 % de la nota y se hace sin ordenador. Además de preguntas sobre los fundamentos, incluye preguntas de leer código y salidas de R: qué devuelve una línea, qué concluyes de un test o dónde está el error. Aquí tienes seis ejemplos. Intenta responderlas antes de abrir la solución."
+    "objectID": "ADR-4-Homeworks.html#parte-2---una-figura-con-varios-paneles",
+    "href": "ADR-4-Homeworks.html#parte-2---una-figura-con-varios-paneles",
+    "title": "Análisis de datos con R",
+    "section": "Parte 2 - Una figura con varios paneles",
+    "text": "Parte 2 - Una figura con varios paneles\n\n1. Usa select() y pivot_longer() para pasar bio_1, bio_7 y bio_12 a formato largo (una columna variable y otra valor).\n\n\n2. Con esa tabla, dibuja los diagramas de cajas de las tres variables para las tres especies en una sola figura, con un panel por variable. Usa facet_wrap() con el argumento scales = \"free_y\".\n\n¿Por qué hace falta scales = \"free_y\"? ¿Qué especie destaca en cada variable? Relaciónalo con lo que sabes del clima de la Península Ibérica."
   },
   {
-    "objectID": "cuestionario.html#pregunta-1.-qué-devuelve-este-código",
-    "href": "cuestionario.html#pregunta-1.-qué-devuelve-este-código",
-    "title": "Cuestionario final: preguntas de ejemplo",
-    "section": "Pregunta 1. ¿Qué devuelve este código?",
-    "text": "Pregunta 1. ¿Qué devuelve este código?\n\nx &lt;- c(4, 8, 15, 16, 23)\nx[x &gt; 10]\n\n\n\n\n\n\n\nSolución\n\n\n\n\n\n15 16 23. La condición x &gt; 10 crea un vector lógico (FALSE FALSE TRUE TRUE TRUE) y, dentro de los corchetes, extrae solo los valores en las posiciones TRUE."
-  },
-  {
-    "objectID": "cuestionario.html#pregunta-2.-y-este-otro",
-    "href": "cuestionario.html#pregunta-2.-y-este-otro",
-    "title": "Cuestionario final: preguntas de ejemplo",
-    "section": "Pregunta 2. ¿Y este otro?",
-    "text": "Pregunta 2. ¿Y este otro?\n\npeso &lt;- c(60, NA, 85, 72)\nwhich(peso &gt; 70)\nmean(peso)\n\n\n\n\n\n\n\nSolución\n\n\n\n\n\nwhich() devuelve 3 4: las posiciones de los valores mayores que 70 (el NA se ignora). mean(peso) devuelve NA, porque hay un dato ausente; para calcular la media sin él hay que usar mean(peso, na.rm = TRUE), que da 72,33."
-  },
-  {
-    "objectID": "cuestionario.html#pregunta-3.-dónde-están-los-errores",
-    "href": "cuestionario.html#pregunta-3.-dónde-están-los-errores",
-    "title": "Cuestionario final: preguntas de ejemplo",
-    "section": "Pregunta 3. ¿Dónde están los errores?",
-    "text": "Pregunta 3. ¿Dónde están los errores?\nEste código debería dibujar un histograma de la altura de las especies del fichero Traits.csv con barras rojas. Encuentra los dos errores.\n\ntraits &lt;- read.csv(\"data/Tema 1/Traits.csv\")\nhist(traits$height, col = red)\n\n\n\n\n\n\n\nSolución\n\n\n\n\n\n\nLa columna se llama Height, con mayúscula. traits$height devuelve NULL y hist() da el error 'x' must be numeric.\nEl color va entre comillas: col = \"red\". Sin comillas, R busca un objeto llamado red y da el error object 'red' not found. R se detiene en el primer error, así que este segundo solo aparece cuando corriges el primero."
-  },
-  {
-    "objectID": "cuestionario.html#pregunta-4.-qué-concluyes-de-este-test",
-    "href": "cuestionario.html#pregunta-4.-qué-concluyes-de-este-test",
-    "title": "Cuestionario final: preguntas de ejemplo",
-    "section": "Pregunta 4. ¿Qué concluyes de este test?",
-    "text": "Pregunta 4. ¿Qué concluyes de este test?\nSe ha pesado a 20 ratones antes y después de un tratamiento (en gramos):\n\nt.test(despues, antes, paired = TRUE)\n\n\n    Paired t-test\n\ndata:  despues and antes\nt = 10.273, df = 19, p-value = 3.406e-09\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n 6.051754 9.148773\nsample estimates:\nmean difference \n       7.600263 \n\n\n\n\n\n\n\n\nSolución\n\n\n\n\n\nComo p &lt; 0,001, rechazamos la hipótesis nula de que el peso no cambia. El sentido y la magnitud están en mean difference: después del tratamiento los ratones pesan, de media, 7,6 g más, con un intervalo de confianza del 95 % de entre 6,1 y 9,1 g. Es un test pareado porque cada ratón se mide dos veces."
-  },
-  {
-    "objectID": "cuestionario.html#pregunta-5.-cómo-informarías-de-esta-anova",
-    "href": "cuestionario.html#pregunta-5.-cómo-informarías-de-esta-anova",
-    "title": "Cuestionario final: preguntas de ejemplo",
-    "section": "Pregunta 5. ¿Cómo informarías de esta ANOVA?",
-    "text": "Pregunta 5. ¿Cómo informarías de esta ANOVA?\nSe compara la temperatura media anual (°C) de los sitios donde viven tres especies de escarabajos:\n\nsummary(aov(temp ~ especie))\n\n             Df Sum Sq Mean Sq F value  Pr(&gt;F)   \nespecie       2     81   40.51   5.404 0.00569 **\nResiduals   117    877    7.50                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\n\n\n\nSolución\n\n\n\n\n\nF(2, 117) = 5,4; p = 0,006. Los grados de libertad son los de especie y Residuals. La ANOVA solo dice si alguna media es distinta; para saber cuáles difieren y en qué sentido hay que hacer después TukeyHSD() y mirar las medias de cada especie (por ejemplo, con tapply(temp, especie, mean))."
-  },
-  {
-    "objectID": "cuestionario.html#pregunta-6.-qué-hipótesis-comprueba-este-test",
-    "href": "cuestionario.html#pregunta-6.-qué-hipótesis-comprueba-este-test",
-    "title": "Cuestionario final: preguntas de ejemplo",
-    "section": "Pregunta 6. ¿Qué hipótesis comprueba este test?",
-    "text": "Pregunta 6. ¿Qué hipótesis comprueba este test?\nEn una tabla parcelas, la columna acer vale \"con\" o \"sin\" según haya o no Acer campestre.\n\nt.test(pH ~ acer, data = parcelas, alternative = \"greater\")\n\n\n\n\n\n\n\nSolución\n\n\n\n\n\nCon una fórmula, alternative = \"greater\" comprueba si el primer nivel del factor tiene una media mayor que el segundo. Los niveles se ordenan alfabéticamente (\"con\" va antes que \"sin\"), así que este test comprueba si el pH es mayor en las parcelas con Acer que en las parcelas sin él. Si se quisiera la hipótesis contraria, habría que usar alternative = \"less\".\n\n\n\n\n← Homework final Inicio →"
+    "objectID": "ADR-4-Homeworks.html#parte-3---la-ia-como-traductora",
+    "href": "ADR-4-Homeworks.html#parte-3---la-ia-como-traductora",
+    "title": "Análisis de datos con R",
+    "section": "Parte 3 - La IA como traductora",
+    "text": "Parte 3 - La IA como traductora\n\n1. Elige un bloque de código en R base de alguno de tus homeworks anteriores (por ejemplo, el cálculo de medias por grupo o una de tus figuras). Pide a una IA que lo traduzca a tidyverse. Pega el resultado en tu script marcado con # IA: y la petición que le hiciste.\n\n\n2. Debajo, explica con tus palabras qué hace cada línea del código traducido. Ejecuta las dos versiones y comprueba que dan el mismo resultado; si no es así, explica por qué.\n\n¿Qué versión te resulta más fácil de leer? ¿Cuál preferirías usar en tu TFM? Razona tu respuesta.\n\n\n\n← Ejercicios del tema 4 Inicio →"
   }
 ]
