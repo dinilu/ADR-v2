@@ -333,7 +333,7 @@
     "href": "ADR-1-Homeworks.html#parte-2---depuración",
     "title": "Análisis de datos con R",
     "section": "Parte 2 - Depuración",
-    "text": "Parte 2 - Depuración\nEscribí un script que analiza los ficheros Test Presences.csv y Test Traits.csv para encontrar el sitio con la riqueza de especies más baja y calcula la masa foliar promedio de las especies en ese sitio. Mi script se llama Lecture_1-Debugging.r y está en la carpeta Tema 1 de los datos. Copia el código de ese script en tu script debajo de un nuevo comentario # Parte 2.\n1. El script tiene varios errores. ¡Arreglalos! Lee detenidamente el encabezado del script ya que tiene información vital para saber si estás arreglando bien el script y obteniendo el resultado deseado.\n\nGuarda la versión completa de tu script (con las partes 1 y 2) y súbelo a Moodle!\n\n\nUsa el foro de dudas de Moodle, envíame un correo electrónico o habla conmigo en cualquier momento antes de la siguiente clase si tienes problemas."
+    "text": "Parte 2 - Depuración\nEscribí un script que analiza los ficheros Test Presences.csv y Test Traits.csv para encontrar el sitio con la riqueza de especies más baja y calcula la masa foliar promedio de las especies en ese sitio. Mi script se llama Lecture_1-Debugging.r y está en la carpeta Tema 1 de los datos. Copia el código de ese script en tu script debajo de un nuevo comentario # Parte 2.\n1. El script tiene varios errores. ¡Arréglalos! Lee detenidamente el encabezado del script ya que tiene información vital para saber si estás arreglando bien el script y obteniendo el resultado deseado.\n\nGuarda la versión completa de tu script (con las partes 1 y 2) y súbelo a Moodle!\n\n\nUsa el foro de dudas de Moodle, envíame un correo electrónico o habla conmigo en cualquier momento antes de la siguiente clase si tienes problemas."
   },
   {
     "objectID": "ADR-3-Homeworks.html",
@@ -991,7 +991,7 @@
     "href": "ADR-3-Descriptive_hypothesis.html#ya-hemos-visto-algunas-funciones-en-los-ejercicios-de-días-anteriores",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "Ya hemos visto algunas funciones en los ejercicios de días anteriores",
-    "text": "Ya hemos visto algunas funciones en los ejercicios de días anteriores\n\n\nx &lt;- rnorm(50, 0, 1)\n\nmin(x); mean(x); median(x); max(x)\nquantile(x)\nsd(x)\n\n\n[1] -2.02979\n[1] -0.01779394\n[1] -0.1143127\n[1] 2.295525\n        0%        25%        50%        75%       100% \n-2.0297901 -0.8500687 -0.1143127  0.6659072  2.2955245 \n[1] 1.117956"
+    "text": "Ya hemos visto algunas funciones en los ejercicios de días anteriores\n\n\nx &lt;- rnorm(50, 0, 1)\n\nmin(x); mean(x); median(x); max(x)\nquantile(x)\nsd(x)\n\n\n[1] -2.12023\n[1] -0.02383774\n[1] 0.05052209\n[1] 2.379656\n         0%         25%         50%         75%        100% \n-2.12023031 -0.57822212  0.05052209  0.67006390  2.37965623 \n[1] 0.8769741"
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#algunas-de-ellas-para-hacerlo-de-forma-gráfica",
@@ -1005,7 +1005,7 @@
     "href": "ADR-3-Descriptive_hypothesis.html#resumir-por-grupos-table-y-tapply",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "Resumir por grupos: table() y tapply()",
-    "text": "Resumir por grupos: table() y tapply()\nPara informar del sentido y la magnitud de una diferencia necesitamos los valores de cada grupo\n\n\npeso &lt;- c(rnorm(15, 10), rnorm(15, 12))\ngrupo &lt;- rep(c(\"control\", \"tratado\"), each = 15)\n\n# ¿Cuántos datos hay en cada grupo?\ntable(grupo)\n\n# Media y mediana de cada grupo\ntapply(peso, grupo, mean)\ntapply(peso, grupo, median)\n\n# Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)\n\n\ngrupo\ncontrol tratado \n     15      15 \n  control   tratado \n 9.549949 11.646070 \n  control   tratado \n 9.451845 11.619328"
+    "text": "Resumir por grupos: table() y tapply()\nPara informar del sentido y la magnitud de una diferencia necesitamos los valores de cada grupo\n\n\npeso &lt;- c(rnorm(15, 10), rnorm(15, 12))\ngrupo &lt;- rep(c(\"control\", \"tratado\"), each = 15)\n\n# ¿Cuántos datos hay en cada grupo?\ntable(grupo)\n\n# Media y mediana de cada grupo\ntapply(peso, grupo, mean)\ntapply(peso, grupo, median)\n\n# Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)\n\n\ngrupo\ncontrol tratado \n     15      15 \n  control   tratado \n 9.703633 12.317132 \n  control   tratado \n 9.654949 12.305525"
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar",
@@ -1026,14 +1026,14 @@
     "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-comparación-de-medias-de-2-muestras",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "T de Student: Comparación de medias de 2 muestras",
-    "text": "T de Student: Comparación de medias de 2 muestras\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 5, 3)\n\nt.test(x, y)\n\n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = -0.18922, df = 41.777, p-value = 0.8508\nalternative hypothesis: true difference in means is not equal to 0\n95 percent confidence interval:\n -1.244517  1.031179\nsample estimates:\nmean of x mean of y \n 4.880966  4.987635"
+    "text": "T de Student: Comparación de medias de 2 muestras\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 5, 3)\n\nt.test(x, y)\n\n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = 0.20654, df = 33.958, p-value = 0.8376\nalternative hypothesis: true difference in means is not equal to 0\n95 percent confidence interval:\n -0.9858467  1.2088939\nsample estimates:\nmean of x mean of y \n 4.948746  4.837223"
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-de-una-muestra",
     "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-de-una-muestra",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "T de Student de una muestra",
-    "text": "T de Student de una muestra\nSe usa para comparar una muestra con una distribución teórica. Por defecto, con media 0.\n\n\nx &lt;- rnorm(30, 5, 1)\n\nt.test(x)\n\nt.test(x, mu = 5)\n\n\n\n    One Sample t-test\n\ndata:  x\nt = 28.229, df = 29, p-value &lt; 2.2e-16\nalternative hypothesis: true mean is not equal to 0\n95 percent confidence interval:\n 4.698957 5.433029\nsample estimates:\nmean of x \n 5.065993 \n\n\n    One Sample t-test\n\ndata:  x\nt = 0.36773, df = 29, p-value = 0.7157\nalternative hypothesis: true mean is not equal to 5\n95 percent confidence interval:\n 4.698957 5.433029\nsample estimates:\nmean of x \n 5.065993"
+    "text": "T de Student de una muestra\nSe usa para comparar una muestra con una distribución teórica. Por defecto, con media 0.\n\n\nx &lt;- rnorm(30, 5, 1)\n\nt.test(x)\n\nt.test(x, mu = 5)\n\n\n\n    One Sample t-test\n\ndata:  x\nt = 24.914, df = 29, p-value &lt; 2.2e-16\nalternative hypothesis: true mean is not equal to 0\n95 percent confidence interval:\n 4.576223 5.394769\nsample estimates:\nmean of x \n 4.985496 \n\n\n    One Sample t-test\n\ndata:  x\nt = -0.07248, df = 29, p-value = 0.9427\nalternative hypothesis: true mean is not equal to 5\n95 percent confidence interval:\n 4.576223 5.394769\nsample estimates:\nmean of x \n 4.985496"
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-hipótesis-nula",
@@ -1047,28 +1047,28 @@
     "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-hipótesis-nula-1",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "T de Student: Hipótesis nula",
-    "text": "T de Student: Hipótesis nula\nSe especifica con el argumento alternative\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\n# ¿x es más grande que y?\nt.test(x, y, alternative = \"greater\")\n\n# ¿x es más pequeño que y?\nt.test(x, y, alternative = \"less\")\n\n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = -3.991, df = 57.994, p-value = 0.9999\nalternative hypothesis: true difference in means is greater than 0\n95 percent confidence interval:\n -1.49449      Inf\nsample estimates:\nmean of x mean of y \n 4.768853  5.822176 \n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = -3.991, df = 57.994, p-value = 9.362e-05\nalternative hypothesis: true difference in means is less than 0\n95 percent confidence interval:\n       -Inf -0.6121567\nsample estimates:\nmean of x mean of y \n 4.768853  5.822176"
+    "text": "T de Student: Hipótesis nula\nSe especifica con el argumento alternative\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\n# ¿x es más grande que y?\nt.test(x, y, alternative = \"greater\")\n\n# ¿x es más pequeño que y?\nt.test(x, y, alternative = \"less\")\n\n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = -4.0546, df = 57.709, p-value = 0.9999\nalternative hypothesis: true difference in means is greater than 0\n95 percent confidence interval:\n -1.43376      Inf\nsample estimates:\nmean of x mean of y \n 4.985218  6.000417 \n\n\n    Welch Two Sample t-test\n\ndata:  x and y\nt = -4.0546, df = 57.709, p-value = 7.616e-05\nalternative hypothesis: true difference in means is less than 0\n95 percent confidence interval:\n       -Inf -0.5966376\nsample estimates:\nmean of x mean of y \n 4.985218  6.000417"
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-pruebas-pareadas",
     "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-pruebas-pareadas",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "T de Student: Pruebas pareadas",
-    "text": "T de Student: Pruebas pareadas\nSe usa cuando las muestras no son independientes, están interrelacionadas\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\nt.test(x, y, paired = TRUE)\n\n\n\n    Paired t-test\n\ndata:  x and y\nt = -4.9069, df = 29, p-value = 3.285e-05\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n -1.9603583 -0.8069379\nsample estimates:\nmean difference \n      -1.383648"
+    "text": "T de Student: Pruebas pareadas\nSe usa cuando las muestras no son independientes, están interrelacionadas\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\nt.test(x, y, paired = TRUE)\n\n\n\n    Paired t-test\n\ndata:  x and y\nt = -4.5885, df = 29, p-value = 7.95e-05\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n -1.8313791 -0.7021149\nsample estimates:\nmean difference \n      -1.266747"
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#t-de-student-devuelve-un-objeto",
     "href": "ADR-3-Descriptive_hypothesis.html#t-de-student-devuelve-un-objeto",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "T de Student: devuelve un objeto",
-    "text": "T de Student: devuelve un objeto\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\n# ¿x es más grande que y?\ntest &lt;- t.test(x, y) \n\nstr(test)\ntest$p.value\ntest$conf.int[2]\ntest[[3]]\n\n\nList of 10\n $ statistic  : Named num -3.99\n  ..- attr(*, \"names\")= chr \"t\"\n $ parameter  : Named num 55.3\n  ..- attr(*, \"names\")= chr \"df\"\n $ p.value    : num 0.000196\n $ conf.int   : num [1:2] -1.323 -0.439\n  ..- attr(*, \"conf.level\")= num 0.95\n $ estimate   : Named num [1:2] 4.96 5.84\n  ..- attr(*, \"names\")= chr [1:2] \"mean of x\" \"mean of y\"\n $ null.value : Named num 0\n  ..- attr(*, \"names\")= chr \"difference in means\"\n $ stderr     : num 0.221\n $ alternative: chr \"two.sided\"\n $ method     : chr \"Welch Two Sample t-test\"\n $ data.name  : chr \"x and y\"\n - attr(*, \"class\")= chr \"htest\"\n[1] 0.0001958997\n[1] -0.438548\n[1] 0.0001958997"
+    "text": "T de Student: devuelve un objeto\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\n# ¿x es más grande que y?\ntest &lt;- t.test(x, y) \n\nstr(test)\ntest$p.value\ntest$conf.int[2]\ntest[[3]]\n\n\nList of 10\n $ statistic  : Named num -3.26\n  ..- attr(*, \"names\")= chr \"t\"\n $ parameter  : Named num 57.2\n  ..- attr(*, \"names\")= chr \"df\"\n $ p.value    : num 0.00188\n $ conf.int   : num [1:2] -1.472 -0.352\n  ..- attr(*, \"conf.level\")= num 0.95\n $ estimate   : Named num [1:2] 5.01 5.92\n  ..- attr(*, \"names\")= chr [1:2] \"mean of x\" \"mean of y\"\n $ null.value : Named num 0\n  ..- attr(*, \"names\")= chr \"difference in means\"\n $ stderr     : num 0.28\n $ alternative: chr \"two.sided\"\n $ method     : chr \"Welch Two Sample t-test\"\n $ data.name  : chr \"x and y\"\n - attr(*, \"class\")= chr \"htest\"\n[1] 0.001878353\n[1] -0.3517916\n[1] 0.001878353"
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#cuidado-con-el-sentido-de-la-hipótesis",
     "href": "ADR-3-Descriptive_hypothesis.html#cuidado-con-el-sentido-de-la-hipótesis",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "Cuidado con el sentido de la hipótesis",
-    "text": "Cuidado con el sentido de la hipótesis\nCon dos vectores, alternative = \"greater\" pregunta si el primero es mayor que el segundo.\nCon una fórmula (medida ~ grupo), el “primero” es el primer nivel del factor (por defecto, por orden alfabético):\n\n\npeso &lt;- c(rnorm(20, 10), rnorm(20, 12))\ngrupo &lt;- factor(rep(c(\"control\", \"tratado\"), each = 20))\nlevels(grupo)\n\n# ¿control es MAYOR que tratado?\nt.test(peso ~ grupo, alternative = \"greater\")$p.value\n\n# ¿control es MENOR que tratado?\nt.test(peso ~ grupo, alternative = \"less\")$p.value\n\n\n[1] \"control\" \"tratado\"\n[1] 0.9999994\n[1] 5.957558e-07\n\n\n\n\n\n\n\n\nEscribe siempre en un comentario qué hipótesis estás comprobando y revisa con levels() el orden de los grupos."
+    "text": "Cuidado con el sentido de la hipótesis\nCon dos vectores, alternative = \"greater\" pregunta si el primero es mayor que el segundo.\nCon una fórmula (medida ~ grupo), el “primero” es el primer nivel del factor (por defecto, por orden alfabético):\n\n\npeso &lt;- c(rnorm(20, 10), rnorm(20, 12))\ngrupo &lt;- factor(rep(c(\"control\", \"tratado\"), each = 20))\nlevels(grupo)\n\n# ¿control es MAYOR que tratado?\nt.test(peso ~ grupo, alternative = \"greater\")$p.value\n\n# ¿control es MENOR que tratado?\nt.test(peso ~ grupo, alternative = \"less\")$p.value\n\n\n[1] \"control\" \"tratado\"\n[1] 0.9999998\n[1] 2.49695e-07\n\n\n\n\n\n\n\n\nEscribe siempre en un comentario qué hipótesis estás comprobando y revisa con levels() el orden de los grupos."
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar-1",
@@ -1110,28 +1110,28 @@
     "href": "ADR-3-Descriptive_hypothesis.html#con-muchos-datos-shapiro-casi-siempre-dice-no-normal",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "Con muchos datos, Shapiro casi siempre dice “no normal”",
-    "text": "Con muchos datos, Shapiro casi siempre dice “no normal”\nCon miles de datos, cualquier desviación mínima de la normal da p &lt; 0,05. Mira también el histograma y el gráfico cuantil-cuantil (qqnorm()): si los puntos siguen la recta, la aproximación normal es razonable.\n\n\nx &lt;- rt(4500, df = 10)  # casi normal\nshapiro.test(x)$p.value\n\npar(mfrow = c(1, 2))\nhist(x)\nqqnorm(x); qqline(x)\n\n\n\n\n\n\n\n\n\n[1] 3.135849e-11\n\n\n\n\n\n\n\n\nCon muestras grandes, además, el t de Student y la ANOVA son robustos a desviaciones moderadas de la normalidad."
+    "text": "Con muchos datos, Shapiro casi siempre dice “no normal”\nCon miles de datos, cualquier desviación mínima de la normal da p &lt; 0,05. Mira también el histograma y el gráfico cuantil-cuantil (qqnorm()): si los puntos siguen la recta, la aproximación normal es razonable.\n\n\nx &lt;- rt(4500, df = 10)  # casi normal\nshapiro.test(x)$p.value\n\npar(mfrow = c(1, 2))\nhist(x)\nqqnorm(x); qqline(x)\n\n\n\n\n\n\n\n\n\n[1] 1.012079e-08\n\n\n\n\n\n\n\n\nCon muestras grandes, además, el t de Student y la ANOVA son robustos a desviaciones moderadas de la normalidad."
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#en-un-test-pareado-comprueba-las-diferencias",
     "href": "ADR-3-Descriptive_hypothesis.html#en-un-test-pareado-comprueba-las-diferencias",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "En un test pareado, comprueba las diferencias",
-    "text": "En un test pareado, comprueba las diferencias\nLo que debe ser normal son las diferencias entre las dos medidas de cada individuo, no cada variable por separado.\n\n\nantes &lt;- rnorm(30, 250, 5)\ndespues &lt;- antes + rnorm(30, 20, 3)\n\ndiferencias &lt;- despues - antes\nshapiro.test(diferencias)\n\nt.test(despues, antes, paired = TRUE)\n\n\n\n    Shapiro-Wilk normality test\n\ndata:  diferencias\nW = 0.95724, p-value = 0.2629\n\n\n    Paired t-test\n\ndata:  despues and antes\nt = 34.605, df = 29, p-value &lt; 2.2e-16\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n 19.16682 21.57471\nsample estimates:\nmean difference \n       20.37076"
+    "text": "En un test pareado, comprueba las diferencias\nLo que debe ser normal son las diferencias entre las dos medidas de cada individuo, no cada variable por separado.\n\n\nantes &lt;- rnorm(30, 250, 5)\ndespues &lt;- antes + rnorm(30, 20, 3)\n\ndiferencias &lt;- despues - antes\nshapiro.test(diferencias)\n\nt.test(despues, antes, paired = TRUE)\n\n\n\n    Shapiro-Wilk normality test\n\ndata:  diferencias\nW = 0.94788, p-value = 0.1483\n\n\n    Paired t-test\n\ndata:  despues and antes\nt = 33.654, df = 29, p-value &lt; 2.2e-16\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n 19.22349 21.71119\nsample estimates:\nmean difference \n       20.46734"
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#cómo-realizo-el-test-no-paramétrico",
     "href": "ADR-3-Descriptive_hypothesis.html#cómo-realizo-el-test-no-paramétrico",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "¿Cómo realizo el test no paramétrico?",
-    "text": "¿Cómo realizo el test no paramétrico?\n\n\nx &lt;- rnorm(30, 5, 1)\nwilcox.test(x)\n\n# Más de dos grupos: Kruskal-Wallis\nmedida &lt;- c(rexp(10), rexp(10) + 1,\n            rexp(10) + 2)\ngrupo &lt;- rep(c(\"A\", \"B\", \"C\"),\n             each = 10)\nkruskal.test(medida ~ grupo)\n\n\n\n    Wilcoxon signed rank exact test\n\ndata:  x\nV = 465, p-value = 1.863e-09\nalternative hypothesis: true location is not equal to 0\n\n\n    Kruskal-Wallis rank sum test\n\ndata:  medida by grupo\nKruskal-Wallis chi-squared = 12.397, df = 2, p-value = 0.002032"
+    "text": "¿Cómo realizo el test no paramétrico?\n\n\nx &lt;- rnorm(30, 5, 1)\nwilcox.test(x)\n\n# Más de dos grupos: Kruskal-Wallis\nmedida &lt;- c(rexp(10), rexp(10) + 1,\n            rexp(10) + 2)\ngrupo &lt;- rep(c(\"A\", \"B\", \"C\"),\n             each = 10)\nkruskal.test(medida ~ grupo)\n\n\n\n    Wilcoxon signed rank exact test\n\ndata:  x\nV = 465, p-value = 1.863e-09\nalternative hypothesis: true location is not equal to 0\n\n\n    Kruskal-Wallis rank sum test\n\ndata:  medida by grupo\nKruskal-Wallis chi-squared = 15.701, df = 2, p-value = 0.0003896"
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#acepta-todos-los-argumentos-de-la-t-de-student",
     "href": "ADR-3-Descriptive_hypothesis.html#acepta-todos-los-argumentos-de-la-t-de-student",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "Acepta todos los argumentos de la T de Student",
-    "text": "Acepta todos los argumentos de la T de Student\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\nwilcox.test(x, y, \n            alternative = \"greater\",\n            paired = TRUE)\n\n\n\n    Wilcoxon signed rank exact test\n\ndata:  x and y\nV = 79, p-value = 0.9995\nalternative hypothesis: true location shift is greater than 0"
+    "text": "Acepta todos los argumentos de la T de Student\n\n\nx &lt;- rnorm(30, 5, 1)\ny &lt;- rnorm(30, 6, 1)\n\nwilcox.test(x, y, \n            alternative = \"greater\",\n            paired = TRUE)\n\n\n\n    Wilcoxon signed rank exact test\n\ndata:  x and y\nV = 57, p-value = 0.9999\nalternative hypothesis: true location shift is greater than 0"
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#vamos-a-practicar-2",
@@ -1145,21 +1145,21 @@
     "href": "ADR-3-Descriptive_hypothesis.html#anova-analysis-of-variance",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "ANOVA (Analysis of Variance)",
-    "text": "ANOVA (Analysis of Variance)\n\nSe usa para comparar medidas entre grupos\nEs un test paramétrico (normalidad, homocedasticidad)\n\n\n\nx &lt;- c(1:10, \n       rnorm(10, 1, 1), \n       rnorm(10, 3, 1))\ny &lt;- factor(c(rep(\"first\", 10), \n              rep(\"second\", 10), \n              rep(\"third\", 10)))\ndata &lt;- data.frame(medidas = x, \n                   grupos = y)\n\naov(medidas ~ grupos, data)\n\n\nCall:\n   aov(formula = medidas ~ grupos, data = data)\n\nTerms:\n                  grupos Residuals\nSum of Squares  109.3860  100.4704\nDeg. of Freedom        2        27\n\nResidual standard error: 1.929022\nEstimated effects may be unbalanced\n\n\n\n\n\n\n\n\nEl resultado de aov no nos da muchos detalles"
+    "text": "ANOVA (Analysis of Variance)\n\nSe usa para comparar medidas entre grupos\nEs un test paramétrico (normalidad, homocedasticidad)\n\n\n\nx &lt;- c(1:10, \n       rnorm(10, 1, 1), \n       rnorm(10, 3, 1))\ny &lt;- factor(c(rep(\"first\", 10), \n              rep(\"second\", 10), \n              rep(\"third\", 10)))\ndata &lt;- data.frame(medidas = x, \n                   grupos = y)\n\naov(medidas ~ grupos, data)\n\n\nCall:\n   aov(formula = medidas ~ grupos, data = data)\n\nTerms:\n                  grupos Residuals\nSum of Squares  117.2309  104.3490\nDeg. of Freedom        2        27\n\nResidual standard error: 1.965903\nEstimated effects may be unbalanced\n\n\n\n\n\n\n\n\nEl resultado de aov no nos da muchos detalles"
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#analizar-el-resultado",
     "href": "ADR-3-Descriptive_hypothesis.html#analizar-el-resultado",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "Analizar el resultado",
-    "text": "Analizar el resultado\nPara saber si las diferencias son significativas usamos la función summary()\n\n\naov.test &lt;- aov(medidas ~ grupos, data)\n\nsummary(aov.test)\n\n\n            Df Sum Sq Mean Sq F value  Pr(&gt;F)    \ngrupos       2  109.4   54.69    14.7 4.8e-05 ***\nResiduals   27  100.5    3.72                    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\n\n\n\nAún así, no nos dice que grupos son los que difieren entre sí."
+    "text": "Analizar el resultado\nPara saber si las diferencias son significativas usamos la función summary()\n\n\naov.test &lt;- aov(medidas ~ grupos, data)\n\nsummary(aov.test)\n\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \ngrupos       2  117.2   58.62   15.17 3.85e-05 ***\nResiduals   27  104.3    3.86                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\n\n\n\nAún así, no nos dice que grupos son los que difieren entre sí."
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#anova-test-de-tukey",
     "href": "ADR-3-Descriptive_hypothesis.html#anova-test-de-tukey",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "ANOVA + Test de Tukey",
-    "text": "ANOVA + Test de Tukey\nSe usa el test de Tukey para ver las diferencias entre los grupos\n\n\naov.test &lt;- aov(medidas ~ grupos, data)\n\nTukeyHSD(aov.test)\n\n\n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = medidas ~ grupos, data = data)\n\n$grupos\n                  diff       lwr        upr     p adj\nsecond-first -4.641453 -6.780409 -2.5024962 0.0000319\nthird-first  -2.821308 -4.960265 -0.6823517 0.0079838\nthird-second  1.820144 -0.318812  3.9591009 0.1066546\n\n\n\n\n\n\n\n\nFíjate en diff (diferencia de medias entre cada pareja de grupos) y en p adj (p corregida por comparaciones múltiples)"
+    "text": "ANOVA + Test de Tukey\nSe usa el test de Tukey para ver las diferencias entre los grupos\n\n\naov.test &lt;- aov(medidas ~ grupos, data)\n\nTukeyHSD(aov.test)\n\n\n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = medidas ~ grupos, data = data)\n\n$grupos\n                  diff         lwr        upr     p adj\nsecond-first -4.832870 -7.01272128 -2.6530188 0.0000234\nthird-first  -2.675595 -4.85544629 -0.4957438 0.0138480\nthird-second  2.157275 -0.02257625  4.3371262 0.0528297\n\n\n\n\n\n\n\n\nFíjate en diff (diferencia de medias entre cada pareja de grupos) y en p adj (p corregida por comparaciones múltiples)"
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#anova-leed-la-documentación-aov",
@@ -1173,7 +1173,7 @@
     "href": "ADR-3-Descriptive_hypothesis.html#correlación-entre-dos-variables",
     "title": "Estadística descriptiva y contraste de hipótesis en R",
     "section": "Correlación entre dos variables",
-    "text": "Correlación entre dos variables\ncor() mide la fuerza y el sentido de la relación (de -1 a 1); cor.test() comprueba si es significativa\n\n\nx &lt;- rnorm(40)\ny &lt;- -0.5 * x + rnorm(40)\n\ncor(x, y)                       # Pearson\ncor(x, y, method = \"spearman\")  # no paramétrica\ncor.test(x, y)\n\n\n[1] -0.5035758\n[1] -0.5146341\n\n    Pearson's product-moment correlation\n\ndata:  x and y\nt = -3.5931, df = 38, p-value = 0.0009248\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n -0.7045616 -0.2278013\nsample estimates:\n       cor \n-0.5035758 \n\n\n\n\n\n\n\n\nUn r negativo indica una relación negativa, no la ausencia de relación. Con NA, usa cor(x, y, use = \"complete.obs\")."
+    "text": "Correlación entre dos variables\ncor() mide la fuerza y el sentido de la relación (de -1 a 1); cor.test() comprueba si es significativa\n\n\nx &lt;- rnorm(40)\ny &lt;- -0.5 * x + rnorm(40)\n\ncor(x, y)                       # Pearson\ncor(x, y, method = \"spearman\")  # no paramétrica\ncor.test(x, y)\n\n\n[1] -0.4775455\n[1] -0.3804878\n\n    Pearson's product-moment correlation\n\ndata:  x and y\nt = -3.3505, df = 38, p-value = 0.001833\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n -0.6868754 -0.1950521\nsample estimates:\n       cor \n-0.4775455 \n\n\n\n\n\n\n\n\nUn r negativo indica una relación negativa, no la ausencia de relación. Con NA, usa cor(x, y, use = \"complete.obs\")."
   },
   {
     "objectID": "ADR-3-Descriptive_hypothesis.html#cómo-se-informa-de-un-resultado",
