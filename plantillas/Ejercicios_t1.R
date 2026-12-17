@@ -21,15 +21,27 @@
 # uno de ellos cual es el resultado y porqué crees que devuelve dicho
 # resultado:
 seq()
+# Respuesta: 
+
 seq(0, 5)
+# Respuesta: 
+
 seq(from = 0, to = 5)
+# Respuesta: 
+
 seq(to = 5)
+# Respuesta: 
+
 seq(to = 5, by = 0.5)
+# Respuesta: 
+
 seq(from = 10, to = 1, length.out = 10)
+# Respuesta: 
+
 seq(from = 5, to = 1, by = -2)
+# Respuesta: 
+
 seq(from = 5, to = 1, by = 2)
-
-
 # Respuesta: 
 
 
