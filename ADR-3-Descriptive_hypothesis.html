@@ -216,25 +216,30 @@ Diego Nieto Lugilde
 <section id="section" class="slide level2 smaller">
 <h2></h2>
 <ul>
-<li>Tema 1: Introducción a R y programación
+<li>Tema 1: Introducción a R
 <ul>
-<li>La estructura de R</li>
-<li>Funciones, objetos y programación básica</li>
-<li>Entorno (sesión de R) y directorio de trabajo</li>
-<li>Trabajar con archivos (scripts y datos)</li>
+<li>Funciones y objetos</li>
+<li>Vectores, matrices y <em>data frames</em></li>
+<li>Sesión, proyectos y directorio de trabajo</li>
+<li>Leer y escribir ficheros de datos</li>
 </ul></li>
-<li>Tema 2:
+<li>Tema 2: Paquetes y gráficos
 <ul>
-<li>Instalación de paquetes</li>
-<li>CRAN</li>
-<li>GitHub</li>
-<li>Graficado</li>
+<li>Instalar y usar paquetes (CRAN y GitHub)</li>
+<li>Gráficos con R base</li>
+<li>Personalizar, añadir elementos y guardar gráficos</li>
 </ul></li>
-<li>Tema 3:
+<li>Tema 3: Estadística descriptiva y contraste de hipótesis
 <ul>
 <li>Estadística descriptiva</li>
-<li>Contraste de hipótesis</li>
-<li>Paramétricos vs No paramétricos</li>
+<li>t de Student, ANOVA y correlación</li>
+<li>Paramétricos vs no paramétricos</li>
+</ul></li>
+<li>Tema 4: Tidyverse
+<ul>
+<li>Datos ordenados (<code>tidyr</code>) y texto (<code>stringr</code>)</li>
+<li>Manipular datos (<code>dplyr</code>)</li>
+<li>Gráficos con <code>ggplot2</code></li>
 </ul></li>
 </ul>
 </section>
@@ -254,13 +259,13 @@ Diego Nieto Lugilde
 <span id="cb1-5"><a></a><span class="fu">sd</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -1.940262
-[1] 0.04442193
-[1] 0.02034497
-[1] 3.543076
-         0%         25%         50%         75%        100% 
--1.94026248 -0.79411025  0.02034497  0.85621846  3.54307575 
-[1] 1.13689</code></pre>
+<pre><code>[1] -2.061646
+[1] -0.3119454
+[1] -0.2416193
+[1] 3.016984
+        0%        25%        50%        75%       100% 
+-2.0616457 -0.9845927 -0.2416193  0.2817595  3.0169844 
+[1] 0.9742632</code></pre>
 </div>
 </div></div>
 </section>
@@ -278,6 +283,34 @@ Diego Nieto Lugilde
 <p><a href="ADR-3-Descriptive_hypothesis_files/figure-revealjs/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="ADR-3-Descriptive_hypothesis_files/figure-revealjs/unnamed-chunk-2-1.png" width="288"></a></p>
 </figure>
 </div>
+</div>
+</div></div>
+</section>
+<section id="resumir-por-grupos-table-y-tapply" class="slide level2 smaller">
+<h2>Resumir por grupos: <code>table()</code> y <code>tapply()</code></h2>
+<p>Para informar del <strong>sentido y la magnitud</strong> de una diferencia necesitamos los valores de cada grupo</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a>peso <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="dv">10</span>), <span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="dv">12</span>))</span>
+<span id="cb4-2"><a></a>grupo <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"tratado"</span>), <span class="at">each =</span> <span class="dv">15</span>)</span>
+<span id="cb4-3"><a></a></span>
+<span id="cb4-4"><a></a><span class="co"># ¿Cuántos datos hay en cada grupo?</span></span>
+<span id="cb4-5"><a></a><span class="fu">table</span>(grupo)</span>
+<span id="cb4-6"><a></a></span>
+<span id="cb4-7"><a></a><span class="co"># Media y mediana de cada grupo</span></span>
+<span id="cb4-8"><a></a><span class="fu">tapply</span>(peso, grupo, mean)</span>
+<span id="cb4-9"><a></a><span class="fu">tapply</span>(peso, grupo, median)</span>
+<span id="cb4-10"><a></a></span>
+<span id="cb4-11"><a></a><span class="co"># Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>grupo
+control tratado 
+     15      15 
+ control  tratado 
+10.16284 12.33554 
+ control  tratado 
+10.03068 12.24146 </code></pre>
 </div>
 </div></div>
 </section>
@@ -307,23 +340,23 @@ Diego Nieto Lugilde
 <h2>T de Student: Comparación de medias de 2 muestras</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
-<span id="cb4-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
-<span id="cb4-3"><a></a></span>
-<span id="cb4-4"><a></a><span class="fu">t.test</span>(x, y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
+<span id="cb6-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
+<span id="cb6-3"><a></a></span>
+<span id="cb6-4"><a></a><span class="fu">t.test</span>(x, y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
 
 data:  x and y
-t = 0.27358, df = 34.694, p-value = 0.786
+t = 1.1753, df = 34.718, p-value = 0.2479
 alternative hypothesis: true difference in means is not equal to 0
 95 percent confidence interval:
- -1.099826  1.442296
+ -0.5114271  1.9167866
 sample estimates:
 mean of x mean of y 
- 5.074279  4.903044 </code></pre>
+ 5.275337  4.572658 </code></pre>
 </div>
 </div></div>
 </section>
@@ -332,36 +365,36 @@ mean of x mean of y
 <p>Se usa para comparar una muestra con una distribución teórica. Por defecto, con media 0.</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
-<span id="cb6-2"><a></a></span>
-<span id="cb6-3"><a></a><span class="fu">t.test</span>(x)</span>
-<span id="cb6-4"><a></a></span>
-<span id="cb6-5"><a></a><span class="fu">t.test</span>(x, <span class="at">mu =</span> <span class="dv">5</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
+<span id="cb8-2"><a></a></span>
+<span id="cb8-3"><a></a><span class="fu">t.test</span>(x)</span>
+<span id="cb8-4"><a></a></span>
+<span id="cb8-5"><a></a><span class="fu">t.test</span>(x, <span class="at">mu =</span> <span class="dv">5</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>
     One Sample t-test
 
 data:  x
-t = 23.353, df = 29, p-value &lt; 2.2e-16
+t = 24.048, df = 29, p-value &lt; 2.2e-16
 alternative hypothesis: true mean is not equal to 0
 95 percent confidence interval:
- 4.575401 5.453744
+ 4.335674 5.141696
 sample estimates:
 mean of x 
- 5.014572 
+ 4.738685 
 
 
     One Sample t-test
 
 data:  x
-t = 0.067864, df = 29, p-value = 0.9464
+t = -1.3261, df = 29, p-value = 0.1951
 alternative hypothesis: true mean is not equal to 5
 95 percent confidence interval:
- 4.575401 5.453744
+ 4.335674 5.141696
 sample estimates:
 mean of x 
- 5.014572 </code></pre>
+ 4.738685 </code></pre>
 </div>
 </div></div>
 </section>
@@ -375,39 +408,39 @@ mean of x
 <p>Se especifica con el argumento <code>alternative</code></p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
-<span id="cb8-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">6</span>, <span class="dv">1</span>)</span>
-<span id="cb8-3"><a></a></span>
-<span id="cb8-4"><a></a><span class="co"># ¿x es más grande que y?</span></span>
-<span id="cb8-5"><a></a><span class="fu">t.test</span>(x, y, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
-<span id="cb8-6"><a></a></span>
-<span id="cb8-7"><a></a><span class="co"># ¿x es más pequeño que y?</span></span>
-<span id="cb8-8"><a></a><span class="fu">t.test</span>(x, y, <span class="at">alternative =</span> <span class="st">"less"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
+<span id="cb10-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">6</span>, <span class="dv">1</span>)</span>
+<span id="cb10-3"><a></a></span>
+<span id="cb10-4"><a></a><span class="co"># ¿x es más grande que y?</span></span>
+<span id="cb10-5"><a></a><span class="fu">t.test</span>(x, y, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
+<span id="cb10-6"><a></a></span>
+<span id="cb10-7"><a></a><span class="co"># ¿x es más pequeño que y?</span></span>
+<span id="cb10-8"><a></a><span class="fu">t.test</span>(x, y, <span class="at">alternative =</span> <span class="st">"less"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
 
 data:  x and y
-t = -3.4753, df = 56.746, p-value = 0.9995
+t = -1.3537, df = 56.202, p-value = 0.9094
 alternative hypothesis: true difference in means is greater than 0
 95 percent confidence interval:
- -1.373557       Inf
+ -0.9064863        Inf
 sample estimates:
 mean of x mean of y 
- 4.951264  5.878619 
+ 5.350530  5.756033 
 
 
     Welch Two Sample t-test
 
 data:  x and y
-t = -3.4753, df = 56.746, p-value = 0.0004926
+t = -1.3537, df = 56.202, p-value = 0.09063
 alternative hypothesis: true difference in means is less than 0
 95 percent confidence interval:
-       -Inf -0.4811525
+       -Inf 0.09547993
 sample estimates:
 mean of x mean of y 
- 4.951264  5.878619 </code></pre>
+ 5.350530  5.756033 </code></pre>
 </div>
 </div></div>
 </section>
@@ -416,23 +449,23 @@ mean of x mean of y
 <p>Se usa cuando las muestras no son independientes, están interrelacionadas</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
-<span id="cb10-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">6</span>, <span class="dv">1</span>)</span>
-<span id="cb10-3"><a></a></span>
-<span id="cb10-4"><a></a><span class="fu">t.test</span>(x, y, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
+<span id="cb12-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">6</span>, <span class="dv">1</span>)</span>
+<span id="cb12-3"><a></a></span>
+<span id="cb12-4"><a></a><span class="fu">t.test</span>(x, y, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Paired t-test
 
 data:  x and y
-t = -4.2507, df = 29, p-value = 0.0002018
+t = -3.5622, df = 29, p-value = 0.001294
 alternative hypothesis: true mean difference is not equal to 0
 95 percent confidence interval:
- -1.3996458 -0.4902976
+ -1.6958466 -0.4587782
 sample estimates:
 mean difference 
-     -0.9449717 </code></pre>
+      -1.077312 </code></pre>
 </div>
 </div></div>
 </section>
@@ -440,38 +473,38 @@ mean difference
 <h2>T de Student: devuelve un objeto</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
-<span id="cb12-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">6</span>, <span class="dv">1</span>)</span>
-<span id="cb12-3"><a></a></span>
-<span id="cb12-4"><a></a><span class="co"># ¿x es más grande que y?</span></span>
-<span id="cb12-5"><a></a>test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(x, y) </span>
-<span id="cb12-6"><a></a></span>
-<span id="cb12-7"><a></a><span class="fu">str</span>(test)</span>
-<span id="cb12-8"><a></a>test<span class="sc">$</span>p.value</span>
-<span id="cb12-9"><a></a>test<span class="sc">$</span>conf.int[<span class="dv">2</span>]</span>
-<span id="cb12-10"><a></a>test[[<span class="dv">3</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
+<span id="cb14-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">6</span>, <span class="dv">1</span>)</span>
+<span id="cb14-3"><a></a></span>
+<span id="cb14-4"><a></a><span class="co"># ¿x es más grande que y?</span></span>
+<span id="cb14-5"><a></a>test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(x, y) </span>
+<span id="cb14-6"><a></a></span>
+<span id="cb14-7"><a></a><span class="fu">str</span>(test)</span>
+<span id="cb14-8"><a></a>test<span class="sc">$</span>p.value</span>
+<span id="cb14-9"><a></a>test<span class="sc">$</span>conf.int[<span class="dv">2</span>]</span>
+<span id="cb14-10"><a></a>test[[<span class="dv">3</span>]]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>List of 10
- $ statistic  : Named num -4.91
+ $ statistic  : Named num -3.71
   ..- attr(*, "names")= chr "t"
- $ parameter  : Named num 56.1
+ $ parameter  : Named num 49.7
   ..- attr(*, "names")= chr "df"
- $ p.value    : num 8.08e-06
- $ conf.int   : num [1:2] -1.909 -0.804
+ $ p.value    : num 0.000517
+ $ conf.int   : num [1:2] -1.619 -0.482
   ..- attr(*, "conf.level")= num 0.95
- $ estimate   : Named num [1:2] 5 6.35
+ $ estimate   : Named num [1:2] 5.12 6.17
   ..- attr(*, "names")= chr [1:2] "mean of x" "mean of y"
  $ null.value : Named num 0
   ..- attr(*, "names")= chr "difference in means"
- $ stderr     : num 0.276
+ $ stderr     : num 0.283
  $ alternative: chr "two.sided"
  $ method     : chr "Welch Two Sample t-test"
  $ data.name  : chr "x and y"
  - attr(*, "class")= chr "htest"
-[1] 8.084471e-06
-[1] -0.8036912
-[1] 8.084471e-06</code></pre>
+[1] 0.0005174157
+[1] -0.4823985
+[1] 0.0005174157</code></pre>
 </div>
 </div></div>
 </section>
@@ -481,20 +514,20 @@ mean difference
 <p>Con una fórmula (<code>medida ~ grupo</code>), el “primero” es el <strong>primer nivel del factor</strong> (por defecto, por orden alfabético):</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a>peso <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="dv">10</span>), <span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="dv">12</span>))</span>
-<span id="cb14-2"><a></a>grupo <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"tratado"</span>), <span class="at">each =</span> <span class="dv">20</span>))</span>
-<span id="cb14-3"><a></a><span class="fu">levels</span>(grupo)</span>
-<span id="cb14-4"><a></a></span>
-<span id="cb14-5"><a></a><span class="co"># ¿control es MAYOR que tratado?</span></span>
-<span id="cb14-6"><a></a><span class="fu">t.test</span>(peso <span class="sc">~</span> grupo, <span class="at">alternative =</span> <span class="st">"greater"</span>)<span class="sc">$</span>p.value</span>
-<span id="cb14-7"><a></a></span>
-<span id="cb14-8"><a></a><span class="co"># ¿control es MENOR que tratado?</span></span>
-<span id="cb14-9"><a></a><span class="fu">t.test</span>(peso <span class="sc">~</span> grupo, <span class="at">alternative =</span> <span class="st">"less"</span>)<span class="sc">$</span>p.value</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a>peso <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="dv">10</span>), <span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="dv">12</span>))</span>
+<span id="cb16-2"><a></a>grupo <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"tratado"</span>), <span class="at">each =</span> <span class="dv">20</span>))</span>
+<span id="cb16-3"><a></a><span class="fu">levels</span>(grupo)</span>
+<span id="cb16-4"><a></a></span>
+<span id="cb16-5"><a></a><span class="co"># ¿control es MAYOR que tratado?</span></span>
+<span id="cb16-6"><a></a><span class="fu">t.test</span>(peso <span class="sc">~</span> grupo, <span class="at">alternative =</span> <span class="st">"greater"</span>)<span class="sc">$</span>p.value</span>
+<span id="cb16-7"><a></a></span>
+<span id="cb16-8"><a></a><span class="co"># ¿control es MENOR que tratado?</span></span>
+<span id="cb16-9"><a></a><span class="fu">t.test</span>(peso <span class="sc">~</span> grupo, <span class="at">alternative =</span> <span class="st">"less"</span>)<span class="sc">$</span>p.value</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "control" "tratado"
 [1] 1
-[1] 6.922372e-11</code></pre>
+[1] 1.469414e-08</code></pre>
 </div>
 </div></div>
 <div class="callout callout-warning callout-style-simple">
@@ -608,22 +641,22 @@ mean difference
 <p>Con miles de datos, cualquier desviación mínima de la normal da p &lt; 0,05. Mira <strong>también</strong> el histograma y el gráfico cuantil-cuantil (<code>qqnorm()</code>): si los puntos siguen la recta, la aproximación normal es razonable.</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rt</span>(<span class="dv">4500</span>, <span class="at">df =</span> <span class="dv">10</span>)  <span class="co"># casi normal</span></span>
-<span id="cb16-2"><a></a><span class="fu">shapiro.test</span>(x)<span class="sc">$</span>p.value</span>
-<span id="cb16-3"><a></a></span>
-<span id="cb16-4"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
-<span id="cb16-5"><a></a><span class="fu">hist</span>(x)</span>
-<span id="cb16-6"><a></a><span class="fu">qqnorm</span>(x); <span class="fu">qqline</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rt</span>(<span class="dv">4500</span>, <span class="at">df =</span> <span class="dv">10</span>)  <span class="co"># casi normal</span></span>
+<span id="cb18-2"><a></a><span class="fu">shapiro.test</span>(x)<span class="sc">$</span>p.value</span>
+<span id="cb18-3"><a></a></span>
+<span id="cb18-4"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb18-5"><a></a><span class="fu">hist</span>(x)</span>
+<span id="cb18-6"><a></a><span class="fu">qqnorm</span>(x); <span class="fu">qqline</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-3-Descriptive_hypothesis_files/figure-revealjs/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="ADR-3-Descriptive_hypothesis_files/figure-revealjs/unnamed-chunk-9-1.png" width="576"></a></p>
+<p><a href="ADR-3-Descriptive_hypothesis_files/figure-revealjs/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="ADR-3-Descriptive_hypothesis_files/figure-revealjs/unnamed-chunk-10-1.png" width="576"></a></p>
 </figure>
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 7.248627e-16</code></pre>
+<pre><code>[1] 1.351125e-14</code></pre>
 </div>
 </div></div>
 <div class="callout callout-note callout-style-simple">
@@ -642,32 +675,32 @@ mean difference
 <p>Lo que debe ser normal son las <strong>diferencias</strong> entre las dos medidas de cada individuo, no cada variable por separado.</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a>antes <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">250</span>, <span class="dv">5</span>)</span>
-<span id="cb18-2"><a></a>despues <span class="ot">&lt;-</span> antes <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">20</span>, <span class="dv">3</span>)</span>
-<span id="cb18-3"><a></a></span>
-<span id="cb18-4"><a></a>diferencias <span class="ot">&lt;-</span> despues <span class="sc">-</span> antes</span>
-<span id="cb18-5"><a></a><span class="fu">shapiro.test</span>(diferencias)</span>
-<span id="cb18-6"><a></a></span>
-<span id="cb18-7"><a></a><span class="fu">t.test</span>(despues, antes, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a>antes <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">250</span>, <span class="dv">5</span>)</span>
+<span id="cb20-2"><a></a>despues <span class="ot">&lt;-</span> antes <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">20</span>, <span class="dv">3</span>)</span>
+<span id="cb20-3"><a></a></span>
+<span id="cb20-4"><a></a>diferencias <span class="ot">&lt;-</span> despues <span class="sc">-</span> antes</span>
+<span id="cb20-5"><a></a><span class="fu">shapiro.test</span>(diferencias)</span>
+<span id="cb20-6"><a></a></span>
+<span id="cb20-7"><a></a><span class="fu">t.test</span>(despues, antes, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Shapiro-Wilk normality test
 
 data:  diferencias
-W = 0.95795, p-value = 0.2742
+W = 0.9427, p-value = 0.1075
 
 
     Paired t-test
 
 data:  despues and antes
-t = 48.037, df = 29, p-value &lt; 2.2e-16
+t = 39.218, df = 29, p-value &lt; 2.2e-16
 alternative hypothesis: true mean difference is not equal to 0
 95 percent confidence interval:
- 20.00842 21.78796
+ 19.43836 21.57733
 sample estimates:
 mean difference 
-       20.89819 </code></pre>
+       20.50785 </code></pre>
 </div>
 </div></div>
 </section>
@@ -675,9 +708,9 @@ mean difference
 <h2>¿Cómo realizo el test no paramétrico?</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
-<span id="cb20-2"><a></a></span>
-<span id="cb20-3"><a></a><span class="fu">wilcox.test</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
+<span id="cb22-2"><a></a></span>
+<span id="cb22-3"><a></a><span class="fu">wilcox.test</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -693,19 +726,19 @@ alternative hypothesis: true location is not equal to 0</code></pre>
 <h2>Acepta todos los argumentos de la T de Student</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
-<span id="cb22-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">6</span>, <span class="dv">1</span>)</span>
-<span id="cb22-3"><a></a></span>
-<span id="cb22-4"><a></a><span class="fu">wilcox.test</span>(x, y, </span>
-<span id="cb22-5"><a></a>            <span class="at">alternative =</span> <span class="st">"greater"</span>,</span>
-<span id="cb22-6"><a></a>            <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
+<span id="cb24-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">6</span>, <span class="dv">1</span>)</span>
+<span id="cb24-3"><a></a></span>
+<span id="cb24-4"><a></a><span class="fu">wilcox.test</span>(x, y, </span>
+<span id="cb24-5"><a></a>            <span class="at">alternative =</span> <span class="st">"greater"</span>,</span>
+<span id="cb24-6"><a></a>            <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Wilcoxon signed rank exact test
 
 data:  x and y
-V = 106, p-value = 0.9962
+V = 56, p-value = 1
 alternative hypothesis: true location shift is greater than 0</code></pre>
 </div>
 </div></div>
@@ -725,16 +758,16 @@ alternative hypothesis: true location shift is greater than 0</code></pre>
 </ul>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, </span>
-<span id="cb24-2"><a></a>       <span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">1</span>, <span class="dv">1</span>), </span>
-<span id="cb24-3"><a></a>       <span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
-<span id="cb24-4"><a></a>y <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"first"</span>, <span class="dv">10</span>), </span>
-<span id="cb24-5"><a></a>              <span class="fu">rep</span>(<span class="st">"second"</span>, <span class="dv">10</span>), </span>
-<span id="cb24-6"><a></a>              <span class="fu">rep</span>(<span class="st">"third"</span>, <span class="dv">10</span>)))</span>
-<span id="cb24-7"><a></a>data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">medidas =</span> x, </span>
-<span id="cb24-8"><a></a>                   <span class="at">grupos =</span> y)</span>
-<span id="cb24-9"><a></a></span>
-<span id="cb24-10"><a></a><span class="fu">aov</span>(medidas <span class="sc">~</span> grupos, data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, </span>
+<span id="cb26-2"><a></a>       <span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">1</span>, <span class="dv">1</span>), </span>
+<span id="cb26-3"><a></a>       <span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb26-4"><a></a>y <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"first"</span>, <span class="dv">10</span>), </span>
+<span id="cb26-5"><a></a>              <span class="fu">rep</span>(<span class="st">"second"</span>, <span class="dv">10</span>), </span>
+<span id="cb26-6"><a></a>              <span class="fu">rep</span>(<span class="st">"third"</span>, <span class="dv">10</span>)))</span>
+<span id="cb26-7"><a></a>data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">medidas =</span> x, </span>
+<span id="cb26-8"><a></a>                   <span class="at">grupos =</span> y)</span>
+<span id="cb26-9"><a></a></span>
+<span id="cb26-10"><a></a><span class="fu">aov</span>(medidas <span class="sc">~</span> grupos, data)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>Call:
@@ -742,10 +775,10 @@ alternative hypothesis: true location shift is greater than 0</code></pre>
 
 Terms:
                    grupos Residuals
-Sum of Squares   98.82595 106.86310
+Sum of Squares   94.92112 107.92092
 Deg. of Freedom         2        27
 
-Residual standard error: 1.989445
+Residual standard error: 1.999268
 Estimated effects may be unbalanced</code></pre>
 </div>
 </div></div>
@@ -765,14 +798,14 @@ Estimated effects may be unbalanced</code></pre>
 <p>Para saber si las diferencias son significativas usamos la función <code>summary()</code></p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a>aov.test <span class="ot">&lt;-</span> <span class="fu">aov</span>(medidas <span class="sc">~</span> grupos, data)</span>
-<span id="cb26-2"><a></a></span>
-<span id="cb26-3"><a></a><span class="fu">summary</span>(aov.test)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a>aov.test <span class="ot">&lt;-</span> <span class="fu">aov</span>(medidas <span class="sc">~</span> grupos, data)</span>
+<span id="cb28-2"><a></a></span>
+<span id="cb28-3"><a></a><span class="fu">summary</span>(aov.test)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
-grupos       2  98.83   49.41   12.48 0.000145 ***
-Residuals   27 106.86    3.96                     
+<pre><code>            Df Sum Sq Mean Sq F value Pr(&gt;F)    
+grupos       2  94.92   47.46   11.87  2e-04 ***
+Residuals   27 107.92    4.00                   
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -793,9 +826,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <p>Se usa el test de Tukey para ver las diferencias entre los grupos</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a>aov.test <span class="ot">&lt;-</span> <span class="fu">aov</span>(medidas <span class="sc">~</span> grupos, data)</span>
-<span id="cb28-2"><a></a></span>
-<span id="cb28-3"><a></a><span class="fu">TukeyHSD</span>(aov.test)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a></a>aov.test <span class="ot">&lt;-</span> <span class="fu">aov</span>(medidas <span class="sc">~</span> grupos, data)</span>
+<span id="cb30-2"><a></a></span>
+<span id="cb30-3"><a></a><span class="fu">TukeyHSD</span>(aov.test)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>  Tukey multiple comparisons of means
@@ -804,10 +837,10 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 Fit: aov(formula = medidas ~ grupos, data = data)
 
 $grupos
-                  diff         lwr          upr     p adj
-second-first -4.445777 -6.65173244 -2.239821963 0.0000887
-third-first  -2.209040 -4.41499572 -0.003085243 0.0496284
-third-second  2.236737  0.03078148  4.442691957 0.0464013</code></pre>
+                  diff        lwr        upr     p adj
+second-first -4.348271 -6.5651172 -2.1314241 0.0001267
+third-first  -1.934188 -4.1510350  0.2826581 0.0960583
+third-second  2.414082  0.1972357  4.6309287 0.0307512</code></pre>
 </div>
 </div></div>
 <div class="callout callout-warning callout-style-simple">
@@ -828,6 +861,45 @@ third-second  2.236737  0.03078148  4.442691957 0.0464013</code></pre>
 <li>Es posible que hagan algunas cosas complicadas con las opciones, y deberíais estar seguros de que hacen lo que queréis</li>
 <li>Los comportamientos predeterminados pueden cambiar (con, por ejemplo, el tamaño de la muestra)</li>
 </ul>
+</section>
+<section id="correlación-entre-dos-variables" class="slide level2 smaller">
+<h2>Correlación entre dos variables</h2>
+<p><code>cor()</code> mide la fuerza y el sentido de la relación (de -1 a 1); <code>cor.test()</code> comprueba si es significativa</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">40</span>)</span>
+<span id="cb32-2"><a></a>y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">40</span>)</span>
+<span id="cb32-3"><a></a></span>
+<span id="cb32-4"><a></a><span class="fu">cor</span>(x, y)                       <span class="co"># Pearson</span></span>
+<span id="cb32-5"><a></a><span class="fu">cor</span>(x, y, <span class="at">method =</span> <span class="st">"spearman"</span>)  <span class="co"># no paramétrica</span></span>
+<span id="cb32-6"><a></a><span class="fu">cor.test</span>(x, y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -0.4397345
+[1] -0.4196998
+
+    Pearson's product-moment correlation
+
+data:  x and y
+t = -3.0182, df = 38, p-value = 0.004523
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.6607354 -0.1485776
+sample estimates:
+       cor 
+-0.4397345 </code></pre>
+</div>
+</div></div>
+<div class="callout callout-warning callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Un r negativo indica una relación <strong>negativa</strong>, no la ausencia de relación. Con <code>NA</code>, usa <code>cor(x, y, use = "complete.obs")</code>.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="cómo-se-informa-de-un-resultado" class="slide level2 smaller">
 <h2>¿Cómo se informa de un resultado?</h2>
@@ -850,11 +922,11 @@ third-second  2.236737  0.03078148  4.442691957 0.0464013</code></pre>
 <h2>Plantilla para interpretar un contraste</h2>
 <p>Un bloque de comentarios debajo de cada test (también en el <a href="./normas.html#plantilla" target="_blank">homework</a>):</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a></a><span class="co"># Pregunta: ¿difiere la altura de los pinos entre laderas norte y sur?</span></span>
-<span id="cb30-2"><a></a><span class="co"># Test: t de Student (datos normales en ambos grupos)</span></span>
-<span id="cb30-3"><a></a><span class="co"># Resultado: t = 3,2; gl = 38; p = 0,003</span></span>
-<span id="cb30-4"><a></a><span class="co"># Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur (2,3 m más)</span></span>
-<span id="cb30-5"><a></a><span class="co"># Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a></a><span class="co"># Pregunta: ¿difiere la altura de los pinos entre laderas norte y sur?</span></span>
+<span id="cb34-2"><a></a><span class="co"># Test: t de Student (datos normales en ambos grupos)</span></span>
+<span id="cb34-3"><a></a><span class="co"># Resultado: t = 3,2; gl = 38; p = 0,003</span></span>
+<span id="cb34-4"><a></a><span class="co"># Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur (2,3 m más)</span></span>
+<span id="cb34-5"><a></a><span class="co"># Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="vamos-a-practicar-3" class="slide level2">
