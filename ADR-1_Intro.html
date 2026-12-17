@@ -98,7 +98,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-594502728cd3424e7ec9d53807cffa5c.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-e94671f01da01cac26cfe8fbf37fea5d.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -773,7 +773,7 @@ Diego Nieto Lugilde
 <pre><code>[1] 1 2 3 4
  [1]  1  2  3  4  5  6  7  8  9 10
 [1]  4  2  5 10
-[1] 9.146949 6.459630 1.751520</code></pre>
+[1] 6.311643 2.988490 2.976141</code></pre>
 </div>
 </div></div>
 </section>
@@ -1030,6 +1030,27 @@ Diego Nieto Lugilde
 </div>
 </div>
 </section>
+<section id="scripts" class="slide level2">
+<h2>Scripts</h2>
+<ul>
+<li>Archivos de texto</li>
+<li>Con llamadas a funciones (código)</li>
+<li>Ordenado y secuencial:
+<ul>
+<li>Cargar datos</li>
+<li>Modificar datos</li>
+<li>Análisis de datos</li>
+<li>Guardar/trazar resultados</li>
+</ul></li>
+<li>Puede/debe contener comentarios legibles por humanos
+<ul>
+<li>Usar # antes del comentario</li>
+</ul></li>
+</ul>
+<blockquote>
+<p>No se manejan desde la consola de R, si no desde la interfaz de Rstudio.</p>
+</blockquote>
+</section>
 <section id="trabajar-con-datos" class="slide level2">
 <h2>Trabajar con datos</h2>
 <ul>
@@ -1098,19 +1119,32 @@ Diego Nieto Lugilde
 <span id="cb43-5"><a></a><span class="fu">apply</span>(datos, <span class="dv">2</span>, sum)</span>
 <span id="cb43-6"><a></a></span>
 <span id="cb43-7"><a></a><span class="co"># Abundancia máxima de cada especie (filas)</span></span>
-<span id="cb43-8"><a></a><span class="fu">apply</span>(datos, <span class="dv">1</span>, max)</span>
-<span id="cb43-9"><a></a></span>
-<span id="cb43-10"><a></a><span class="co"># ifelse(): un valor si se cumple la condición y otro si no</span></span>
-<span id="cb43-11"><a></a><span class="fu">ifelse</span>(datos[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>] <span class="sc">&gt;</span> <span class="dv">20</span>, <span class="st">"abundante"</span>, <span class="st">"escasa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb43-8"><a></a><span class="fu">apply</span>(datos, <span class="dv">1</span>, max)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code> Site1  Site2  Site3  Site4  Site5  Site6  Site7  Site8  Site9 Site10 
    298    293    264    326    303    315    299    218    217    227 
- [1] 22 29 12 24 36 37  6 21 40 27 41  7 23  0 17  9 40  5  3  2 21 34
-  Site1    Site2    Site3    Site4      
-1 "escasa" "escasa" "escasa" "abundante"
-2 "escasa" "escasa" "escasa" "abundante"
-3 "escasa" "escasa" "escasa" "escasa"   </code></pre>
+ [1] 22 29 12 24 36 37  6 21 40 27 41  7 23  0 17  9 40  5  3  2 21 34</code></pre>
+</div>
+</div></div>
+</section>
+<section id="elegir-un-valor-según-una-condición-ifelse" class="slide level2 smaller">
+<h2>Elegir un valor según una condición: <code>ifelse()</code></h2>
+<p><code>ifelse(condición, valor si se cumple, valor si no se cumple)</code>: comprueba la condición en <strong>cada elemento</strong> y devuelve un resultado del mismo tamaño</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a></a>peso <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">85</span>, <span class="dv">72</span>, <span class="dv">95</span>)</span>
+<span id="cb45-2"><a></a><span class="fu">ifelse</span>(peso <span class="sc">&gt;</span> <span class="dv">80</span>, <span class="st">"pesado"</span>, <span class="st">"ligero"</span>)</span>
+<span id="cb45-3"><a></a></span>
+<span id="cb45-4"><a></a><span class="co"># Con una columna (primeras 6 especies)</span></span>
+<span id="cb45-5"><a></a>sitio1 <span class="ot">&lt;-</span> <span class="fu">head</span>(abundancia<span class="sc">$</span>Site1)</span>
+<span id="cb45-6"><a></a>sitio1</span>
+<span id="cb45-7"><a></a><span class="fu">ifelse</span>(sitio1 <span class="sc">&gt;</span> <span class="dv">20</span>, <span class="st">"abundante"</span>, <span class="st">"escasa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "ligero" "pesado" "ligero" "pesado"
+[1] 18 13  0 13 29 30
+[1] "escasa"    "escasa"    "escasa"    "escasa"    "abundante" "abundante"</code></pre>
 </div>
 </div></div>
 </section>
@@ -1148,7 +1182,7 @@ Diego Nieto Lugilde
 </tbody>
 </table>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a></a><span class="fu">Mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a></a><span class="fu">Mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error in Mean(c(1, 2, 3)): could not find function "Mean"</code></pre>
 </div>
@@ -1163,27 +1197,6 @@ Diego Nieto Lugilde
 </div>
 </div>
 </div>
-</section>
-<section id="scripts" class="slide level2">
-<h2>Scripts</h2>
-<ul>
-<li>Archivos de texto</li>
-<li>Con llamadas a funciones (código)</li>
-<li>Ordenado y secuencial:
-<ul>
-<li>Cargar datos</li>
-<li>Modificar datos</li>
-<li>Análisis de datos</li>
-<li>Guardar/trazar resultados</li>
-</ul></li>
-<li>Puede/debe contener comentarios legibles por humanos
-<ul>
-<li>Usar # antes del comentario</li>
-</ul></li>
-</ul>
-<blockquote>
-<p>No se manejan desde la consola de R, si no desde la interfaz de Rstudio.</p>
-</blockquote>
 </section>
 <section id="vamos-a-practicar-2" class="slide level2 practica" data-background-color="#F2B705">
 <h2>Vamos a practicar</h2>
