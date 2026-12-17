@@ -2,7 +2,6 @@
 # Análisis de datos con R - Máster en Gestión Ambiental y Biodiversidad (UCO)
 # Ejercicios de clase del tema 1: Introducción a R
 #
-# Nombre y apellidos: 
 # Fecha:              
 #
 # Uso de IA: (borra la opción que no corresponda)
@@ -11,8 +10,6 @@
 ################################################################################
 
 # Los ejercicios marcados como (Ampliación) son opcionales.
-# Las líneas del enunciado que empiezan por "#   " son código de ejemplo:
-# cópialas debajo sin la # para ejecutarlas.
 
 
 # Parte 1 - Trabajando con vectores --------------------------------------------
@@ -23,14 +20,14 @@
 # en la que lo hace. Prueba los siguientes comandos y explica debajo de cada
 # uno de ellos cual es el resultado y porqué crees que devuelve dicho
 # resultado:
-#   seq()
-#   seq(0, 5)
-#   seq(from = 0, to = 5)
-#   seq(to = 5)
-#   seq(to = 5, by = 0.5)
-#   seq(from = 10, to = 1, length.out = 10)
-#   seq(from = 5, to = 1, by = -2)
-#   seq(from = 5, to = 1, by = 2)
+seq()
+seq(0, 5)
+seq(from = 0, to = 5)
+seq(to = 5)
+seq(to = 5, by = 0.5)
+seq(from = 10, to = 1, length.out = 10)
+seq(from = 5, to = 1, by = -2)
+seq(from = 5, to = 1, by = 2)
 
 
 # Respuesta: 
@@ -45,9 +42,6 @@
 # archivo de ayuda ejecutando el código ?seq o help(). En caso de duda, es
 # más seguro especificar argumentos por su nombre, en cuyo caso cualquier
 # orden está bien. Puedes probar por ejemplo con los siguientes comandos:
-#   seq(4, 8, 1)
-#   seq(by = 1, to = 8, from = 4)
-#   seq(to = 8, by = 1, from = 4)
 # Contesta a la siguiente pregunta ¿Se interpretan y devuelven el mismo
 # resultado todos estos comandos?
 
@@ -60,7 +54,6 @@
 # Si se está interesado en generar una secuencia entera, a menudo es más
 # rápido usar un operador (un símbolo reservado para una tarea especial).
 # Aquí, podríamos generar la secuencia anterior usando el operador :.
-#   4:8
 # Otros operadores comunes son +, -, *, /, ^, entre otros. Prueba todos
 # ellos y explica debajo de cada línea que hace dicho operador.
 
