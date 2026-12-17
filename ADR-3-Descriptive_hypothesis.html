@@ -259,13 +259,13 @@ Diego Nieto Lugilde
 <span id="cb1-5"><a></a><span class="fu">sd</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -2.970898
-[1] -0.1199083
-[1] 0.0181593
-[1] 1.563872
+<pre><code>[1] -2.02979
+[1] -0.01779394
+[1] -0.1143127
+[1] 2.295525
         0%        25%        50%        75%       100% 
--2.9708983 -0.8968424  0.0181593  0.7277489  1.5638718 
-[1] 1.107731</code></pre>
+-2.0297901 -0.8500687 -0.1143127  0.6659072  2.2955245 
+[1] 1.117956</code></pre>
 </div>
 </div></div>
 </section>
@@ -307,10 +307,10 @@ Diego Nieto Lugilde
 <pre><code>grupo
 control tratado 
      15      15 
- control  tratado 
-10.10848 12.16152 
- control  tratado 
-10.14862 12.25738 </code></pre>
+  control   tratado 
+ 9.549949 11.646070 
+  control   tratado 
+ 9.451845 11.619328 </code></pre>
 </div>
 </div></div>
 </section>
@@ -350,13 +350,13 @@ control tratado
     Welch Two Sample t-test
 
 data:  x and y
-t = -1.0989, df = 32.52, p-value = 0.2799
+t = -0.18922, df = 41.777, p-value = 0.8508
 alternative hypothesis: true difference in means is not equal to 0
 95 percent confidence interval:
- -2.1048285  0.6290467
+ -1.244517  1.031179
 sample estimates:
 mean of x mean of y 
- 5.152970  5.890861 </code></pre>
+ 4.880966  4.987635 </code></pre>
 </div>
 </div></div>
 </section>
@@ -376,25 +376,25 @@ mean of x mean of y
     One Sample t-test
 
 data:  x
-t = 30.403, df = 29, p-value &lt; 2.2e-16
+t = 28.229, df = 29, p-value &lt; 2.2e-16
 alternative hypothesis: true mean is not equal to 0
 95 percent confidence interval:
- 4.958310 5.673511
+ 4.698957 5.433029
 sample estimates:
 mean of x 
- 5.315911 
+ 5.065993 
 
 
     One Sample t-test
 
 data:  x
-t = 1.8068, df = 29, p-value = 0.08118
+t = 0.36773, df = 29, p-value = 0.7157
 alternative hypothesis: true mean is not equal to 5
 95 percent confidence interval:
- 4.958310 5.673511
+ 4.698957 5.433029
 sample estimates:
 mean of x 
- 5.315911 </code></pre>
+ 5.065993 </code></pre>
 </div>
 </div></div>
 </section>
@@ -422,25 +422,25 @@ mean of x
     Welch Two Sample t-test
 
 data:  x and y
-t = -3.5004, df = 55.338, p-value = 0.9995
+t = -3.991, df = 57.994, p-value = 0.9999
 alternative hypothesis: true difference in means is greater than 0
 95 percent confidence interval:
- -1.299179       Inf
+ -1.49449      Inf
 sample estimates:
 mean of x mean of y 
- 5.118276  5.997347 
+ 4.768853  5.822176 
 
 
     Welch Two Sample t-test
 
 data:  x and y
-t = -3.5004, df = 55.338, p-value = 0.0004628
+t = -3.991, df = 57.994, p-value = 9.362e-05
 alternative hypothesis: true difference in means is less than 0
 95 percent confidence interval:
-       -Inf -0.4589641
+       -Inf -0.6121567
 sample estimates:
 mean of x mean of y 
- 5.118276  5.997347 </code></pre>
+ 4.768853  5.822176 </code></pre>
 </div>
 </div></div>
 </section>
@@ -459,13 +459,13 @@ mean of x mean of y
     Paired t-test
 
 data:  x and y
-t = -5.9571, df = 29, p-value = 1.792e-06
+t = -4.9069, df = 29, p-value = 3.285e-05
 alternative hypothesis: true mean difference is not equal to 0
 95 percent confidence interval:
- -1.529854 -0.747853
+ -1.9603583 -0.8069379
 sample estimates:
 mean difference 
-      -1.138853 </code></pre>
+      -1.383648 </code></pre>
 </div>
 </div></div>
 </section>
@@ -486,25 +486,25 @@ mean difference
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>List of 10
- $ statistic  : Named num 0.31
+ $ statistic  : Named num -3.99
   ..- attr(*, "names")= chr "t"
- $ parameter  : Named num 57.6
+ $ parameter  : Named num 55.3
   ..- attr(*, "names")= chr "df"
- $ p.value    : num 0.758
- $ conf.int   : num [1:2] -0.483 0.66
+ $ p.value    : num 0.000196
+ $ conf.int   : num [1:2] -1.323 -0.439
   ..- attr(*, "conf.level")= num 0.95
- $ estimate   : Named num [1:2] 5.57 5.48
+ $ estimate   : Named num [1:2] 4.96 5.84
   ..- attr(*, "names")= chr [1:2] "mean of x" "mean of y"
  $ null.value : Named num 0
   ..- attr(*, "names")= chr "difference in means"
- $ stderr     : num 0.285
+ $ stderr     : num 0.221
  $ alternative: chr "two.sided"
  $ method     : chr "Welch Two Sample t-test"
  $ data.name  : chr "x and y"
  - attr(*, "class")= chr "htest"
-[1] 0.7578574
-[1] 0.6596127
-[1] 0.7578574</code></pre>
+[1] 0.0001958997
+[1] -0.438548
+[1] 0.0001958997</code></pre>
 </div>
 </div></div>
 </section>
@@ -526,8 +526,8 @@ mean difference
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "control" "tratado"
-[1] 0.9999999
-[1] 6.965592e-08</code></pre>
+[1] 0.9999994
+[1] 5.957558e-07</code></pre>
 </div>
 </div></div>
 <div class="callout callout-warning callout-style-simple">
@@ -666,7 +666,7 @@ mean difference
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 8.686856e-10</code></pre>
+<pre><code>[1] 3.135849e-11</code></pre>
 </div>
 </div></div>
 <div class="callout callout-note callout-style-simple">
@@ -698,19 +698,19 @@ mean difference
     Shapiro-Wilk normality test
 
 data:  diferencias
-W = 0.96831, p-value = 0.4941
+W = 0.95724, p-value = 0.2629
 
 
     Paired t-test
 
 data:  despues and antes
-t = 37.519, df = 29, p-value &lt; 2.2e-16
+t = 34.605, df = 29, p-value &lt; 2.2e-16
 alternative hypothesis: true mean difference is not equal to 0
 95 percent confidence interval:
- 19.29892 21.52429
+ 19.16682 21.57471
 sample estimates:
 mean difference 
-        20.4116 </code></pre>
+       20.37076 </code></pre>
 </div>
 </div></div>
 </section>
@@ -740,7 +740,7 @@ alternative hypothesis: true location is not equal to 0
     Kruskal-Wallis rank sum test
 
 data:  medida by grupo
-Kruskal-Wallis chi-squared = 15.657, df = 2, p-value = 0.0003983</code></pre>
+Kruskal-Wallis chi-squared = 12.397, df = 2, p-value = 0.002032</code></pre>
 </div>
 </div></div>
 </section>
@@ -760,7 +760,7 @@ Kruskal-Wallis chi-squared = 15.657, df = 2, p-value = 0.0003983</code></pre>
     Wilcoxon signed rank exact test
 
 data:  x and y
-V = 53, p-value = 1
+V = 79, p-value = 0.9995
 alternative hypothesis: true location shift is greater than 0</code></pre>
 </div>
 </div></div>
@@ -797,10 +797,10 @@ alternative hypothesis: true location shift is greater than 0</code></pre>
 
 Terms:
                   grupos Residuals
-Sum of Squares  109.0953  106.6718
+Sum of Squares  109.3860  100.4704
 Deg. of Freedom        2        27
 
-Residual standard error: 1.987664
+Residual standard error: 1.929022
 Estimated effects may be unbalanced</code></pre>
 </div>
 </div></div>
@@ -825,9 +825,9 @@ Estimated effects may be unbalanced</code></pre>
 <span id="cb28-3"><a></a><span class="fu">summary</span>(aov.test)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
-grupos       2  109.1   54.55   13.81 7.41e-05 ***
-Residuals   27  106.7    3.95                     
+<pre><code>            Df Sum Sq Mean Sq F value  Pr(&gt;F)    
+grupos       2  109.4   54.69    14.7 4.8e-05 ***
+Residuals   27  100.5    3.72                    
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -859,10 +859,10 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 Fit: aov(formula = medidas ~ grupos, data = data)
 
 $grupos
-                  diff        lwr        upr     p adj
-second-first -4.671085 -6.8750652 -2.4671053 0.0000446
-third-first  -2.331192 -4.5351716 -0.1272117 0.0365715
-third-second  2.339894  0.1359136  4.5438736 0.0357847</code></pre>
+                  diff       lwr        upr     p adj
+second-first -4.641453 -6.780409 -2.5024962 0.0000319
+third-first  -2.821308 -4.960265 -0.6823517 0.0079838
+third-second  1.820144 -0.318812  3.9591009 0.1066546</code></pre>
 </div>
 </div></div>
 <div class="callout callout-warning callout-style-simple">
@@ -897,19 +897,19 @@ third-second  2.339894  0.1359136  4.5438736 0.0357847</code></pre>
 <span id="cb32-6"><a></a><span class="fu">cor.test</span>(x, y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -0.6706651
-[1] -0.6384615
+<pre><code>[1] -0.5035758
+[1] -0.5146341
 
     Pearson's product-moment correlation
 
 data:  x and y
-t = -5.5736, df = 38, p-value = 2.189e-06
+t = -3.5931, df = 38, p-value = 0.0009248
 alternative hypothesis: true correlation is not equal to 0
 95 percent confidence interval:
- -0.8124406 -0.4540060
+ -0.7045616 -0.2278013
 sample estimates:
        cor 
--0.6706651 </code></pre>
+-0.5035758 </code></pre>
 </div>
 </div></div>
 <div class="callout callout-warning callout-style-simple">
