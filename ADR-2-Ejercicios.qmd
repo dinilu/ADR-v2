@@ -17,6 +17,8 @@ knitr::opts_chunk$set(echo = TRUE,
 ::: {.callout-note collapse=false}
 Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por **entrega completa y razonada**, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado `Ejercicios_t2.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
 
+Cada parte indica un tiempo orientativo para hacerla en clase. Los ejercicios marcados como *(Ampliación)* son para quien termine antes o quiera practicar más en casa: la entrega está completa sin ellos.
+
 Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA).
 
 ```{r}
@@ -37,6 +39,8 @@ seq(1, 40, by = -2)
 
 # Parte 1: Paquetes {#parte-1}
 
+*Tiempo orientativo en clase: 5 minutos.*
+
 **1. Instala el paquete `palmerpenguins` desde la consola de RStudio (no desde el script) y cárgalo en tu script con `library()`. A continuación, escribe `penguins` en tu script y ejecútalo. ¿Qué contiene ese objeto? ¿Cuántas filas y columnas tiene?**
 
 ::: {.callout-tip collapse="true"}
@@ -49,6 +53,8 @@ seq(1, 40, by = -2)
 
 
 # Parte 2: Gráficos básicos {#parte-2}
+
+*Tiempo orientativo en clase: 10 minutos.*
 
 **1. Dibuja un histograma del vector `a` que creaste en los Ejercicios de la Clase anterior.**
 
@@ -69,6 +75,8 @@ La función `abline (a, b)` dibuja una línea en la gráfica ya existente con la
 :::
 
 # Parte 3: Personalizar y añadir elementos a un gráfico {#parte-3}
+
+*Tiempo orientativo en clase: 15 minutos.*
 
 **1. Crea dos variables correlacionadas `x` e `y`, usando `x <- rnorm (200)` e `y <- x + rnorm (200)` y dibuja `x` vs. `y` y juega con los parámetros de trazado.** 
 
@@ -111,6 +119,8 @@ par(op)                     # vuelve a la configuración anterior
 
 
 # Parte 4: Guardar gráficos {#parte-4}
+
+*Tiempo orientativo en clase: 5 minutos.*
 
 **1. Guarda el gráfico resultante del ejercicio 3 de la parte 3 en un archivo de tipo `.png` dentro de una carpeta `figuras/` de tu proyecto.**
 

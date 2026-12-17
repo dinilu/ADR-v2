@@ -17,6 +17,8 @@ knitr::opts_chunk$set(echo = TRUE,
 ::: {.callout-note collapse=false}
 Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por **entrega completa y razonada**, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado `Ejercicios_t3.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
 
+Cada parte indica un tiempo orientativo para hacerla en clase. Los ejercicios marcados como *(Ampliación)* son para quien termine antes o quiera practicar más en casa: la entrega está completa sin ellos.
+
 Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA).
 
 ```{r}
@@ -37,19 +39,21 @@ seq(1, 40, by = -2)
 
 # Parte 1: Estadística descriptiva {#parte-1}
 
+*Tiempo orientativo en clase: 10 minutos.*
+
 
 **1. Carga en R, el fichero de datos `Mammal data.csv`. En ese fichero tenemos un tabla con las coordenadas geográficas de ciertos puntos (Longitud y Latitud), los datos de riqueza de especies de mamíferos que hay en cada uno de esos puntos, así como los valores de 19 variables bioclimáticas (bio_1 a bio_19) y la elevación media y su desviación estandar.**
 
 a. Dibuja las coordenadas geográficas de la tabla de riqueza de mamíferos.
 b. Cambia el tipo de puntos del gráfico para representar cuadrados, en lugar de círculos.
 c. Modifica el comando para que cada cuadrado se represente de un tamaño diferente, en función del número de especies de mamíferos que viven en cada localidad. Cuadrados más pequeños en los sitios con menos especies y cuadrados más grandes en los sitios con más especies.
-d. Guarda el gráfico anterior como un fichero .pdf.
+d. *(Ampliación)* Guarda el gráfico anterior como un fichero .pdf.
 
 
 **2. Calcula el valor medio, mínimo y máximo de la variable "bio_1"**
 
 
-**3. Usa la función `apply()` combinada con las funciones `min`, `max` y `mean` para calcular los valores mínimos, maximos y medios de las 19 variables bioclimáticas (bio_1 a bio_19).**
+**3. *(Ampliación)* Usa la función `apply()` combinada con las funciones `min`, `max` y `mean` para calcular los valores mínimos, maximos y medios de las 19 variables bioclimáticas (bio_1 a bio_19).**
 
 
 **4. Ciertas funciones pueden operar sobre distintos tipos de objetos. Por ejemplo, `summary` si se usa sobre un vector te devuelve los valores correspondientes al mínimo, primer cuartil, mediana (segundo cuartil), media, tercer cuartil y valor máximo.**
@@ -61,6 +65,8 @@ b. Prueba a ejecutar la función `summary()` directamente sobre el `data.frame` 
 
 
 # Parte 2: t de Student {#parte-2}
+
+*Tiempo orientativo en clase: 20 minutos.*
 
 
 **1. Carga el fichero de datos `mouse_weight.xlsx`. Esta tabla de datos tiene los pesos de ratones antes (`before`) y después (`after`) de aplicarles un tratamiento farmacológico. Cada fila es un mismo ratón pesado dos veces.**
@@ -79,24 +85,29 @@ Con dos vectores, `t.test(x, y, alternative = "greater")` comprueba si la media 
 > Proporciona un texto explicativo con tu interpretación de los resultados, siguiendo la [plantilla de interpretación](normas.qmd#plantilla): resultado, sentido y magnitud de la diferencia y conclusión.
 
 
-**2. Repite el ejercicio 1 pero en esta ocasión utiliza el conjunto de datos `mouse_weight2.xlsx`. Esta tabla tiene resultados similares pero utilizando un segundo fármaco.**
+**2. Repite los apartados c y d del ejercicio 1 (test pareado y medias) con el conjunto de datos `mouse_weight2.xlsx`. Esta tabla tiene resultados similares pero utilizando un segundo fármaco.**
 
 > No olvides realizar todos los pasos y proporcionar el texto explicando las distintas decisiones que tomas, así como la interpretación de los resultados.
 
 
 # Parte 3: ¿Test paramétrico o no paramétrico? {#parte-3}
 
+*Tiempo orientativo en clase: 10 minutos.*
+
 
 **1. Volvamos a los ratones. Antes de fiarnos del t de Student hay que comprobar el supuesto de normalidad. En un test pareado, lo que debe ser normal son las diferencias entre las dos medidas de cada ratón, no cada variable por separado.**
 
-a. Con `mouse_weight.xlsx`, crea un vector `diferencias <- after - before` y usa `shapiro.test()` para comprobar si sigue una distribución normal. Dibuja también su histograma.
-b. Haz lo mismo con `mouse_weight2.xlsx`. Después, aplica `shapiro.test()` a `before` y a `after` por separado. ¿Llegas a la misma conclusión que con las diferencias?
-c. Repite el test pareado del ejercicio 1 con `wilcox.test()` en lugar de `t.test()`, en los dos ficheros. ¿Cambia la conclusión?
+a. Con `mouse_weight2.xlsx`, crea un vector `diferencias <- after - before` y usa `shapiro.test()` para comprobar si sigue una distribución normal. Dibuja también su histograma.
+b. Aplica ahora `shapiro.test()` a `before` y a `after` por separado. ¿Llegas a la misma conclusión que con las diferencias?
+c. Repite el test pareado del ejercicio 2 de la parte 2 con `wilcox.test()` en lugar de `t.test()`. ¿Cambia la conclusión?
+d. *(Ampliación)* Repite los apartados a y c con `mouse_weight.xlsx`.
 
-> ¿Qué test elegirías finalmente para cada fichero? Justifica tu decisión en un comentario.
+> ¿Qué test elegirías finalmente? Justifica tu decisión en un comentario.
 
 
 # Parte 4: ANOVA y correlación {#parte-4}
+
+*Tiempo orientativo en clase: 20 minutos.*
 
 
 **1. En R hay paquetes que proporcionan conjuntos de datos ya disponibles. Si no lo hiciste en el tema 2, instala el paquete `palmerpenguins` desde la consola (no desde el script) con `install.packages("palmerpenguins")`. En tu script solo tienes que cargarlo:**
@@ -106,18 +117,20 @@ library(palmerpenguins)
 penguins <- penguins
 ```
 
-a. Usa la función `aov()` para ajustar una ANOVA y comprobar si la media de las cuatro variables (v.gr. `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm` y `body_mass_g`) es significativamente diferente en las tres especies de pingüinos (v.gr. `Adelie`, `Chinstrap` y `Gentoo`).
+a. Usa la función `aov()` para ajustar una ANOVA y comprobar si la media de `bill_length_mm` y de `body_mass_g` es significativamente diferente en las tres especies de pingüinos (v.gr. `Adelie`, `Chinstrap` y `Gentoo`).
 b. Usa la función `summary()` para analizar los resultados del análisis de varianza y decidir si las medias son diferentes entre los tres grupos. Anota el valor de F, sus grados de libertad y la p.
 c. A continuación, usa la función `TukeyHSD()` para realizar un análisis post-hoc de Tukey sobre las diferencias por parejas de especies. 
 
 > ¿Qué especies presentan diferencias significativas en cada variable? ¿Qué especies no? ¿Qué especie tiene los valores más altos de cada variable?
 
+d. *(Ampliación)* Repite el análisis con `bill_depth_mm` y `flipper_length_mm`.
+
 
 **2. Usando el conjunto de datos de los pingüinos:**
 
 a. Usa la función `cor()` para medir la correlación entre las cuatro variables (v.gr. `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm` y `body_mass_g`).
-b. Dibuja un gráfico de dispersión (puntos) de cada pareja de variables.
-c. En cada gráfico, añade texto indicando el coeficiente de correlación entre las dos variables.
+b. Dibuja un gráfico de dispersión (puntos) de la pareja de variables con la correlación más alta y añade un texto con el coeficiente de correlación.
+c. *(Ampliación)* Haz lo mismo con el resto de parejas de variables.
 
 ::: {.callout-tip collapse="true"}
 ## Pista

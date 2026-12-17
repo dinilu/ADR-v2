@@ -17,6 +17,8 @@ knitr::opts_chunk$set(echo = TRUE,
 ::: {.callout-note collapse=false}
 Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por **entrega completa y razonada**, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado `Ejercicios_t1.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
 
+Cada parte indica un tiempo orientativo para hacerla en clase. Los ejercicios marcados como *(Ampliación)* son para quien termine antes o quiera practicar más en casa: la entrega está completa sin ellos.
+
 Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA).
 
 ```{r}
@@ -35,6 +37,8 @@ seq(1, 40, by = -2)
 :::
 
 # Parte 1: Trabajando con vectores {#parte-1}
+
+*Tiempo orientativo en clase: 20 minutos.*
 
 **1. Como muchas funciones en R, `seq()` es flexible y puede trabajar de formas muy diferentes. Merece la pena entender cómo y porqué funciona de la forma en la que lo hace. Prueba los siguientes comandos y explica debajo de cada uno de ellos cual es el resultado y porqué crees que devuelve dicho resultado:**
 
@@ -60,7 +64,7 @@ seq(to = 8, by = 1, from = 4)
 
 > Contesta a la siguiente pregunta ¿Se interpretan y devuelven el mismo resultado todos estos comandos?
 
-**3. Si se está interesado en generar una secuencia entera, a menudo es más rápido usar un operador (un símbolo reservado para una tarea especial). Aquí, podríamos generar la secuencia anterior usando el operador `:`.**
+**3. *(Ampliación)* Si se está interesado en generar una secuencia entera, a menudo es más rápido usar un operador (un símbolo reservado para una tarea especial). Aquí, podríamos generar la secuencia anterior usando el operador `:`.**
 
 ```{r}
 4:8
@@ -88,7 +92,7 @@ Aquí deberás usar primero la función `seq()` para generar las secuencias que 
 Aquí tendrás que combinar el uso de varias funciones. Por un lado los operadores condicionales (`<`, `<=`, `>`, `>=`, `==`, `!=`...) permiten realizar una comprobación sobre todos los valores de un vector. El resultado es un vector de valores lógicos (`TRUE` o `FALSE`) dependiendo de si cada elemento cumple la condición, o no. Posteriormente, podrás usar la función `which()`, que al pasarle un vector de valores lógicos, nos dice que posiciones de dicho vector son `TRUE`. Esto nos permite generar un índice, al que solemos llamar `i`, con las posiciones de los valores que nos interesan. Una vez que tengas ese índice, sólo necesitas usarlo dentro de un corchete (`[]`) para extraer los valores de las posiciones de interés.
 :::
 
-**7. Consulta la ayuda de la función `data.frame()` y explica que crees que hace la función, cuáles son los argumentos que acepta, en que orden debo especificarlos si no los nombro, y cuál es el valor por defecto de esos argumentos. Finalmente, genera un código de ejemplo donde uses la función correctamente.**
+**7. *(Ampliación)* Consulta la ayuda de la función `data.frame()` y explica que crees que hace la función, cuáles son los argumentos que acepta, en que orden debo especificarlos si no los nombro, y cuál es el valor por defecto de esos argumentos. Finalmente, genera un código de ejemplo donde uses la función correctamente.**
 
 ::: {.callout-tip collapse="true"}
 ## Pista
@@ -98,6 +102,8 @@ Consulta la página de ayuda por completo... hasta el final.
 
 
 # Parte 2: Trabajando con matrices y data.frames {#parte-2}
+
+*Tiempo orientativo en clase: 15 minutos.*
 
 **1. Crea una matriz llamada "A" que tenga 12 filas y 8 columnas, donde cada elemento en la matriz sea un número diferente generado aleatoriamente de una distribución normal con una media de 3 y una desviación estándar de 2. Establece una nueva variable "b" que sea igual al elemento en la quinta fila y la sexta columna de "A".**
 
@@ -120,6 +126,8 @@ Aquí deberás usar la función `data.frame()`. Esta función acepta como argume
 
 
 # Parte 3: Usando ficheros de datos {#parte-3}
+
+*Tiempo orientativo en clase: 25 minutos.*
 
 **1. Lee en R un fichero de datos de ejemplo ("Abundance.csv", dentro de la carpeta `Tema 1` de los datos) que incluye información sobre la abundancia de varias especies en diferentes sitios y llama al *data frame* resultante "abundancia". Usa `head()`, `names()` y `str()` para explorar la estructura del *data frame* "abundancia". Contesta las siguientes preguntas ¿Cuáles son los nombres de las especies muestreadas? ¿Cuantos sitios se han muestreado?**
 
@@ -144,7 +152,7 @@ La función `apply(X, MARGIN, FUN)` realiza alguna función (`FUN`) en cada fila
 :::
 
 
-**3. Usa la función `apply()` para calcular la abundancia promedio en cada sitio.**
+**3. *(Ampliación)* Usa la función `apply()` para calcular la abundancia promedio en cada sitio.**
 
 
 **4. Usa la función `which()` para determinar qué sitios tienen al menos 10 individuos de *Lupinus bicolor*. Usa la función `which()` para determinar qué especies tienen una abundancia de al menos 5 en el *Site5*.**
@@ -168,7 +176,7 @@ La función `ifelse(test, yes, no)` comprueba una condición (`test`) y si se cu
 **6. Usando la matriz "presencia" que creaste y la función `apply()`, calcula la riqueza de especies (i.e. el número de especies) de cada sitio.**
 
 
-**7. Usando la matriz "presencia" que creaste y la función `apply()`, calcula la prevalencia de cada especie (i.e. el número de veces que ocurre con respecto al número total de sitios).**
+**7. *(Ampliación)* Usando la matriz "presencia" que creaste y la función `apply()`, calcula la prevalencia de cada especie (i.e. el número de veces que ocurre con respecto al número total de sitios).**
 
 
 **8. Escribe la matriz "presencia" que creaste en un archivo "Presence.csv".**

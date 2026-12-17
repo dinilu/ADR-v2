@@ -130,3 +130,6 @@ mean(sin_acer$Temp_july)
 
 Con una fórmula (`variable ~ grupo`), `alternative = "greater"` compara el **primer nivel** del grupo con el segundo: averigua cuál es el primero. Mira también qué devuelve `mean()` cuando hay `NA` y cómo se escribe una p muy pequeña... si es que lo es.
 :::
+
+
+> **Antes de la clase 4**: instala el paquete *tidyverse* desde la consola con `install.packages("tidyverse")`. Tarda varios minutos y en clase no hay tiempo para hacerlo.

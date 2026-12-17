@@ -226,8 +226,10 @@ x
 ```
 
 
-## Muchas funciones aceptan varios objetos
+## Muchas funciones aceptan varios objetos, separados por comas
 
+:::: {.columns}
+::: {.column width="55%"}
 ```{dot}
 digraph {
 
@@ -240,19 +242,21 @@ digraph {
   rankdir="LR";
 }
 ```
-
-
-## Se pasan varios objetos a las funciones separados por comas
-
+:::
+::: {.column width="45%"}
 ```{r}
 #| echo: true
 
 sum(15, 16, 17, 24, 10)
 ```
+:::
+::::
 
 
-## Algunos objetos no son datos, si no opciones que modifican el comportamiento de las funciones
+## Algunos objetos son opciones que modifican el comportamiento de la función {.smaller}
 
+:::: {.columns}
+::: {.column width="50%"}
 ```{dot}
 digraph {
 
@@ -267,14 +271,8 @@ digraph {
   rankdir="LR";
 }
 ```
-
-:::{callout-note}
-Las opciones en realidad también son objetos. El número de objetos que requiere una función se conocen como argumentos
 :::
-
-
-## Las opciones también se separan por comas
-
+::: {.column width="50%"}
 ```{r}
 #| echo: true 
 
@@ -283,6 +281,12 @@ mean(several_data)
 
 mean(several_data, na.rm = TRUE)
 ```
+:::
+::::
+
+::: {.callout-note}
+Las opciones también se separan por comas. Los objetos y opciones que acepta una función se llaman argumentos.
+:::
 
 
 ## ¿Cómo se cuales son los argumentos de una función?
@@ -310,38 +314,20 @@ help(mean)
 
 ## Vectores numéricos
 
-Se pueden crear secuencias de números de forma sencilla
-
 ```{r}
 #| echo: true
+#| output-location: column
+#| results: hold
 
+# Secuencias de números consecutivos
 a <- 1:4
 a
-```
 
-
-## Vectores numéricos
-
-Se pueden crear secuencias con la función `seq()`
-
-```{r}
-#| echo: true
-
+# Secuencias con seq(), muy flexible
 a <- seq(1, 10)
 a
-```
 
-:::{.callout-note}
-Como veremos más adelante. Esta función es muy flexible y permite crear secuencias más complejas.
-:::
-
-## Vectores numéricos
-
-Se pueden crear secuencias de números no consecutivos con la función `c()`
-
-```{r}
-#| echo: true
-
+# Números cualesquiera con c()
 a <- c(4, 2, 5, 10)
 a
 ```
@@ -362,25 +348,14 @@ kingdom <- factor(c("Plant", "Plant", "Animal"))
 
 Operadores condicionales: `<` `>` `<=` `>=` `==` `!=` `%in%`
 
-
 ```{r}
 #| echo: true
+#| output-location: column
+#| results: hold
 
 3 < 5
-
-3 > 5
-
 x <- 5
-x == 5
-
 x != 5
-```
-
-
-## Vectores lógicos
-
-```{r}
-#| echo: true
 
 x <- 1:10
 x < 5
@@ -417,7 +392,7 @@ a[seq(2, 4)]
 # Vamos a probar cosas
 
 * Ejercicios de clase: [Parte 1. Trabajando con vectores](ADR-1-Ejercicios.qmd#parte-1){target="_blank"}
-* Tiempo: 15 minutos
+* Tiempo: 20 minutos
 
 
 # Matrices y *data frames*
@@ -590,18 +565,6 @@ write.csv(myData, "updated data.csv")
 ```
 
 
-## ¿Mucho más conveniente usar ficheros excel?
-
-```{r}
-#| echo: true
-#| eval: false
-
-install.packages("openxlsx")
-library(openxlsx)
-data <- read.xlsx("data", sheet = 1)
-```
-
-
 ## Scripts
 
 * Archivos de texto
@@ -620,7 +583,7 @@ data <- read.xlsx("data", sheet = 1)
 ## Seguimos practicando
 
 * Ejercicios de clase: [Parte 3. Usando ficheros de datos](ADR-1-Ejercicios.qmd#parte-3){target="_blank"}
-* Tiempo: 20 minutos
+* Tiempo: 25 minutos
 
 ## Ejercicios de casa (Homeworks)	
 

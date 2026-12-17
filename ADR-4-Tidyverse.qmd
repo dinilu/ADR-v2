@@ -68,15 +68,8 @@ tibble(
   x = 1:3, 
   y = c("a", "b", "c")
 )
-```
 
-## De *data frames* a *tibbles*
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
+# De data frame a tibble
 x <- data.frame(
   x = 1:3, 
   y = c("a", "b", "c")
@@ -191,23 +184,12 @@ str_which(fruit,
 #| output-location: column
 #| results: hold
 
+# Solo la primera "p" de cada palabra
 str_replace(fruit, 
             "p", 
             "-")
-```
 
-:::{.callout-warning appearance="simple"}
-Fijaros que sólo cambia la primera letra `p` que se encuentra en cada palabra.
-:::
-
-
-## Pero puedo decirle que los cambie todos
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
+# Todas las "p"
 str_replace_all(fruit, 
                 "p", 
                 "-")
@@ -230,7 +212,7 @@ str_replace(fruit,
 ```
 
 
-## A veces queremos cambiar el texto a minúsculas.
+## Cambiar el texto a minúsculas o mayúsculas
 
 ```{r}
 #| echo: true
@@ -240,16 +222,6 @@ str_replace(fruit,
 head(sentences)
 
 str_to_lower(sentences)
-```
-
-
-## O a mayúsculas
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
 str_to_upper(sentences)
 ```
 
@@ -277,19 +249,9 @@ Las tuberías permiten generar menos objetos temporales
 mtcars |> summary()
 ```
 
-
-## Otro tipo de tuberías
-
-También se puede usar el símbolo `%>%` para definir las tuberías. Aunque funciona 
-un poco diferente
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-mtcars %>% summary()
-```
+::: {.callout-note appearance="simple"}
+En código antiguo (y en mucho código generado por IA) verás `%>%`, que funciona casi igual: `mtcars %>% summary()`
+:::
 
 
 ## La función `summarize` ayuda a resumir datos
@@ -408,16 +370,8 @@ mtcars |> rename(
 a <- rownames_to_column(mtcars, 
                    var = "C")
 a
-```
 
-
-## O al revés...
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
+# Y al revés
 column_to_rownames(a, 
                    var = "C")
 ```
@@ -484,21 +438,6 @@ ggplot(mpg,
            y = hwy,
            colour = class)) + 
   geom_point()
-```
-
-
-## Ahora con datos de líneas
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-ggplot(mpg, 
-       aes(x = displ, 
-           y = hwy, 
-           colour = class)) + 
-  geom_line()
 ```
 
 
