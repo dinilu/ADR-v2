@@ -24,10 +24,10 @@ editor: source
 * Tema 2: Paquetes, gráficos y estadística descriptiva
   + Instalar y usar paquetes (CRAN y GitHub)
   + Gráficos con R base: personalizar, añadir elementos y guardar
-  + Estadística descriptiva
+  + Estadística descriptiva y correlación
 * Tema 3: Contraste de hipótesis
   + ¿Qué es un contraste? Hipótesis nula y valor p
-  + t de Student, ANOVA y correlación
+  + t de Student y ANOVA
   + Paramétricos vs no paramétricos
 * Tema 4: Tidyverse
   + Datos ordenados (`tidyr`) y texto (`stringr`)
@@ -89,14 +89,14 @@ openxlsx::read.xlsx()
 
 ## Ejemplo: leer ficheros Excel
 
-El paquete `openxlsx` permite leer y escribir ficheros `.xlsx` (lo usaremos en el tema 3)
+El paquete `openxlsx` permite leer y escribir ficheros `.xlsx` (lo usaremos en el tema 3 con los datos de los ratones)
 
 ```{r}
 #| echo: true
 #| eval: false
 
 library(openxlsx)
-ratones <- read.xlsx("data/Tema 3/mouse_weight.xlsx", sheet = 1)
+datos <- read.xlsx("data/mis_datos.xlsx", sheet = 1)
 ```
 
 
@@ -222,7 +222,7 @@ boxplot(size ~ group, dat)
 ## Vamos a practicar
 
 * Ejercicios de clase: [Parte 2. Gráficos básicos](ADR-2-Ejercicios.qmd#parte-2){target="_blank"}
-* Tiempo: 15 minutos
+* Tiempo: 10 minutos
 
 
 ## Puedo pasarle múltiples valores y opciones
@@ -406,7 +406,7 @@ w <- 0.5 * x + rnorm(50)
 
 plot(x, y, pch = 19, col = "grey40")
 points(x, w, pch = 19, col = "red")
-# cor() calcula la correlación (tema 3)
+# cor() calcula la correlación (al final del tema)
 text(-1.5, 2, labels = paste("r =",
      round(cor(x, y), 2)))
 legend("bottomright",
@@ -419,7 +419,7 @@ legend("bottomright",
 ## Vamos a practicar
 
 * Ejercicios de clase: [Parte 3. Personalizar y añadir elementos](ADR-2-Ejercicios.qmd#parte-3){target="_blank"}
-* Tiempo: 15 minutos
+* Tiempo: 20 minutos
 
 
 ## Guardando gráficos en el disco duro
@@ -536,10 +536,33 @@ tapply(peso, grupo, median)
 ```
 
 
+## Correlación entre dos variables {.smaller}
+
+`cor()` mide la fuerza y el sentido de la relación entre dos variables numéricas, de -1 a 1
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+x <- rnorm(40)
+y <- -0.5 * x + rnorm(40)
+
+cor(x, y)                       # Pearson
+cor(x, y, method = "spearman")  # no paramétrica
+
+plot(x, y)
+```
+
+::: {.callout-warning appearance="simple"}
+Un r negativo indica una relación **negativa**, no la ausencia de relación. Valores cercanos a 0 indican relación débil. En el tema 3 veremos `cor.test()` para saber si es significativa. Con `NA`, usa `cor(x, y, use = "complete.obs")`.
+:::
+
+
 ## Vamos a practicar
 
-* Ejercicios de clase: [Parte 5. Estadística descriptiva](ADR-2-Ejercicios.qmd#parte-5){target="_blank"}
-* Tiempo: 10 minutos
+* Ejercicios de clase: [Parte 5. Estadística descriptiva y correlación](ADR-2-Ejercicios.qmd#parte-5){target="_blank"}
+* Tiempo: 15 minutos
 
 
 

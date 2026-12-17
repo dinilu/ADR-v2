@@ -24,10 +24,10 @@ editor: source
 * Tema 2: Paquetes, gráficos y estadística descriptiva
   + Instalar y usar paquetes (CRAN y GitHub)
   + Gráficos con R base: personalizar, añadir elementos y guardar
-  + Estadística descriptiva
+  + Estadística descriptiva y correlación
 * Tema 3: Contraste de hipótesis
   + ¿Qué es un contraste? Hipótesis nula y valor p
-  + t de Student, ANOVA y correlación
+  + t de Student y ANOVA
   + Paramétricos vs no paramétricos
 * Tema 4: Tidyverse
   + Datos ordenados (`tidyr`) y texto (`stringr`)
@@ -447,28 +447,6 @@ Fíjate en `diff` (diferencia de medias entre cada pareja de grupos) y en `p adj
 * Los comportamientos predeterminados pueden cambiar (con, por ejemplo, el tamaño de la muestra)
 
 
-## Correlación entre dos variables {.smaller}
-
-`cor()` mide la fuerza y el sentido de la relación (de -1 a 1); `cor.test()` comprueba si es significativa
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-x <- rnorm(40)
-y <- -0.5 * x + rnorm(40)
-
-cor(x, y)                       # Pearson
-cor(x, y, method = "spearman")  # no paramétrica
-cor.test(x, y)
-```
-
-::: {.callout-warning appearance="simple"}
-Un r negativo indica una relación **negativa**, no la ausencia de relación. Con `NA`, usa `cor(x, y, use = "complete.obs")`.
-:::
-
-
 ## ¿Cómo se informa de un resultado? {.smaller}
 
 * **ANOVA**: el estadístico F, sus grados de libertad y la p, antes del Tukey
@@ -478,6 +456,7 @@ Un r negativo indica una relación **negativa**, no la ausencia de relación. Co
 * **Sentido y magnitud**: no basta con "hay diferencias"
   + Qué grupo tiene más, y cuánto (medias, medianas o diferencia)
   + El **intervalo de confianza** del 95 % de la diferencia: `test$conf.int`
+* **Correlación**: `cor.test(x, y)` da r, su intervalo de confianza y la p (con `method = "spearman"` si no es normal)
 
 
 ## Plantilla para interpretar un contraste

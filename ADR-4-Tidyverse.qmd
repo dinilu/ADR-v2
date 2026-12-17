@@ -24,10 +24,10 @@ editor: source
 * Tema 2: Paquetes, gráficos y estadística descriptiva
   + Instalar y usar paquetes (CRAN y GitHub)
   + Gráficos con R base: personalizar, añadir elementos y guardar
-  + Estadística descriptiva
+  + Estadística descriptiva y correlación
 * Tema 3: Contraste de hipótesis
   + ¿Qué es un contraste? Hipótesis nula y valor p
-  + t de Student, ANOVA y correlación
+  + t de Student y ANOVA
   + Paramétricos vs no paramétricos
 * Tema 4: Tidyverse
   + Datos ordenados (`tidyr`) y texto (`stringr`)
@@ -78,6 +78,10 @@ x <- data.frame(
 
 as_tibble(x)
 ```
+
+::: {.callout-tip appearance="simple"}
+`read_csv()` (con guion bajo, del paquete `readr`) lee un fichero directamente como *tibble*: `read_csv("data/Tema 1/Abundance.csv")`
+:::
 
 ## Los datos *tidy* son más fáciles de modificar
 

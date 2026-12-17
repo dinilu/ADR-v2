@@ -7,13 +7,13 @@ Supuestos: cerca de 1 minuto por diapositiva con código (algo más en el tema 3
 | Sesión | Feedback del homework anterior | Explicación | Práctica en clase | Presentar el homework | Total | Margen |
 |---|---|---|---|---|---|---|
 | 1. Introducción a R | (5 min de presentación del curso y RStudio) | 48 diapositivas, unos 48 min | 20 + 15 + 25 = 60 min | 5 min | 118 min | 2 min |
-| 2. Paquetes, gráficos y descriptiva | 10 min | 40 diapositivas, unos 42 min | 5 + 15 + 15 + 5 + 10 = 50 min | 5 min | 107 min | 13 min |
-| 3. Contraste de hipótesis | 10 min | 34 diapositivas, unos 48 min (12 de ellos para "¿Qué es un contraste?") | 20 + 10 + 15 = 45 min | 5 min | 108 min | 12 min |
+| 2. Paquetes, gráficos y descriptiva | 10 min | 41 diapositivas, unos 43 min | 5 + 10 + 20 + 5 + 15 = 55 min | 5 min | 113 min | 7 min |
+| 3. Contraste de hipótesis | 10 min | 33 diapositivas, unos 46 min (12 de ellos para "¿Qué es un contraste?") | 20 + 10 + 15 = 45 min | 5 min | 106 min | 14 min |
 | 4. Tidyverse | 10 min | 39 diapositivas, unos 38 min | 10 + 10 + 15 + 15 = 50 min | 10 min (incluye el homework final) | 108 min | 12 min |
 
 Para que la sesión 1 no pierda tiempo, la página de inicio pide crear antes de la clase el proyecto de RStudio y la carpeta `data/` con el Tema 1 descomprimido (R y RStudio ya se instalan con el videotutorial de Moodle).
 
-Reequilibrio tras la evaluación de la versión 2: la estadística descriptiva (3 diapositivas y la parte 5 de los ejercicios de T2) pasa a la sesión 2, y la sesión 3 empieza con 4 diapositivas sobre qué es un contraste (H0, valor p y α, simulación con `rnorm()` y "significativo no es importante"). La correlación de la parte 3 de los ejercicios de T3 pasa a ampliación.
+Reequilibrio tras la evaluación de la versión 2: la estadística descriptiva (3 diapositivas y la parte 5 de los ejercicios de T2) pasa a la sesión 2, y la sesión 3 empieza con 4 diapositivas sobre qué es un contraste (H0, valor p y α, simulación con `rnorm()` y "significativo no es importante"). La correlación se explica y practica en la sesión 2 (diapositiva y ejercicio 5.5 con Mammal data); en T3 queda como ampliación con `cor.test()`. Los datos de Mammal pasan a `Tema 2.zip`.
 
 ## Qué se ha condensado
 

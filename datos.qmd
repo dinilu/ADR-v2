@@ -14,6 +14,7 @@ Antes de analizar unos datos hay que saber qué significa cada columna y en qué
 Descarga los ficheros comprimidos y descomprímelos **dentro de la carpeta `data/` de tu proyecto de RStudio**. Cada fichero `.zip` contiene una carpeta con el nombre del tema, de modo que las rutas quedan así:
 
 - [Tema 1.zip](data/Tema 1.zip) → `data/Tema 1/Abundance.csv`, `data/Tema 1/Traits.csv`...
+- [Tema 2.zip](data/Tema 2.zip) → `data/Tema 2/Mammal data.csv`
 - [Tema 3.zip](data/Tema 3.zip) → `data/Tema 3/Maple data.csv`, `data/Tema 3/beetles.xlsx`...
 
 Así podrás leerlos con rutas relativas, por ejemplo `read.csv("data/Tema 1/Abundance.csv")`, sin usar `setwd()`.
@@ -70,7 +71,7 @@ Rasgos funcionales de 51 especies.
 
 Script con errores para el homework del tema 1. No es un fichero de datos.
 
-# Tema 3
+# Tema 2
 
 ## `Mammal data.csv`
 
@@ -83,6 +84,8 @@ Riqueza de especies de mamíferos y clima en 367 celdas de una malla mundial de 
 | `bio_1` ... `bio_19` | Variables bioclimáticas de WorldClim (ver tabla de abajo) | **Temperaturas en décimas de °C** (`bio_1 = 150` son 15,0 °C); precipitación en mm |
 | `Mean.Elevation` | Elevación media de la celda | m |
 | `SD.Elevation` | Desviación típica de la elevación en la celda | m |
+
+# Tema 3
 
 ## `Maple data.csv`
 

@@ -81,14 +81,6 @@ Aquí deberás usar primero la función `seq()` para generar las secuencias que 
 Aquí tendrás que combinar el uso de varias funciones. Por un lado los operadores condicionales (`<`, `<=`, `>`, `>=`, `==`, `!=`...) permiten realizar una comprobación sobre todos los valores de un vector. El resultado es un vector de valores lógicos (`TRUE` o `FALSE`) dependiendo de si cada elemento cumple la condición, o no. Posteriormente, podrás usar la función `which()`, que al pasarle un vector de valores lógicos, nos dice que posiciones de dicho vector son `TRUE`. Esto nos permite generar un índice, al que solemos llamar `i`, con las posiciones de los valores que nos interesan. Una vez que tengas ese índice, sólo necesitas usarlo dentro de un corchete (`[]`) para extraer los valores de las posiciones de interés.
 :::
 
-**7. *(Ampliación)* Consulta la ayuda de la función `data.frame()` y explica que crees que hace la función, cuáles son los argumentos que acepta, en que orden debo especificarlos si no los nombro, y cuál es el valor por defecto de esos argumentos. Finalmente, genera un código de ejemplo donde uses la función correctamente.**
-
-::: {.callout-tip collapse="true"}
-## Pista
-
-Consulta la página de ayuda por completo... hasta el final.
-:::
-
 
 # Parte 2: Trabajando con matrices y data.frames {#parte-2}
 

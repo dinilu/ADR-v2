@@ -55,7 +55,7 @@ En `pivot_longer()`, el argumento `cols` indica qué columnas se "apilan". Puede
 
 **1. Usa `separate()` para dividir la columna `Species` de `abundancia` en dos columnas nuevas, `Genus` (género) y `Epithet` (epíteto específico). Usa el argumento `remove = FALSE` para conservar también la columna original.**
 
-**2. Usa `count()` sobre la tabla anterior para saber cuántas especies hay de cada género. ¿Qué género tiene más especies?**
+**2. Usa `table()` sobre la columna `Genus` de la tabla anterior para saber cuántas especies hay de cada género. ¿Qué género tiene más especies? (En la parte 3 verás `count()`, que hace lo mismo al estilo de *tidyverse*).**
 
 **3. *(Ampliación)* Usa `str_which()` para saber en qué filas de `abundancia` hay especies del género *Bromus*, y `str_replace()` para cambiar el texto `"Site"` por `"Sitio_"` en la columna `Site` de `abundancia_larga`.**
 

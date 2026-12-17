@@ -26,10 +26,10 @@ editor: source
 * Tema 2: Paquetes, gráficos y estadística descriptiva
   + Instalar y usar paquetes (CRAN y GitHub)
   + Gráficos con R base: personalizar, añadir elementos y guardar
-  + Estadística descriptiva
+  + Estadística descriptiva y correlación
 * Tema 3: Contraste de hipótesis
   + ¿Qué es un contraste? Hipótesis nula y valor p
-  + t de Student, ANOVA y correlación
+  + t de Student y ANOVA
   + Paramétricos vs no paramétricos
 * Tema 4: Tidyverse
   + Datos ordenados (`tidyr`) y texto (`stringr`)
@@ -344,6 +344,9 @@ a
 # Números cualesquiera con c()
 a <- c(4, 2, 5, 10)
 a
+
+# Números aleatorios de una normal
+rnorm(3, mean = 5, sd = 2)
 ```
 
 

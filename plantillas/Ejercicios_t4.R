@@ -69,8 +69,9 @@
 
 
 # Ejercicio 2
-# Usa count() sobre la tabla anterior para saber cuántas especies hay de
-# cada género. ¿Qué género tiene más especies?
+# Usa table() sobre la columna Genus de la tabla anterior para saber cuántas
+# especies hay de cada género. ¿Qué género tiene más especies? (En la parte
+# 3 verás count(), que hace lo mismo al estilo de tidyverse).
 
 
 # Respuesta: 

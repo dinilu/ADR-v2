@@ -43,7 +43,7 @@ Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-ent
 
 # Parte 2: Gráficos básicos {#parte-2}
 
-*Tiempo orientativo en clase: 15 minutos.*
+*Tiempo orientativo en clase: 10 minutos.*
 
 **1. Dibuja un histograma del vector `a` que creaste en los Ejercicios de la Clase anterior.**
 
@@ -55,15 +55,7 @@ La función `hist (x)` dibuja un histograma de los valores almacenados en `x`. S
 
 **2. Cambia el color de las barras del histograma con la opción `col` y cambia el color de los bordes con la opción de `border`.**
 
-**3. Usa `abline()` para representar el valor de la media de la distribución como una línea vertical punteada.**
-
-::: {.callout-tip collapse="true"}
-## Pista
-
-La función `abline (a, b)` dibuja una línea en la gráfica ya existente con la pendiente especificada `b` e intercepto `a`. También puede dibujar líneas horizontales o verticales. Para ello, en lugar de especificar los argumentos `a` y `b`, deberás especificar un valor concreto usando `h = valor` o `v = valor`, dependiendo si quieres dibujar una línea horizontal o vertical.
-:::
-
-**4. Con los datos `penguins` de la parte 1, dibuja un diagrama de cajas (`boxplot()`) de la masa corporal (`body_mass_g`) de cada especie y un gráfico de barras (`barplot()`) con el número de pingüinos de cada especie. Pon nombres en castellano y con unidades a los ejes. ¿Qué especie es la más pesada? ¿Cuál tiene más individuos?**
+**3. Con los datos `penguins` de la parte 1, dibuja un diagrama de cajas (`boxplot()`) de la masa corporal (`body_mass_g`) de cada especie y un gráfico de barras (`barplot()`) con el número de pingüinos de cada especie. Pon nombres en castellano y con unidades a los ejes. ¿Qué especie es la más pesada? ¿Cuál tiene más individuos?**
 
 ::: {.callout-tip collapse="true"}
 ## Pista
@@ -73,9 +65,17 @@ La función `abline (a, b)` dibuja una línea en la gráfica ya existente con la
 
 # Parte 3: Personalizar y añadir elementos a un gráfico {#parte-3}
 
-*Tiempo orientativo en clase: 15 minutos.*
+*Tiempo orientativo en clase: 20 minutos.*
 
-**1. Crea dos variables correlacionadas `x` e `y`, usando `x <- rnorm (200)` e `y <- x + rnorm (200)` y dibuja `x` vs. `y` y juega con los parámetros de trazado.** 
+**1. Vuelve a dibujar el histograma del vector `a` de la parte 2 y usa `abline()` para representar el valor de la media de la distribución como una línea vertical punteada.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+La función `abline (a, b)` dibuja una línea en la gráfica ya existente con la pendiente especificada `b` e intercepto `a`. También puede dibujar líneas horizontales o verticales. Para ello, en lugar de especificar los argumentos `a` y `b`, deberás especificar un valor concreto usando `h = valor` o `v = valor`, dependiendo si quieres dibujar una línea horizontal o vertical.
+:::
+
+**2. Crea dos variables correlacionadas `x` e `y`, usando `x <- rnorm (200)` e `y <- x + rnorm (200)` y dibuja `x` vs. `y` y juega con los parámetros de trazado.** 
 
 ::: {.callout-tip collapse="true"}
 ## Pista
@@ -83,7 +83,7 @@ La función `abline (a, b)` dibuja una línea en la gráfica ya existente con la
 La función `plot (x, y,...)` dibuja los datos de `x` contra los datos de `y`. Es personalizable utilizando una amplia gama de opciones. Puedes consultar todas las opciones con `?plot`
 :::
 
-**2. Usa la función `abline()` para incluir una recta de regresión entre las dos variables.**
+**3. Usa la función `abline()` para incluir una recta de regresión entre las dos variables.**
 
 ::: {.callout-tip collapse="true"}
 ## Pista
@@ -91,7 +91,7 @@ La función `plot (x, y,...)` dibuja los datos de `x` contra los datos de `y`. E
 Recuerda, además, que la función `abline (a, b)` dibuja una línea en la gráfica ya existente con la pendiente especificada `b` e intercepto `a`. Para calcular el intercepto y la pendiente puedes usar la función `lm(y ~ x)`, que ajusta un modelo lineal de `y` (variable respuesta, a la izquierda de `~`) en función de `x`. Si guardas el modelo en un objeto (`modelo <- lm(y ~ x)`), `abline(modelo)` dibuja directamente la recta. ¡Ojo con el orden! `lm(x ~ y)` ajusta otra recta distinta.
 :::
 
-**3. Genera un nuevo conjunto de datos `w` correlacionado con `x`, usando `w <- 0.5 * x + rnorm(200)`. Añade este nuevo conjunto de datos al gráfico anterior pero cambiando el color para que se distingan bien los datos de `y` y `w`. Además, añade otra recta de regresión entre `w` y `x`.**
+**4. Genera un nuevo conjunto de datos `w` correlacionado con `x`, usando `w <- 0.5 * x + rnorm(200)`. Añade este nuevo conjunto de datos al gráfico anterior pero cambiando el color para que se distingan bien los datos de `y` y `w`. Además, añade otra recta de regresión entre `w` y `x`.**
 
 ::: {.callout-tip collapse="true"}
 ## Pista
@@ -99,7 +99,7 @@ Recuerda, además, que la función `abline (a, b)` dibuja una línea en la gráf
 Hay varias funciones (`points(x, y)`, `segments(x0, y0, x1, y1)`, `arrows(x0, y0, x1, y1)`, `polygon(x, y)`), que en lugar de generar gráficos nuevos, dibuja puntos, segmentos de línea, flechas o polígonos en el último gráfico que se haya generado.
 :::
 
-**4. Usa `par(mfrow = c(1, 2))` para dibujar, uno al lado del otro, el histograma de `y` y el de `w`. Después, dibuja de nuevo el gráfico de puntos de `x` frente a `y`. ¿Qué ha pasado? Arréglalo restaurando el área de dibujo.**
+**5. Usa `par(mfrow = c(1, 2))` para dibujar, uno al lado del otro, el histograma de `y` y el de `w`. Después, dibuja de nuevo el gráfico de puntos de `x` frente a `y`. ¿Qué ha pasado? Arréglalo restaurando el área de dibujo.**
 
 ::: {.callout-tip collapse="true"}
 ## Pista
@@ -119,7 +119,7 @@ par(op)                     # vuelve a la configuración anterior
 
 *Tiempo orientativo en clase: 5 minutos.*
 
-**1. Guarda el gráfico resultante del ejercicio 3 de la parte 3 en un archivo de tipo `.png` dentro de una carpeta `figuras/` de tu proyecto.**
+**1. Guarda el gráfico resultante del ejercicio 4 de la parte 3 en un archivo de tipo `.png` dentro de una carpeta `figuras/` de tu proyecto.**
 
 ::: {.callout-tip collapse="true"}
 ## Pista
@@ -128,17 +128,15 @@ Funciona igual que `pdf()`, que viste en clase: abre el fichero con `png("figura
 :::
 
 
-# Parte 5: Estadística descriptiva {#parte-5}
+# Parte 5: Estadística descriptiva y correlación {#parte-5}
 
-*Tiempo orientativo en clase: 10 minutos.*
+*Tiempo orientativo en clase: 15 minutos.*
 
 
-**1. Carga en R el fichero de datos `Mammal data.csv` (está en [Tema 3.zip](data/Tema 3.zip)). En ese fichero tenemos un tabla con las coordenadas geográficas de ciertos puntos (Longitud y Latitud), los datos de riqueza de especies de mamíferos que hay en cada uno de esos puntos, así como los valores de 19 variables bioclimáticas (bio_1 a bio_19) y la elevación media y su desviación estandar.**
+**1. Carga en R el fichero de datos `Mammal data.csv` (está en [Tema 2.zip](data/Tema 2.zip)). En ese fichero tenemos un tabla con las coordenadas geográficas de ciertos puntos (Longitud y Latitud), los datos de riqueza de especies de mamíferos que hay en cada uno de esos puntos, así como los valores de 19 variables bioclimáticas (bio_1 a bio_19) y la elevación media y su desviación estandar.**
 
-a. Dibuja las coordenadas geográficas de la tabla de riqueza de mamíferos.
-b. Cambia el tipo de puntos del gráfico para representar cuadrados, en lugar de círculos.
-c. Modifica el comando para que cada cuadrado se represente de un tamaño diferente, en función del número de especies de mamíferos que viven en cada localidad. Cuadrados más pequeños en los sitios con menos especies y cuadrados más grandes en los sitios con más especies.
-d. *(Ampliación)* Guarda el gráfico anterior como un fichero .pdf.
+a. Dibuja las coordenadas geográficas de los puntos con cuadrados cuyo tamaño dependa del número de especies de mamíferos: más pequeños donde hay menos especies y más grandes donde hay más.
+b. Dibuja el histograma y el diagrama de cajas de la riqueza de mamíferos (`Mammal`). ¿Cómo es la distribución: simétrica o con muchos sitios pobres y pocos muy ricos?
 
 
 **2. Calcula el valor medio, la mediana, la desviación típica, el mínimo y el máximo de la variable "bio_1". ¿En qué unidades está? (consulta el [diccionario de datos](datos.qmd))**
@@ -153,3 +151,6 @@ a. Ejecuta la función `summary()` sobre la variable `bio_1` del `data.frame` de
 b. Prueba a ejecutar la función `summary()` directamente sobre el `data.frame` de datos sin especificar la columna de datos `bio_1`. 
 
 > ¿Concuerdan los datos calculados con los valores calculados en el ejercicio 2? ¿Tiene sentido el resultado del comando 4.b?
+
+
+**5. Calcula la correlación entre la riqueza de mamíferos (`Mammal`) y la temperatura media anual (`bio_1`), y dibuja el gráfico de dispersión de las dos variables. ¿La relación es positiva o negativa? ¿Te parece fuerte o débil?**

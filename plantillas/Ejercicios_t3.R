@@ -113,9 +113,9 @@
 # a. Usa la función cor() para medir la correlación entre las cuatro
 # variables (v.gr. bill_length_mm, bill_depth_mm, flipper_length_mm y
 # body_mass_g).
-# b. Dibuja un gráfico de dispersión (puntos) de la pareja de variables con
-# la correlación más alta y añade un texto con el coeficiente de
-# correlación.
+# b. Para la pareja de variables con la correlación más alta, usa cor.test()
+# para comprobar si es significativa, dibuja su gráfico de dispersión y
+# añade un texto con el coeficiente de correlación.
 # c. (Ampliación) Haz lo mismo con el resto de parejas de variables.
 
 
