@@ -271,8 +271,12 @@ Escribe siempre en un comentario qué hipótesis estás comprobando y revisa con
 * Normalidad
   + `shapiro.test(x)`
   + `ks.test(x, y = c("pnorm", "pgamma", "pbinom"))`
-* Homocedasticidad
+* Homocedasticidad (varianzas iguales en los grupos)
   + `var.test(x, y)`
+
+::: {.callout-note appearance="simple"}
+`t.test()` aplica por defecto la **corrección de Welch** (`var.equal = FALSE`), que no exige varianzas iguales. Si `var.test()` no detecta diferencias, puedes usar `var.equal = TRUE`.
+:::
 
 
 ## Con muchos datos, Shapiro casi siempre dice "no normal" {.smaller}
@@ -326,8 +330,14 @@ t.test(despues, antes, paired = TRUE)
 #| results: hold
 
 x <- rnorm(30, 5, 1)
-
 wilcox.test(x)
+
+# Más de dos grupos: Kruskal-Wallis
+medida <- c(rexp(10), rexp(10) + 1,
+            rexp(10) + 2)
+grupo <- rep(c("A", "B", "C"),
+             each = 10)
+kruskal.test(medida ~ grupo)
 ```
 
 
@@ -457,6 +467,7 @@ Un r negativo indica una relación **negativa**, no la ausencia de relación. Co
   + Nunca "p vale 2.2e-16" ni "p = 0"
 * **Sentido y magnitud**: no basta con "hay diferencias"
   + Qué grupo tiene más, y cuánto (medias, medianas o diferencia)
+  + El **intervalo de confianza** del 95 % de la diferencia: `test$conf.int`
 
 
 ## Plantilla para interpretar un contraste

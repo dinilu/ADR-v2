@@ -75,13 +75,14 @@ Cada vez que hagas un test en un homework, escribe debajo un bloque de comentari
 # Pregunta: ¿difiere la altura de los pinos entre laderas norte y sur?
 # Test: t de Student para dos muestras independientes (datos normales en ambos grupos)
 # Resultado: t = 3,2; gl = 38; p = 0,003
-# Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur (2,3 m más)
+# Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur
+#   (2,3 m más; IC 95 % de la diferencia: 0,8 a 3,8 m)
 # Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot.
 ```
 
 Algunas reglas para rellenarla:
 
-- **Sentido y magnitud**: no basta con "hay diferencias". Di qué grupo tiene más y cuánto (medias o medianas de cada grupo, o la diferencia entre ellas).
+- **Sentido y magnitud**: no basta con "hay diferencias". Di qué grupo tiene más y cuánto (medias o medianas de cada grupo, o la diferencia entre ellas). En un `t.test()`, el intervalo de confianza del 95 % de la diferencia (`$conf.int`) dice entre qué valores es plausible que esté la diferencia real.
 - **Cómo escribir la p**: si R da `p-value < 2.2e-16`, escribe *p < 0,001*. Nunca "p vale 2.2e-16" ni "p = 0".
 - **ANOVA**: informa del estadístico F, sus grados de libertad y la p (con el formato *F(gl entre grupos, gl residuales) = valor; p = ...*, por ejemplo *F(2, 27) = 8,4; p = 0,001*) antes de pasar al test de Tukey.
 - **Correlación**: indica el signo y la fuerza. Un r = -0,48 es una relación negativa moderada, no "ninguna relación".

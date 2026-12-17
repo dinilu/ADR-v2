@@ -74,7 +74,7 @@ b. Prueba a ejecutar la función `summary()` directamente sobre el `data.frame` 
 a. Usa la función `t.test()` para comparar los pesos (`before` y `after`). Guarda el resultado del test estadístico en un objeto llamado `myT`. 
 b. Repite la tarea anterior, pero usando un test de una sola cola ("one-sided" test) para comprobar la hipótesis de que `after` es mayor que `before`. 
 c. Ahora asegúrate de que el análisis que has realizado sea de tipo pareado. ¿Por qué tiene sentido un test pareado con estos datos?
-d. Calcula la media de `before`, la de `after` y la media de las diferencias (`after - before`). ¿Cuántos gramos cambia el peso, en promedio?
+d. Calcula la media de `before`, la de `after` y la media de las diferencias (`after - before`). ¿Cuántos gramos cambia el peso, en promedio? Consulta también el intervalo de confianza del 95 % de la diferencia (`myT$conf.int`) y explica qué significa.
 
 ::: {.callout-tip collapse="true"}
 ## Pista

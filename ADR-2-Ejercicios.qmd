@@ -54,7 +54,7 @@ seq(1, 40, by = -2)
 
 # Parte 2: Gráficos básicos {#parte-2}
 
-*Tiempo orientativo en clase: 10 minutos.*
+*Tiempo orientativo en clase: 15 minutos.*
 
 **1. Dibuja un histograma del vector `a` que creaste en los Ejercicios de la Clase anterior.**
 
@@ -72,6 +72,14 @@ La función `hist (x)` dibuja un histograma de los valores almacenados en `x`. S
 ## Pista
 
 La función `abline (a, b)` dibuja una línea en la gráfica ya existente con la pendiente especificada `b` e intercepto `a`. También puede dibujar líneas horizontales o verticales. Para ello, en lugar de especificar los argumentos `a` y `b`, deberás especificar un valor concreto usando `h = valor` o `v = valor`, dependiendo si quieres dibujar una línea horizontal o vertical.
+:::
+
+**4. Con los datos `penguins` de la parte 1, dibuja un diagrama de cajas (`boxplot()`) de la masa corporal (`body_mass_g`) de cada especie y un gráfico de barras (`barplot()`) con el número de pingüinos de cada especie. Pon nombres en castellano y con unidades a los ejes. ¿Qué especie es la más pesada? ¿Cuál tiene más individuos?**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+`boxplot()` acepta una fórmula, como en las diapositivas: `boxplot(variable ~ grupo, data = tabla)`. Para el gráfico de barras necesitas antes contar los individuos de cada especie: la función `table(penguins$species)` devuelve ese recuento, y se lo puedes pasar directamente a `barplot()`.
 :::
 
 # Parte 3: Personalizar y añadir elementos a un gráfico {#parte-3}

@@ -72,7 +72,7 @@ La función `is.na()` os será de gran ayuda.
 
 **2. Utiliza una función de contraste de hipótesis (i.e. t.test o wilcox.test, dependiendo de la normalidad de las variables) para comprobar si alguna de las variables analizadas podría explicar la presencia/ausencia de *Acer campestre*. Para ello deberéis indicarle al test los valores de la variable en las parcelas con *Acer campestre* y sin *Acer campestre*. Escribe un comentario en el código indicando si aprecias diferencias significativas entre los valores de la variable en los sitios donde está la especie y los que no.**
 
-> Para cada test, usa la [plantilla de interpretación](normas.qmd#plantilla): no basta con decir que hay diferencias, indica en qué grupo es mayor la variable y cuánto (medias o medianas de cada grupo).
+> Para cada test, usa la [plantilla de interpretación](normas.qmd#plantilla): no basta con decir que hay diferencias, indica en qué grupo es mayor la variable y cuánto (medias o medianas de cada grupo, con `tapply()`). Si para alguna variable usas `t.test()`, comprueba antes con `var.test()` si las varianzas de los dos grupos son iguales y explica si mantienes la corrección de Welch (la opción por defecto) o usas `var.equal = TRUE`.
 
 **3. Carga el fichero `beetles.xlsx`. Este conjunto de datos lo he extraído del paquete `KnowBR` y tiene información de observaciones de diferentes especies de escarabajos en la Península Ibérica y Baleares. Además, le he incorporado los valores de 19 variables bioclimáticas en cada una de las observaciones (consulta su significado y unidades en el [diccionario de datos](datos.qmd)).** 
 
@@ -85,6 +85,8 @@ b. Utiliza una ANOVA para comparar los valores de la variable `bio_1` (temperatu
 > ¿Qué especies viven en sitios con temperaturas similares y cuales en sitios con temperaturas diferentes?
 
 c. Repite el ejercicio con las variables `bio_7` (rango de temperaturas anual) y `bio_12` (precipitación anual)
+
+d. Repite la comparación de `bio_1` con la alternativa no paramétrica de la ANOVA, `kruskal.test()`. ¿Llegas a la misma conclusión? ¿Qué test te parece más adecuado para estos datos y por qué?
 
 > No olvides escribir el código y los comentarios con la explicación de tu interpretación de los resultados.
 

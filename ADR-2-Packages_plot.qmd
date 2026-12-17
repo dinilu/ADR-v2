@@ -222,7 +222,7 @@ boxplot(size ~ group, dat)
 ## Vamos a practicar
 
 * Ejercicios de clase: [Parte 2. Gráficos básicos](ADR-2-Ejercicios.qmd#parte-2){target="_blank"}
-* Tiempo: 10 minutos
+* Tiempo: 15 minutos
 
 
 ## Puedo pasarle múltiples valores y opciones

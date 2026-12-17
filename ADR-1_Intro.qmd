@@ -182,16 +182,27 @@ factor_object <- factor("Plant")
 ```
 
 
-## No data
+## No data: `NA` {.smaller}
 
-* NA
-
+`NA` marca un dato ausente. Casi cualquier cálculo con un `NA` devuelve `NA`, salvo que se lo indiquemos
 
 ```{r}
 #| echo: true
+#| output-location: column
+#| results: hold
 
 na_object <- NA
+
+x <- c(3, NA, 5)
+is.na(x)        # ¿qué valores faltan?
+sum(is.na(x))   # ¿cuántos?
+mean(x)
+mean(x, na.rm = TRUE)
 ```
+
+::: {.callout-tip appearance="simple"}
+En una tabla, `colSums(is.na(datos))` cuenta los `NA` de cada columna
+:::
 
 
 ## ¿Qué hace interesantes a los objetos?
@@ -622,6 +633,29 @@ apply(datos, 1, max)
 # ifelse(): un valor si se cumple la condición y otro si no
 ifelse(datos[1:3, 1:4] > 20, "abundante", "escasa")
 ```
+
+
+## Cuando algo falla: lee el mensaje de error {.smaller}
+
+El mensaje dice **qué** ha fallado y, a menudo, **dónde**. Los más frecuentes:
+
+| Mensaje | Qué suele significar |
+|---|---|
+| `object 'x' not found` | El objeto no existe: no lo has creado o está mal escrito (R distingue mayúsculas) |
+| `could not find function "read.xlsx"` | Falta cargar el paquete con `library()` |
+| `unexpected symbol` / `unexpected ')'` | Falta o sobra una coma, comilla o paréntesis |
+| `cannot open file 'datos.csv'` | El fichero no está en esa ruta: revisa el proyecto y la carpeta |
+
+```{r}
+#| echo: true
+#| error: true
+
+Mean(c(1, 2, 3))
+```
+
+::: {.callout-tip appearance="simple"}
+Si usas IA, pégale el error y tu código y pídele que te **explique la causa**, no solo que lo arregle.
+:::
 
 
 ## Scripts
