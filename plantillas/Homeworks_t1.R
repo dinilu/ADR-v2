@@ -25,19 +25,27 @@
 # Lectura de los datos (rutas relativas a la carpeta del proyecto)
 
 
-
 # Parte 1 - Cargando data frames -----------------------------------------------
 
 # Ejercicio 1
-# Genero de nuevo Presence.csv (parte 3 de los ejercicios de clase) y cargo
-# Traits.csv
-
-
-# Ejercicio 2
-# ¿Cuál es la altura promedio de las especies que ocurren en el "Site3"?
+# Genera de nuevo el data frame de presencias de especies que realizaste en
+# la parte 3 de los ejercicios de clase (Presence.csv; si no lo guardaste,
+# vuelve a crearlo con el código de clase), y carga otro data frame
+# complementario que contiene información sobre características de las
+# especies (Traits.csv).
 
 
 # Respuesta: 
+
+
+
+# Ejercicio 2
+# ¿Cuál es la altura promedio de todas las especies que ocurren en el
+# "Site3"?
+
+
+# Respuesta: 
+
 
 
 # Ejercicio 3
@@ -47,19 +55,23 @@
 # Respuesta: 
 
 
+
 # Ejercicio 4
-# La misma consulta con which.max()
+# Realiza la misma consulta usando la función which.max().
 
 
 # Respuesta: 
 
 
+
+
 # Parte 2 - Depuración ---------------------------------------------------------
 
-# Pego aquí el código de Lecture_1-Debugging.r y corrijo los errores.
+# Ejercicio 1
+# El script tiene varios errores. ¡Arréglalos! Lee detenidamente el
+# encabezado del script ya que tiene información vital para saber si estás
+# arreglando bien el script y obteniendo el resultado deseado.# Pego aquí el código de Lecture_1-Debugging.r y corrijo los errores.
 # Encima de cada línea corregida explico qué estaba mal.
 
 
-
 # Resultado obtenido (debe coincidir con el de la cabecera del script): 
-
