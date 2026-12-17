@@ -16,22 +16,23 @@ editor: source
 
 ## {.smaller}
 
-* Tema 1: Introducción a R y programación
-  + La estructura de R
-  + Funciones, objetos y programación básica
-  + Entorno (sesión de R) y directorio de trabajo
-  + Trabajar con archivos (scripts y datos)
-* Tema 2: 
-  + Instalación de paquetes
-  + CRAN
-  + GitHub
-  + Graficado
-* Tema 3:
+* Tema 1: Introducción a R
+  + Funciones y objetos
+  + Vectores, matrices y *data frames*
+  + Sesión, proyectos y directorio de trabajo
+  + Leer y escribir ficheros de datos
+* Tema 2: Paquetes y gráficos
+  + Instalar y usar paquetes (CRAN y GitHub)
+  + Gráficos con R base
+  + Personalizar, añadir elementos y guardar gráficos
+* Tema 3: Estadística descriptiva y contraste de hipótesis
   + Estadística descriptiva
-  + Contraste de hipótesis
-  + Paramétricos vs No paramétricos
-* Tema 4:
-  + Tidyverse
+  + t de Student, ANOVA y correlación
+  + Paramétricos vs no paramétricos
+* Tema 4: Tidyverse
+  + Datos ordenados (`tidyr`) y texto (`stringr`)
+  + Manipular datos (`dplyr`)
+  + Gráficos con `ggplot2`
 
 # Tidyverse
 
@@ -377,6 +378,23 @@ column_to_rownames(a,
 ```
 
 
+## Crear columnas con condiciones y quedarse con los mayores
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+mtcars |>
+  mutate(consumo = if_else(mpg > 20,
+                           "bajo", "alto")) |>
+  count(consumo)
+
+# Las 3 filas con más potencia
+mtcars |> slice_max(hp, n = 3)
+```
+
+
 ## Todo junto, con datos ecológicos
 
 ```{r}
@@ -454,6 +472,43 @@ ggplot(mpg,
            colour = class)) + 
   geom_point() +
   geom_line()
+```
+
+
+## Otros tipos de gráficos y títulos {.smaller}
+
+Cada tipo de gráfico es una función `geom_*()`; `labs()` pone los títulos y `facet_wrap()` hace un panel por grupo
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+#| fig-width: 5
+#| fig-height: 4
+
+ggplot(mpg, aes(x = class, y = hwy)) +
+  geom_boxplot() +
+  labs(x = "Tipo de coche",
+       y = "Consumo en autopista (millas/galón)")
+```
+
+
+## Paneles y guardar la figura
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+#| fig-width: 5
+#| fig-height: 4
+
+g <- ggplot(mpg, aes(x = hwy)) +
+  geom_histogram(bins = 15) +
+  facet_wrap(~ drv)
+g
+
+# Guarda la última figura (o la que le indiques)
+# ggsave("figuras/consumo.png", g)
 ```
 
 

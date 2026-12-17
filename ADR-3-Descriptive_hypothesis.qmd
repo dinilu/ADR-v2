@@ -16,20 +16,23 @@ editor: source
 
 ## {.smaller}
 
-* Tema 1: Introducción a R y programación
-  + La estructura de R
-  + Funciones, objetos y programación básica
-  + Entorno (sesión de R) y directorio de trabajo
-  + Trabajar con archivos (scripts y datos)
-* Tema 2: 
-  + Instalación de paquetes
-  + CRAN
-  + GitHub
-  + Graficado
-* Tema 3:
+* Tema 1: Introducción a R
+  + Funciones y objetos
+  + Vectores, matrices y *data frames*
+  + Sesión, proyectos y directorio de trabajo
+  + Leer y escribir ficheros de datos
+* Tema 2: Paquetes y gráficos
+  + Instalar y usar paquetes (CRAN y GitHub)
+  + Gráficos con R base
+  + Personalizar, añadir elementos y guardar gráficos
+* Tema 3: Estadística descriptiva y contraste de hipótesis
   + Estadística descriptiva
-  + Contraste de hipótesis
-  + Paramétricos vs No paramétricos
+  + t de Student, ANOVA y correlación
+  + Paramétricos vs no paramétricos
+* Tema 4: Tidyverse
+  + Datos ordenados (`tidyr`) y texto (`stringr`)
+  + Manipular datos (`dplyr`)
+  + Gráficos con `ggplot2`
 
 # Estadística descriptiva
 
@@ -60,6 +63,29 @@ sd(x)
 par(mfrow = c(2, 1))
 hist(x)
 boxplot(x, x + rnorm(50))
+```
+
+
+## Resumir por grupos: `table()` y `tapply()` {.smaller}
+
+Para informar del **sentido y la magnitud** de una diferencia necesitamos los valores de cada grupo
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+peso <- c(rnorm(15, 10), rnorm(15, 12))
+grupo <- rep(c("control", "tratado"), each = 15)
+
+# ¿Cuántos datos hay en cada grupo?
+table(grupo)
+
+# Media y mediana de cada grupo
+tapply(peso, grupo, mean)
+tapply(peso, grupo, median)
+
+# Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)
 ```
 
 
@@ -399,6 +425,28 @@ Fíjate en `diff` (diferencia de medias entre cada pareja de grupos) y en `p adj
 * Con las pruebas estadísticas, es particularmente importante leer y comprender la documentación de cada función que se utiliza
 * Es posible que hagan algunas cosas complicadas con las opciones, y deberíais estar seguros de que hacen lo que queréis
 * Los comportamientos predeterminados pueden cambiar (con, por ejemplo, el tamaño de la muestra)
+
+
+## Correlación entre dos variables {.smaller}
+
+`cor()` mide la fuerza y el sentido de la relación (de -1 a 1); `cor.test()` comprueba si es significativa
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+x <- rnorm(40)
+y <- -0.5 * x + rnorm(40)
+
+cor(x, y)                       # Pearson
+cor(x, y, method = "spearman")  # no paramétrica
+cor.test(x, y)
+```
+
+::: {.callout-warning appearance="simple"}
+Un r negativo indica una relación **negativa**, no la ausencia de relación. Con `NA`, usa `cor(x, y, use = "complete.obs")`.
+:::
 
 
 ## ¿Cómo se informa de un resultado? {.smaller}

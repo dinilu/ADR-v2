@@ -16,22 +16,25 @@ editor: source
 
 # El plan del curso...
 
----
+## {.smaller}
 
-* Tema 1: Introducción a R y programación
-  + La estructura de R
-  + Funciones, objetos y programación básica
-  + Entorno (sesión de R) y directorio de trabajo
-  + Trabajar con archivos (scripts y datos)
-* Tema 2: 
-  + Instalación de paquetes
-  + CRAN
-  + GitHub
-  + Graficado
-* Tema 3:
+* Tema 1: Introducción a R
+  + Funciones y objetos
+  + Vectores, matrices y *data frames*
+  + Sesión, proyectos y directorio de trabajo
+  + Leer y escribir ficheros de datos
+* Tema 2: Paquetes y gráficos
+  + Instalar y usar paquetes (CRAN y GitHub)
+  + Gráficos con R base
+  + Personalizar, añadir elementos y guardar gráficos
+* Tema 3: Estadística descriptiva y contraste de hipótesis
   + Estadística descriptiva
-  + Contraste de hipótesis
-  + Paramétricos vs No paramétricos
+  + t de Student, ANOVA y correlación
+  + Paramétricos vs no paramétricos
+* Tema 4: Tidyverse
+  + Datos ordenados (`tidyr`) y texto (`stringr`)
+  + Manipular datos (`dplyr`)
+  + Gráficos con `ggplot2`
 
 # RStudio
 
@@ -389,6 +392,28 @@ a[seq(2, 4)]
 ```
 
 
+## ¿Qué posiciones cumplen una condición? {.smaller}
+
+* Un vector lógico dentro de los corchetes extrae los valores `TRUE`
+* `which()` devuelve las **posiciones** que son `TRUE`
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+peso <- c(60, 85, 72, 95)
+nombres <- c("Ana", "Luis", "Eva", "Juan")
+
+peso > 80
+nombres[peso > 80]
+
+i <- which(peso > 80)
+i
+nombres[i]
+```
+
+
 # Vamos a probar cosas
 
 * Ejercicios de clase: [Parte 1. Trabajando con vectores](ADR-1-Ejercicios.qmd#parte-1){target="_blank"}
@@ -459,12 +484,12 @@ df <- data.frame(
 
 * Extracción de columnas
   + `Data$columnname`
-  + `Data[,”columnname”]`
-  + `Data[,3]`
-* Nombre de filas
-  + `rownames(Data)`
-* Nombre de columnas
-  +  `colnames(Data)`
+  + `Data[, "columnname"]`
+  + `Data[, 3]`
+* Extracción de filas que cumplen una condición
+  + `Data[Data$age > 23, ]`
+* Nombre de filas y de columnas
+  + `rownames(Data)`, `colnames(Data)`
   
   
 # ¿Probamos cosas?
@@ -501,14 +526,9 @@ df <- data.frame(
 ::::
 
 
-## Entorno, sesión o *environment* de R
+## Entorno, sesión o *environment* de R {.smaller}
 
-* El espacio temporal en la memoria del equipo donde R guarda objetos mientras ejecuta un análisis
-* Está limitado en tamaño por la memoria RAM del ordenador
-
-
-## Funciones útiles para controlar la sesión de trabajo
-
+* El espacio temporal en la memoria del equipo donde R guarda objetos mientras ejecuta un análisis (limitado por la memoria RAM)
 * Para enumerar objetos en la sesión de R: `ls()`
 * Para eliminar objetos de la sesión de R: `rm()`
 * Para guardar la sesión de R: `save.image()`
@@ -562,6 +582,45 @@ myData <- read.csv("some data.csv")
 #| eval: false
 
 write.csv(myData, "updated data.csv")
+```
+
+
+## Explorar un *data frame* recién leído
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+abundancia <- read.csv("data/Tema 1/Abundance.csv")
+
+dim(abundancia)    # filas y columnas
+names(abundancia)  # nombres de las columnas
+head(abundancia, 3)  # primeras filas
+str(abundancia)    # tipo de cada columna
+```
+
+
+## Repetir una operación en todas las filas o columnas: `apply()` {.smaller}
+
+`apply(X, MARGIN, FUN)`: `MARGIN = 1` para filas y `MARGIN = 2` para columnas
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+# Solo las columnas numéricas (quitamos Species)
+datos <- abundancia[, -1]
+
+# Total de individuos en cada sitio (columnas)
+apply(datos, 2, sum)
+
+# Abundancia máxima de cada especie (filas)
+apply(datos, 1, max)
+
+# ifelse(): un valor si se cumple la condición y otro si no
+ifelse(datos[1:3, 1:4] > 20, "abundante", "escasa")
 ```
 
 

@@ -50,7 +50,7 @@ c. Modifica el comando para que cada cuadrado se represente de un tamaño difere
 d. *(Ampliación)* Guarda el gráfico anterior como un fichero .pdf.
 
 
-**2. Calcula el valor medio, mínimo y máximo de la variable "bio_1"**
+**2. Calcula el valor medio, la mediana, la desviación típica, el mínimo y el máximo de la variable "bio_1". ¿En qué unidades está? (consulta el [diccionario de datos](datos.qmd))**
 
 
 **3. *(Ampliación)* Usa la función `apply()` combinada con las funciones `min`, `max` y `mean` para calcular los valores mínimos, maximos y medios de las 19 variables bioclimáticas (bio_1 a bio_19).**

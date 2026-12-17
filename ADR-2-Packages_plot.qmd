@@ -16,20 +16,23 @@ editor: source
 
 ## {.smaller}
 
-* Tema 1: Introducción a R y programación
-  + La estructura de R
-  + Funciones, objetos y programación básica
-  + Entorno (sesión de R) y directorio de trabajo
-  + Trabajar con archivos (scripts y datos)
-* Tema 2: 
-  + Instalación de paquetes
-  + CRAN
-  + GitHub
-  + Graficado
-* Tema 3:
+* Tema 1: Introducción a R
+  + Funciones y objetos
+  + Vectores, matrices y *data frames*
+  + Sesión, proyectos y directorio de trabajo
+  + Leer y escribir ficheros de datos
+* Tema 2: Paquetes y gráficos
+  + Instalar y usar paquetes (CRAN y GitHub)
+  + Gráficos con R base
+  + Personalizar, añadir elementos y guardar gráficos
+* Tema 3: Estadística descriptiva y contraste de hipótesis
   + Estadística descriptiva
-  + Contraste de hipótesis
-  + Paramétricos vs No paramétricos
+  + t de Student, ANOVA y correlación
+  + Paramétricos vs no paramétricos
+* Tema 4: Tidyverse
+  + Datos ordenados (`tidyr`) y texto (`stringr`)
+  + Manipular datos (`dplyr`)
+  + Gráficos con `ggplot2`
 
 # Paquetes en R
 
@@ -151,6 +154,30 @@ plot(5, 1)
 x <- rnorm(10, 5, 3)
 
 hist(x)
+```
+
+
+## Histogramas: número de barras {.smaller}
+
+`breaks` es solo una **sugerencia**: R elige cortes "bonitos". Para controlar exactamente las barras, da los cortes con `seq()`
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+#| fig-width: 5
+#| fig-height: 5
+
+x <- rnorm(200, 5, 3)
+
+op <- par(mfrow = c(2, 1))
+hist(x, breaks = 6)   # quizá no salen 6
+cortes <- seq(min(x), max(x),
+              length.out = 7)
+hist(x, breaks = cortes,  # 6 barras
+     main = "Seis barras exactas",
+     xlab = "Valor", ylab = "Frecuencia")
+par(op)
 ```
 
 
@@ -361,6 +388,32 @@ plot(1:10)
 
 * `polygon(x, y)` añade polígonos
 * `abline(modelo)` añade la recta de un modelo `lm(y ~ x)`: primero la variable del eje y, luego la del eje x
+* `text(x, y, labels)` añade texto y `legend()` añade una leyenda
+
+
+## Texto y leyendas
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+#| fig-width: 5
+#| fig-height: 4
+
+x <- rnorm(50)
+y <- x + rnorm(50)
+w <- 0.5 * x + rnorm(50)
+
+plot(x, y, pch = 19, col = "grey40")
+points(x, w, pch = 19, col = "red")
+# cor() calcula la correlación (tema 3)
+text(-1.5, 2, labels = paste("r =",
+     round(cor(x, y), 2)))
+legend("bottomright",
+       legend = c("y", "w"),
+       col = c("grey40", "red"),
+       pch = 19)
+```
 
 
 ## Vamos a practicar
