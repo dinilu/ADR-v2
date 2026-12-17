@@ -7,7 +7,7 @@ slide-number: true
 format:
   revealjs:
     logo: img/R-logo.png
-    footer: "[Análisis de datos con R](https://dnietolugilde.com/ADR-MUGAB-UCO)"
+    footer: "[Análisis de datos con R](https://dnietolugilde.com/ADR-v2)"
     scrollable: true
     chalkboard: true
 lightbox: auto

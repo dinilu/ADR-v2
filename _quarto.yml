@@ -17,7 +17,7 @@ website:
         text: Datos
       - href: https://dnietolugilde.com
         text: Profesor
-  page-footer: "[Análisis de datos con R](https://dnietolugilde.com/ADR-MUGAB-UCO)"
+  page-footer: "[Análisis de datos con R](https://dnietolugilde.com/ADR-v2)"
 
 format:
   html:
