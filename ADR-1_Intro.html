@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
+<link href="./img/UCO-logo.png" rel="icon" type="image/png">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-html/tabby.min.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -97,7 +98,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f366650f320edcfcf53d73c80250a32.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-594502728cd3424e7ec9d53807cffa5c.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -197,7 +198,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
+<section id="title-slide" data-background-image="img/portadas/t1.png" data-background-size="cover" class="quarto-title-block center">
   <h1 class="title">Introducción a R</h1>
   <p class="subtitle">Análisis de datos con R</p>
 
@@ -214,47 +215,53 @@ Diego Nieto Lugilde
 
 </section>
 <section>
-<section id="el-plan-del-curso" class="title-slide slide level1 center">
+<section id="el-plan-del-curso" class="title-slide slide level1 center" data-background-color="#1B1449">
 <h1>El plan del curso…</h1>
 
 </section>
-<section id="section" class="slide level2 smaller">
-<h2></h2>
+<section id="qué-veremos-en-cada-tema" class="slide level2 indice">
+<h2>Qué veremos en cada tema</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Tema 1: Introducción a R</strong></p>
 <ul>
-<li>Tema 1: Introducción a R
+<li>Funciones, objetos y tipos de datos (también <code>NA</code>)</li>
+<li>Vectores, matrices y <em>data frames</em>: crear, extraer y filtrar</li>
+<li>Proyectos, sesión y directorio de trabajo</li>
+<li>Leer, explorar y escribir ficheros de datos</li>
+<li>Entender los mensajes de error</li>
+</ul>
+<p><strong>Tema 2: Paquetes, gráficos y estadística descriptiva</strong></p>
 <ul>
-<li>Funciones y objetos</li>
-<li>Vectores, matrices y <em>data frames</em></li>
-<li>Sesión, proyectos y directorio de trabajo</li>
-<li>Leer y escribir ficheros de datos</li>
-</ul></li>
-<li>Tema 2: Paquetes, gráficos y estadística descriptiva
+<li>Instalar y usar paquetes de CRAN (leer Excel)</li>
+<li>Gráficos con R base: histogramas, barras, cajas y puntos</li>
+<li>Personalizar, añadir texto y leyendas, y guardar</li>
+<li>Estadística descriptiva por grupos y correlación</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Tema 3: Contraste de hipótesis</strong></p>
 <ul>
-<li>Instalar y usar paquetes (CRAN y GitHub)</li>
-<li>Gráficos con R base: personalizar, añadir elementos y guardar</li>
-<li>Estadística descriptiva y correlación</li>
-</ul></li>
-<li>Tema 3: Contraste de hipótesis
+<li>¿Qué es un contraste? Hipótesis nula, valor p y α</li>
+<li>t de Student: una muestra, dos muestras y pareada</li>
+<li>Paramétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)</li>
+<li>ANOVA y test de Tukey</li>
+<li>Cómo informar de un resultado (también de una correlación)</li>
+</ul>
+<p><strong>Tema 4: Tidyverse</strong></p>
 <ul>
-<li>¿Qué es un contraste? Hipótesis nula y valor p</li>
-<li>t de Student y ANOVA</li>
-<li>Paramétricos vs no paramétricos</li>
-</ul></li>
-<li>Tema 4: Tidyverse
-<ul>
-<li>Datos ordenados (<code>tidyr</code>)</li>
+<li>Datos ordenados (<code>tibble</code>, <code>tidyr</code>)</li>
 <li>Manipular datos (<code>dplyr</code>)</li>
 <li>Gráficos con <code>ggplot2</code></li>
-</ul></li>
 </ul>
+</div></div>
 </section></section>
-<section id="rstudio" class="title-slide slide level1 center">
+<section id="rstudio" class="title-slide slide level1 center" data-background-color="#1B1449">
 <h1>RStudio</h1>
 <p>Interfaz gráfica</p>
 </section>
 
 <section>
-<section id="r" class="title-slide slide level1 center">
+<section id="r" class="title-slide slide level1 center" data-background-color="#1B1449">
 <h1>R</h1>
 <p>La línea de comandos</p>
 </section>
@@ -406,7 +413,7 @@ Diego Nieto Lugilde
 </div>
 </section></section>
 <section>
-<section id="qué-información-puede-contener-un-objeto" class="title-slide slide level1 center">
+<section id="qué-información-puede-contener-un-objeto" class="title-slide slide level1 center" data-background-color="#1B1449">
 <h1>¿Qué información puede contener un objeto?</h1>
 
 </section>
@@ -735,7 +742,7 @@ Diego Nieto Lugilde
 </div>
 </section></section>
 <section>
-<section id="qué-forma-tienen-los-objetos" class="title-slide slide level1 center">
+<section id="qué-forma-tienen-los-objetos" class="title-slide slide level1 center" data-background-color="#1B1449">
 <h1>¿Qué forma tienen los objetos?</h1>
 
 </section>
@@ -766,7 +773,7 @@ Diego Nieto Lugilde
 <pre><code>[1] 1 2 3 4
  [1]  1  2  3  4  5  6  7  8  9 10
 [1]  4  2  5 10
-[1] 6.708652 5.474339 5.687248</code></pre>
+[1] 6.528786 6.195546 3.429999</code></pre>
 </div>
 </div></div>
 </section>
@@ -850,17 +857,14 @@ Diego Nieto Lugilde
 [1] "Luis" "Juan"</code></pre>
 </div>
 </div></div>
-</section></section>
-<section id="vamos-a-probar-cosas" class="title-slide slide level1 center">
-<h1>Vamos a probar cosas</h1>
-<ul>
-<li>Ejercicios de clase: <a href="./ADR-1-Ejercicios.html#parte-1" target="_blank">Parte 1. Trabajando con vectores</a></li>
-<li>Tiempo: 20 minutos</li>
-</ul>
 </section>
-
+<section id="vamos-a-practicar" class="slide level2 practica" data-background-color="#F2B705">
+<h2>Vamos a practicar</h2>
+<p>Ejercicios de clase: <a href="./ADR-1-Ejercicios.html#parte-1" target="_blank">Parte 1. Trabajando con vectores</a></p>
+<p><span class="tiempo">⏱ 20 minutos</span></p>
+</section></section>
 <section>
-<section id="matrices-y-data-frames" class="title-slide slide level1 center">
+<section id="matrices-y-data-frames" class="title-slide slide level1 center" data-background-color="#1B1449">
 <h1>Matrices y <em>data frames</em></h1>
 
 </section>
@@ -945,14 +949,11 @@ Diego Nieto Lugilde
 <li><code>rownames(Data)</code>, <code>colnames(Data)</code></li>
 </ul></li>
 </ul>
-</section></section>
-<section>
-<section id="probamos-cosas" class="title-slide slide level1 center">
-<h1>¿Probamos cosas?</h1>
-<ul>
-<li>Ejercicios de clase: <a href="./ADR-1-Ejercicios.html#parte-2" target="_blank">Parte 2. Trabajando con matrices y data frames</a></li>
-<li>Tiempo: 15 minutos</li>
-</ul>
+</section>
+<section id="vamos-a-practicar-1" class="slide level2 practica" data-background-color="#F2B705">
+<h2>Vamos a practicar</h2>
+<p>Ejercicios de clase: <a href="./ADR-1-Ejercicios.html#parte-2" target="_blank">Parte 2. Trabajando con matrices y data frames</a></p>
+<p><span class="tiempo">⏱ 15 minutos</span></p>
 </section>
 <section id="archivos-objetos-y-proyectos" class="slide level2">
 <h2>Archivos, objetos y proyectos</h2>
@@ -1184,12 +1185,10 @@ Diego Nieto Lugilde
 <p>No se manejan desde la consola de R, si no desde la interfaz de Rstudio.</p>
 </blockquote>
 </section>
-<section id="seguimos-practicando" class="slide level2">
-<h2>Seguimos practicando</h2>
-<ul>
-<li>Ejercicios de clase: <a href="./ADR-1-Ejercicios.html#parte-3" target="_blank">Parte 3. Usando ficheros de datos</a></li>
-<li>Tiempo: 25 minutos</li>
-</ul>
+<section id="vamos-a-practicar-2" class="slide level2 practica" data-background-color="#F2B705">
+<h2>Vamos a practicar</h2>
+<p>Ejercicios de clase: <a href="./ADR-1-Ejercicios.html#parte-3" target="_blank">Parte 3. Usando ficheros de datos</a></p>
+<p><span class="tiempo">⏱ 25 minutos</span></p>
 </section>
 <section id="ejercicios-de-casa-homeworks" class="slide level2">
 <h2>Ejercicios de casa (Homeworks)</h2>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
+<link href="./img/UCO-logo.png" rel="icon" type="image/png">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-html/tabby.min.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -97,7 +98,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f366650f320edcfcf53d73c80250a32.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-594502728cd3424e7ec9d53807cffa5c.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -197,7 +198,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
+<section id="title-slide" data-background-image="img/portadas/t2.png" data-background-size="cover" class="quarto-title-block center">
   <h1 class="title">Paquetes, gráficos y estadística descriptiva en R</h1>
   <p class="subtitle">Análisis de datos con R</p>
 
@@ -213,38 +214,44 @@ Diego Nieto Lugilde
 </div>
 
 </section>
-<section id="section" class="slide level2 smaller">
-<h2></h2>
+<section id="qué-veremos-en-cada-tema" class="slide level2 indice">
+<h2>Qué veremos en cada tema</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Tema 1: Introducción a R</strong></p>
 <ul>
-<li>Tema 1: Introducción a R
+<li>Funciones, objetos y tipos de datos (también <code>NA</code>)</li>
+<li>Vectores, matrices y <em>data frames</em>: crear, extraer y filtrar</li>
+<li>Proyectos, sesión y directorio de trabajo</li>
+<li>Leer, explorar y escribir ficheros de datos</li>
+<li>Entender los mensajes de error</li>
+</ul>
+<p><strong>Tema 2: Paquetes, gráficos y estadística descriptiva</strong></p>
 <ul>
-<li>Funciones y objetos</li>
-<li>Vectores, matrices y <em>data frames</em></li>
-<li>Sesión, proyectos y directorio de trabajo</li>
-<li>Leer y escribir ficheros de datos</li>
-</ul></li>
-<li>Tema 2: Paquetes, gráficos y estadística descriptiva
+<li>Instalar y usar paquetes de CRAN (leer Excel)</li>
+<li>Gráficos con R base: histogramas, barras, cajas y puntos</li>
+<li>Personalizar, añadir texto y leyendas, y guardar</li>
+<li>Estadística descriptiva por grupos y correlación</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>Tema 3: Contraste de hipótesis</strong></p>
 <ul>
-<li>Instalar y usar paquetes (CRAN y GitHub)</li>
-<li>Gráficos con R base: personalizar, añadir elementos y guardar</li>
-<li>Estadística descriptiva y correlación</li>
-</ul></li>
-<li>Tema 3: Contraste de hipótesis
+<li>¿Qué es un contraste? Hipótesis nula, valor p y α</li>
+<li>t de Student: una muestra, dos muestras y pareada</li>
+<li>Paramétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)</li>
+<li>ANOVA y test de Tukey</li>
+<li>Cómo informar de un resultado (también de una correlación)</li>
+</ul>
+<p><strong>Tema 4: Tidyverse</strong></p>
 <ul>
-<li>¿Qué es un contraste? Hipótesis nula y valor p</li>
-<li>t de Student y ANOVA</li>
-<li>Paramétricos vs no paramétricos</li>
-</ul></li>
-<li>Tema 4: Tidyverse
-<ul>
-<li>Datos ordenados (<code>tidyr</code>)</li>
+<li>Datos ordenados (<code>tibble</code>, <code>tidyr</code>)</li>
 <li>Manipular datos (<code>dplyr</code>)</li>
 <li>Gráficos con <code>ggplot2</code></li>
-</ul></li>
 </ul>
+</div></div>
 </section>
 <section>
-<section id="paquetes-en-r" class="title-slide slide level1 center">
+<section id="paquetes-en-r" class="title-slide slide level1 center" data-background-color="#1B1449">
 <h1>Paquetes en R</h1>
 
 </section>
@@ -294,15 +301,13 @@ Diego Nieto Lugilde
 <p>Sí. Hay paquetes fuera de CRAN, en sitios como GitHub o GitLab (se instalan con <code>devtools::install_github()</code>). En este curso <strong>solo usaremos paquetes de CRAN</strong>.</p>
 <p><a href="img/Tema2/GitHub.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="img/Tema2/GitHub.png"></a></p>
 </section>
-<section id="vamos-a-practicar" class="slide level2">
+<section id="vamos-a-practicar" class="slide level2 practica" data-background-color="#F2B705">
 <h2>Vamos a practicar</h2>
-<ul>
-<li>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-1" target="_blank">Parte 1. Paquetes</a></li>
-<li>Tiempo: 5 minutos</li>
-</ul>
+<p>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-1" target="_blank">Parte 1. Paquetes</a></p>
+<p><span class="tiempo">⏱ 5 minutos</span></p>
 </section></section>
 <section>
-<section id="graficado" class="title-slide slide level1 center">
+<section id="graficado" class="title-slide slide level1 center" data-background-color="#1B1449">
 <h1>Graficado</h1>
 
 </section>
@@ -322,8 +327,8 @@ Diego Nieto Lugilde
 </div>
 </section></section>
 <section>
-<section id="también-con-funciones-specíficas-para-gráficos-concretos" class="title-slide slide level1 center">
-<h1>También con funciones specíficas para gráficos concretos…</h1>
+<section id="también-con-funciones-específicas-para-gráficos-concretos" class="title-slide slide level1 center" data-background-color="#1B1449">
+<h1>También con funciones específicas para gráficos concretos…</h1>
 
 </section>
 <section id="histogramas" class="slide level2">
@@ -399,12 +404,10 @@ Diego Nieto Lugilde
 </div>
 </div>
 </section>
-<section id="vamos-a-practicar-1" class="slide level2">
+<section id="vamos-a-practicar-1" class="slide level2 practica" data-background-color="#F2B705">
 <h2>Vamos a practicar</h2>
-<ul>
-<li>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-2" target="_blank">Parte 2. Gráficos básicos</a></li>
-<li>Tiempo: 10 minutos</li>
-</ul>
+<p>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-2" target="_blank">Parte 2. Gráficos básicos</a></p>
+<p><span class="tiempo">⏱ 10 minutos</span></p>
 </section>
 <section id="puedo-pasarle-múltiples-valores-y-opciones" class="slide level2">
 <h2>Puedo pasarle múltiples valores y opciones</h2>
@@ -617,12 +620,10 @@ Diego Nieto Lugilde
 </div>
 </div></div>
 </section>
-<section id="vamos-a-practicar-2" class="slide level2">
+<section id="vamos-a-practicar-2" class="slide level2 practica" data-background-color="#F2B705">
 <h2>Vamos a practicar</h2>
-<ul>
-<li>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-3" target="_blank">Parte 3. Personalizar y añadir elementos</a></li>
-<li>Tiempo: 20 minutos</li>
-</ul>
+<p>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-3" target="_blank">Parte 3. Personalizar y añadir elementos</a></p>
+<p><span class="tiempo">⏱ 20 minutos</span></p>
 </section>
 <section id="guardando-gráficos-en-el-disco-duro" class="slide level2">
 <h2>Guardando gráficos en el disco duro</h2>
@@ -641,12 +642,10 @@ Diego Nieto Lugilde
 </div>
 </div>
 </section>
-<section id="vamos-a-practicar-3" class="slide level2">
+<section id="vamos-a-practicar-3" class="slide level2 practica" data-background-color="#F2B705">
 <h2>Vamos a practicar</h2>
-<ul>
-<li>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-4" target="_blank">Parte 4. Guardar gráficos</a></li>
-<li>Tiempo: 5 minutos</li>
-</ul>
+<p>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-4" target="_blank">Parte 4. Guardar gráficos</a></p>
+<p><span class="tiempo">⏱ 5 minutos</span></p>
 </section>
 <section id="algunos-ejemplos-de-figuras" class="slide level2">
 <h2>Algunos ejemplos de figuras</h2>
@@ -673,7 +672,7 @@ Diego Nieto Lugilde
 </div></div>
 </section></section>
 <section>
-<section id="estadística-descriptiva" class="title-slide slide level1 center">
+<section id="estadística-descriptiva" class="title-slide slide level1 center" data-background-color="#1B1449">
 <h1>Estadística descriptiva</h1>
 
 </section>
@@ -688,13 +687,13 @@ Diego Nieto Lugilde
 <span id="cb23-5"><a></a><span class="fu">sd</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -2.853655
-[1] -0.1242325
-[1] -0.276711
-[1] 2.000967
+<pre><code>[1] -1.897099
+[1] -0.0119461
+[1] -0.083776
+[1] 2.454536
         0%        25%        50%        75%       100% 
--2.8536553 -0.6768444 -0.2767110  0.4927987  2.0009671 
-[1] 0.9988091</code></pre>
+-1.8970986 -0.5782851 -0.0837760  0.7270345  2.4545359 
+[1] 1.010694</code></pre>
 </div>
 </div></div>
 </section>
@@ -736,10 +735,10 @@ Diego Nieto Lugilde
 <pre><code>grupo
 control tratado 
      15      15 
-  control   tratado 
- 9.761328 12.047266 
-  control   tratado 
- 9.704446 12.228919 </code></pre>
+ control  tratado 
+10.11518 11.76473 
+ control  tratado 
+10.02578 11.90122 </code></pre>
 </div>
 </div></div>
 </section>
@@ -764,8 +763,8 @@ control tratado
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -0.5455355
-[1] -0.5225141</code></pre>
+<pre><code>[1] -0.1422146
+[1] -0.35197</code></pre>
 </div>
 </div></div>
 <div class="callout callout-warning callout-style-simple">
@@ -779,12 +778,10 @@ control tratado
 </div>
 </div>
 </section>
-<section id="vamos-a-practicar-4" class="slide level2">
+<section id="vamos-a-practicar-4" class="slide level2 practica" data-background-color="#F2B705">
 <h2>Vamos a practicar</h2>
-<ul>
-<li>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-5" target="_blank">Parte 5. Estadística descriptiva y correlación</a></li>
-<li>Tiempo: 15 minutos</li>
-</ul>
+<p>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-5" target="_blank">Parte 5. Estadística descriptiva y correlación</a></p>
+<p><span class="tiempo">⏱ 15 minutos</span></p>
 </section>
 <section id="ejercicios-de-casa-homeworks" class="slide level2">
 <h2>Ejercicios de casa (Homeworks)</h2>
