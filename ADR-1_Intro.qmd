@@ -32,7 +32,7 @@ editor: source
   + t de Student y ANOVA
   + Paramétricos vs no paramétricos
 * Tema 4: Tidyverse
-  + Datos ordenados (`tidyr`) y texto (`stringr`)
+  + Datos ordenados (`tidyr`)
   + Manipular datos (`dplyr`)
   + Gráficos con `ggplot2`
 
@@ -545,9 +545,6 @@ df <- data.frame(
 * El espacio temporal en la memoria del equipo donde R guarda objetos mientras ejecuta un análisis (limitado por la memoria RAM)
 * Para enumerar objetos en la sesión de R: `ls()`
 * Para eliminar objetos de la sesión de R: `rm()`
-* Para guardar la sesión de R: `save.image()`
-* Para salir de la sesión de R: `q()`
-
 
 ```{r}
 #| echo: true
@@ -555,9 +552,11 @@ df <- data.frame(
 
 ls()
 rm(numeric_object, character_object)
-save.image()
-rm(list=ls())
 ```
+
+::: {.callout-tip appearance="simple"}
+No guardes la sesión al salir (*Tools > Global Options > General*: "Save workspace" en *Never*). Lo que importa es el **script**: con él puedes volver a crear todos los objetos.
+:::
 
 
 ## Directorio de trabajo (= carpeta del proyecto)

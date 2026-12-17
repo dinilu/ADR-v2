@@ -115,7 +115,7 @@ Aquí deberás usar la función `data.frame()`. Esta función acepta como argume
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-Usa la función `read.csv(path)`, donde `path` indica la ubicación del archivo en el disco duro y este argumento se introduce como una cadena de texto (entre comillas). Ten en cuenta que los datos se leen en la memoria RAM del ordenador para que R trabaje con ellos. Los cambios que realices en los datos se almacenan solo en la memoria (NO alteran el archivo de datos original). Esta y otras funciones relacionadas (`read.delim()`, `read.table()` y otras) devuelven un *data frame*. Desde la versión 4.0 de R, las columnas de texto se leen como `character` y ya no se convierten en `factor`, así que no necesitas la opción `as.is = T` que verás en código antiguo. Usa rutas relativas a la carpeta de tu proyecto (por ejemplo, `"data/Tema 1/Abundance.csv"`), nunca rutas absolutas del tipo `"C:/Users/..."`.
+Usa la función `read.csv(path)`, donde `path` indica la ubicación del archivo en el disco duro y este argumento se introduce como una cadena de texto (entre comillas). Ten en cuenta que los datos se leen en la memoria RAM del ordenador para que R trabaje con ellos. Los cambios que realices en los datos se almacenan solo en la memoria (NO alteran el archivo de datos original). Esta función devuelve un *data frame*. Desde la versión 4.0 de R, las columnas de texto se leen como `character` y ya no se convierten en `factor`, así que no necesitas la opción `as.is = T` que verás en código antiguo. Usa rutas relativas a la carpeta de tu proyecto (por ejemplo, `"data/Tema 1/Abundance.csv"`), nunca rutas absolutas del tipo `"C:/Users/..."`.
 :::
 
 

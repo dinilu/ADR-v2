@@ -30,7 +30,7 @@ editor: source
   + t de Student y ANOVA
   + Paramétricos vs no paramétricos
 * Tema 4: Tidyverse
-  + Datos ordenados (`tidyr`) y texto (`stringr`)
+  + Datos ordenados (`tidyr`)
   + Manipular datos (`dplyr`)
   + Gráficos con `ggplot2`
 
@@ -102,26 +102,9 @@ datos <- read.xlsx("data/mis_datos.xlsx", sheet = 1)
 
 ## ¿Puedo encontrar paquetes en algún otro sitio? {.smaller}
 
-Sí. Hay paquetes fuera de CRAN, en sitios como GitHub o GitLab. Se instalan con el paquete `devtools`:
+Sí. Hay paquetes fuera de CRAN, en sitios como GitHub o GitLab (se instalan con `devtools::install_github()`). En este curso **solo usaremos paquetes de CRAN**.
 
-:::: {.columns}
-::: {.column width="50%"}
 ![](img/Tema2/GitHub.png)
-:::
-::: {.column width="50%"}
-```{r}
-#| echo: true
-#| eval: false
-
-install.packages("devtools")
-library(devtools)
-
-install_github("colearendt/xlsx")
-## o
-devtools::install_github("colearendt/xlsx")
-```
-:::
-::::
 
 
 ## Vamos a practicar
@@ -190,19 +173,6 @@ x <- rnorm(10, 5, 3)
 names(x) <- paste0("tr_", 1:10)
 
 barplot(x)
-```
-
-
-## Gráficas de barras apiladas o paralelas
-
-```{r}
-#| echo: true
-
-x <- matrix(rnorm(30, 5, 3), nrow = 3, ncol = 10)
-colnames(x) <- paste0("tr_", 1:10)
-rownames(x) <- c("high", "med", "low")
-
-barplot(x, legend = TRUE)
 ```
 
 
@@ -450,7 +420,9 @@ dev.off()
 ![](img/Tema2/Example_figures.png)
 
 
-## ¿Como visualizo cuando tengo grandes cantidades de datos?
+## ¿Cómo visualizo grandes cantidades de datos?
+
+Con miles de puntos, usa colores **semitransparentes**: el cuarto argumento de `rgb()` es la opacidad (0 a 1)
 
 ```{r}
 #| output-location: column
@@ -460,24 +432,8 @@ dev.off()
 x <- rnorm(20000)
 y <- rnorm(20000)
 
-plot(x, y)
-
-```
-
-
-## ¿Como visualizo cuando tengo grandes cantidades de datos?
-
-```{r}
-#| output-location: column
-#| results: hold
-#| echo: true
-
-install.packages("hexbin") 
-library(hexbin)
-
-hbin <- hexbin(x, y, xbins = 40)
-
-plot(hbin)
+plot(x, y, pch = 16,
+     col = rgb(0, 0, 0, 0.05))
 ```
 
 

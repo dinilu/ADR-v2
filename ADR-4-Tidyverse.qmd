@@ -30,7 +30,7 @@ editor: source
   + t de Student y ANOVA
   + Paramétricos vs no paramétricos
 * Tema 4: Tidyverse
-  + Datos ordenados (`tidyr`) y texto (`stringr`)
+  + Datos ordenados (`tidyr`)
   + Manipular datos (`dplyr`)
   + Gráficos con `ggplot2`
 
@@ -163,78 +163,7 @@ separate(table3,
 ## Vamos a practicar
 
 * Ejercicios de clase: [Parte 1. Datos ordenados con `tidyr`](ADR-4-Ejercicios.qmd#parte-1){target="_blank"}
-* Tiempo: 10 minutos
-
-
-## Paquete `stringr`
-
-Se usa para manipular las columnas con texto
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-fruit
-
-str_which(fruit, 
-          "banana")
-```
-
-
-## Permite cambiar unos caracteres por otros
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-# Solo la primera "p" de cada palabra
-str_replace(fruit, 
-            "p", 
-            "-")
-
-# Todas las "p"
-str_replace_all(fruit, 
-                "p", 
-                "-")
-```
-
-
-## Permite cambiar una secuencia de valores por otra
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-fruit <- paste0("fruit_", 
-                fruit)
-
-str_replace(fruit, 
-            "fruit_",
-            "")
-```
-
-
-## Cambiar el texto a minúsculas o mayúsculas
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-head(sentences)
-
-str_to_lower(sentences)
-str_to_upper(sentences)
-```
-
-
-## Vamos a practicar
-
-* Ejercicios de clase: [Parte 2. Texto con `stringr`](ADR-4-Ejercicios.qmd#parte-2){target="_blank"}
-* Tiempo: 10 minutos
+* Tiempo: 15 minutos
 
 
 ## Paquete `dplyr`
@@ -291,20 +220,6 @@ mtcars |> count(cyl)
 mtcars |>
   group_by(cyl) |>
   summarize(avg = mean(mpg))
-```
-
-
-## Si necesito realizar el resumen en todas las columnas también es posible
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-mtcars |> summarize(
-            across(
-              everything(), 
-              mean))
 ```
 
 
@@ -365,23 +280,6 @@ mtcars |> rename(
 ```
 
 
-## Manipular los nombres de las filas también es mucho más sencillo
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-a <- rownames_to_column(mtcars, 
-                   var = "C")
-a
-
-# Y al revés
-column_to_rownames(a, 
-                   var = "C")
-```
-
-
 ## Crear columnas con condiciones y quedarse con los mayores
 
 ```{r}
@@ -422,7 +320,7 @@ maple |>
 
 ## Vamos a practicar
 
-* Ejercicios de clase: [Parte 3. Manipular datos con `dplyr`](ADR-4-Ejercicios.qmd#parte-3){target="_blank"}
+* Ejercicios de clase: [Parte 2. Manipular datos con `dplyr`](ADR-4-Ejercicios.qmd#parte-2){target="_blank"}
 * Tiempo: 15 minutos
 
 
@@ -460,22 +358,6 @@ ggplot(mpg,
            y = hwy,
            colour = class)) + 
   geom_point()
-```
-
-
-## Ahora con datos de los dos tipos
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-ggplot(mpg, 
-       aes(x = displ, 
-           y = hwy,
-           colour = class)) + 
-  geom_point() +
-  geom_line()
 ```
 
 
@@ -518,7 +400,7 @@ g
 
 ## Vamos a practicar
 
-* Ejercicios de clase: [Parte 4. Gráficos con `ggplot2`](ADR-4-Ejercicios.qmd#parte-4){target="_blank"}
+* Ejercicios de clase: [Parte 3. Gráficos con `ggplot2`](ADR-4-Ejercicios.qmd#parte-3){target="_blank"}
 * Tiempo: 15 minutos
 
 

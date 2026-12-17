@@ -34,7 +34,7 @@ library(tidyverse)
 
 # Parte 1: Datos ordenados con `tidyr` {#parte-1}
 
-*Tiempo orientativo en clase: 10 minutos.*
+*Tiempo orientativo en clase: 15 minutos.*
 
 **1. Lee el fichero `Abundance.csv` del tema 1 con la función `read_csv()` (con guion bajo) y guárdalo en un objeto llamado `abundancia`. Compara lo que se ve en la consola con lo que obtenías con `read.csv()`. ¿Qué tipo de objeto es ahora?**
 
@@ -48,19 +48,12 @@ En `pivot_longer()`, el argumento `cols` indica qué columnas se "apilan". Puede
 
 **3. Usa `pivot_wider()` para volver a la tabla original a partir de `abundancia_larga`. Comprueba con `dim()` que tiene las mismas dimensiones que `abundancia`.**
 
+**4. Usa `separate()` para dividir la columna `Species` de `abundancia` en dos columnas nuevas, `Genus` (género) y `Epithet` (epíteto específico). Usa el argumento `remove = FALSE` para conservar también la columna original.**
 
-# Parte 2: Texto con `stringr` {#parte-2}
-
-*Tiempo orientativo en clase: 10 minutos.*
-
-**1. Usa `separate()` para dividir la columna `Species` de `abundancia` en dos columnas nuevas, `Genus` (género) y `Epithet` (epíteto específico). Usa el argumento `remove = FALSE` para conservar también la columna original.**
-
-**2. Usa `table()` sobre la columna `Genus` de la tabla anterior para saber cuántas especies hay de cada género. ¿Qué género tiene más especies? (En la parte 3 verás `count()`, que hace lo mismo al estilo de *tidyverse*).**
-
-**3. *(Ampliación)* Usa `str_which()` para saber en qué filas de `abundancia` hay especies del género *Bromus*, y `str_replace()` para cambiar el texto `"Site"` por `"Sitio_"` en la columna `Site` de `abundancia_larga`.**
+**5. Usa `table()` sobre la columna `Genus` de la tabla anterior para saber cuántas especies hay de cada género. ¿Qué género tiene más especies? (En la parte 2 verás `count()`, que hace lo mismo al estilo de *tidyverse*).**
 
 
-# Parte 3: Manipular datos con `dplyr` {#parte-3}
+# Parte 2: Manipular datos con `dplyr` {#parte-2}
 
 *Tiempo orientativo en clase: 15 minutos.*
 
@@ -78,10 +71,10 @@ Encadena `group_by(Species)`, `summarize()` y `arrange()`. Dentro de `summarize(
 
 **3. *(Ampliación)* Usa `mutate()` para crear una columna `Rango_temp` con la diferencia entre la temperatura de julio y la de enero. Con `select()` y `arrange()`, muestra las tres parcelas con mayor rango de temperatura.**
 
-**4. Crea con `mutate()` e `if_else()` una columna `Acer` que diga `"Presente"` o `"Ausente"` en lugar de 1 y 0. Guarda el resultado en el mismo objeto (lo usarás en la parte 4) y cuenta cuántas parcelas hay de cada tipo con `count()`.**
+**4. Crea con `mutate()` e `if_else()` una columna `Acer` que diga `"Presente"` o `"Ausente"` en lugar de 1 y 0. Guarda el resultado en el mismo objeto (lo usarás en la parte 3) y cuenta cuántas parcelas hay de cada tipo con `count()`.**
 
 
-# Parte 4: Gráficos con `ggplot2` {#parte-4}
+# Parte 3: Gráficos con `ggplot2` {#parte-3}
 
 *Tiempo orientativo en clase: 15 minutos.*
 

@@ -30,7 +30,7 @@ editor: source
   + t de Student y ANOVA
   + Paramétricos vs no paramétricos
 * Tema 4: Tidyverse
-  + Datos ordenados (`tidyr`) y texto (`stringr`)
+  + Datos ordenados (`tidyr`)
   + Manipular datos (`dplyr`)
   + Gráficos con `ggplot2`
 
@@ -201,13 +201,11 @@ t.test(x, y, paired = TRUE)
 x <- rnorm(30, 5, 1)
 y <- rnorm(30, 6, 1)
 
-# ¿x es más grande que y?
-test <- t.test(x, y) 
+test <- t.test(x, y)
 
-str(test)
+# Se extraen partes con $
 test$p.value
-test$conf.int[2]
-test[[3]]
+test$conf.int
 ```
 
 
@@ -271,7 +269,6 @@ Escribe siempre en un comentario qué hipótesis estás comprobando y revisa con
 | 1 muestra              | t Student (1 muestra) | Wilcoxon (1 muestra)    |
 | 2 muestras dependientes | t Student (pareado)  | Wilcoxon (pareado)      |
 | 2 muestras independientes |	t Student (no pareado) | U Mann-Whitney |
-| > 2 muestras dependientes |	ANOVA de medidas repetidas | Friedman      |
 | > 2 muestras independientes | ANOVA de una vía | Kruskal-Wallis          |
 | Correlación entre dos variables | Pearson      | Spearman                |
 
@@ -280,7 +277,6 @@ Escribe siempre en un comentario qué hipótesis estás comprobando y revisa con
 
 * Normalidad
   + `shapiro.test(x)`
-  + `ks.test(x, y = c("pnorm", "pgamma", "pbinom"))`
 * Homocedasticidad (varianzas iguales en los grupos)
   + `var.test(x, y)`
 
