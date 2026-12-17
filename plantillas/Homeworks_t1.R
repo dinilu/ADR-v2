@@ -2,8 +2,6 @@
 # Análisis de datos con R - Máster en Gestión Ambiental y Biodiversidad (UCO)
 # Homeworks del tema 1: Introducción a R
 #
-# Fecha de entrega:   
-#
 # Uso de IA: (borra la opción que no corresponda)
 #   - No he usado IA en este script.
 #   - He usado IA en los bloques marcados con "# IA:" (indico qué le pedí).
