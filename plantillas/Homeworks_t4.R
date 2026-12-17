@@ -81,6 +81,18 @@
 
 
 
+# Ejercicio 6
+# Escribe un párrafo de resultados (de 5 a 10 líneas, como comentario al
+# final de esta parte) tal y como lo pondrías en la sección de resultados de
+# un artículo o de tu TFM. Incluye qué encontraste, el sentido y la magnitud
+# de las diferencias (medias de cada especie) y el resultado del test entre
+# paréntesis, y termina con qué puede significar para estas especies.
+
+
+# Respuesta: 
+
+
+
 
 # Parte 2 - Una figura con varios paneles --------------------------------------
 

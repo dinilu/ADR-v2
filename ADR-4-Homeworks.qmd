@@ -46,6 +46,14 @@ En este homework vas a rehacer con *tidyverse* un análisis que ya hiciste en R 
 
 **5. Ajusta de nuevo la ANOVA de `bio_1` entre las tres especies (puedes usar `aov()` con la tabla filtrada) y escribe la interpretación con la [plantilla](normas.qmd#plantilla): F, grados de libertad, p, qué especie vive en sitios más cálidos y cuánto más.**
 
+**6. Escribe un párrafo de resultados (de 5 a 10 líneas, como comentario al final de esta parte) tal y como lo pondrías en la sección de resultados de un artículo o de tu TFM. Incluye qué encontraste, el sentido y la magnitud de las diferencias (medias de cada especie) y el resultado del test entre paréntesis, y termina con qué puede significar para estas especies.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+Un ejemplo de cómo se escribe, con otros datos: *"Los pinos de la ladera norte fueron más altos (14,1 m de media) que los de la ladera sur (11,8 m; t de Student, t = 3,2, gl = 38, p = 0,003), probablemente por la mayor disponibilidad de agua en las laderas de umbría."* Escribe frases completas, sin copiar la salida de R, y no pongas `p = 0`: si es muy pequeña, escribe `p < 0,001`.
+:::
+
 
 ## Parte 2 - Una figura con varios paneles
 
@@ -65,5 +73,5 @@ En este homework vas a rehacer con *tidyverse* un análisis que ya hiciste en R 
 > ¿Qué versión te resulta más fácil de leer? ¿Cuál preferirías usar en tu TFM? Razona tu respuesta.
 
 ::: {.nav-paginas}
-[← Ejercicios del tema 4](ADR-4-Ejercicios.qmd) [Homework final →](ADR-Homework-final.qmd)
+[← Ejercicios del tema 4](ADR-4-Ejercicios.qmd) [Inicio →](index.qmd)
 :::

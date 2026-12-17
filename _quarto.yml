@@ -43,11 +43,6 @@ website:
             text: "Ejercicios de clase"
           - href: ADR-4-Homeworks.qmd
             text: "Homeworks"
-          - text: "---"
-          - href: cuestionario.qmd
-            text: "Cuestionario final (ejemplos)"
-          - href: ADR-Homework-final.qmd
-            text: "Homework final"
       - href: normas.qmd
         text: Normas
       - href: datos.qmd

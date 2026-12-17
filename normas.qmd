@@ -14,7 +14,7 @@ Esta página reúne las normas comunes a todos los temas. Léela al empezar el c
 |---|---|---|
 | Ejercicios de clase (un script por tema) | 10 % | Por **entrega completa y razonada**: cuenta que lo hayas intentado todo y comentado tus resultados, no que todo esté bien. Son tu práctica, equivocarse aquí es parte del aprendizaje. |
 | Homeworks (un script por tema) | 80 % | Se valora **tanto la interpretación como el código**: que el script funcione, que las figuras sean claras y, sobre todo, que expliques qué decides y qué concluyes. |
-| Cuestionario final | 10 % | Preguntas sobre los fundamentos y sobre leer código y salidas de R (qué devuelve esta línea, qué concluyes de este `t.test`, dónde está el error). Mira las [preguntas de ejemplo](cuestionario.qmd). |
+| Cuestionario final | 10 % | Preguntas sobre los fundamentos y sobre leer código y salidas de R (qué devuelve esta línea, qué concluyes de este `t.test`, dónde está el error). Se hace en Moodle. |
 
 Los homeworks se entregan en Moodle **antes de la clase siguiente**. Al empezar cada clase dedicaremos unos minutos a los errores más repetidos en el homework anterior; el comentario individual que recibas se centrará en lo propio de tu entrega.
 

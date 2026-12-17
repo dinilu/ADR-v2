@@ -90,30 +90,6 @@ Datos ordenados con `tidyr`, manipular tablas con `dplyr` y gráficos con `ggplo
 :::
 :::
 
-::: {.g-col-12 .g-col-md-6 .sesion-card .extra-card}
-::: {.sesion-body}
-### `<i class="bi bi-ui-checks"></i>`{=html} Cuestionario final {.unlisted}
-
-Preguntas cortas sobre lo visto en clase: interpretar una salida de R, elegir el test adecuado o encontrar un error.
-
-::: {.sesion-botones}
-[Preguntas de ejemplo](cuestionario.qmd){.btn .btn-sm .btn-uco-outline target="_blank"}
-:::
-:::
-:::
-
-::: {.g-col-12 .g-col-md-6 .sesion-card .extra-card}
-::: {.sesion-body}
-### `<i class="bi bi-flag-fill"></i>`{=html} Homework final {.unlisted}
-
-Tu propia pregunta, respondida con una figura, un contraste y un párrafo de resultados.
-
-::: {.sesion-botones}
-[Ver el enunciado](ADR-Homework-final.qmd){.btn .btn-sm .btn-uco-outline target="_blank"}
-:::
-:::
-:::
-
 ::::
 
 [Esta web está hecha con [Quarto](https://quarto.org/docs/websites){target="_blank"}. Las imágenes de cabecera de cada tema están dibujadas con R.]{.small .text-muted}
