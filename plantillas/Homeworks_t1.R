@@ -2,7 +2,6 @@
 # Análisis de datos con R - Máster en Gestión Ambiental y Biodiversidad (UCO)
 # Homeworks del tema 1: Introducción a R
 #
-# Nombre y apellidos: 
 # Fecha de entrega:   
 #
 # Uso de IA: (borra la opción que no corresponda)
