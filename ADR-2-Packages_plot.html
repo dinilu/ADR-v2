@@ -13,7 +13,7 @@
   <meta name="generator" content="quarto-1.6.43">
 
   <meta name="author" content="Diego Nieto Lugilde">
-  <title>Paquetes y graficado en R</title>
+  <title>Paquetes, gráficos y estadística descriptiva en R</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -198,7 +198,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Paquetes y graficado en R</h1>
+  <h1 class="title">Paquetes, gráficos y estadística descriptiva en R</h1>
   <p class="subtitle">Análisis de datos con R</p>
 
 <div class="quarto-title-authors">
@@ -223,15 +223,15 @@ Diego Nieto Lugilde
 <li>Sesión, proyectos y directorio de trabajo</li>
 <li>Leer y escribir ficheros de datos</li>
 </ul></li>
-<li>Tema 2: Paquetes y gráficos
+<li>Tema 2: Paquetes, gráficos y estadística descriptiva
 <ul>
 <li>Instalar y usar paquetes (CRAN y GitHub)</li>
-<li>Gráficos con R base</li>
-<li>Personalizar, añadir elementos y guardar gráficos</li>
-</ul></li>
-<li>Tema 3: Estadística descriptiva y contraste de hipótesis
-<ul>
+<li>Gráficos con R base: personalizar, añadir elementos y guardar</li>
 <li>Estadística descriptiva</li>
+</ul></li>
+<li>Tema 3: Contraste de hipótesis
+<ul>
+<li>¿Qué es un contraste? Hipótesis nula y valor p</li>
 <li>t de Student, ANOVA y correlación</li>
 <li>Paramétricos vs no paramétricos</li>
 </ul></li>
@@ -718,6 +718,84 @@ Diego Nieto Lugilde
 </div>
 </div>
 </div></div>
+</section></section>
+<section>
+<section id="estadística-descriptiva" class="title-slide slide level1 center">
+<h1>Estadística descriptiva</h1>
+
+</section>
+<section id="ya-hemos-visto-algunas-funciones-en-los-ejercicios-de-la-clase-anterior" class="slide level2">
+<h2>Ya hemos visto algunas funciones en los ejercicios de la clase anterior</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb26-2"><a></a></span>
+<span id="cb26-3"><a></a><span class="fu">min</span>(x); <span class="fu">mean</span>(x); <span class="fu">median</span>(x); <span class="fu">max</span>(x)</span>
+<span id="cb26-4"><a></a><span class="fu">quantile</span>(x)</span>
+<span id="cb26-5"><a></a><span class="fu">sd</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -1.534228
+[1] 0.1953039
+[1] 0.003210292
+[1] 2.18839
+          0%          25%          50%          75%         100% 
+-1.534228253 -0.463060327  0.003210292  1.023534741  2.188390056 
+[1] 1.023764</code></pre>
+</div>
+</div></div>
+</section>
+<section id="algunas-de-ellas-para-hacerlo-de-forma-gráfica" class="slide level2">
+<h2>Algunas de ellas para hacerlo de forma gráfica</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>))</span>
+<span id="cb28-2"><a></a><span class="fu">hist</span>(x)</span>
+<span id="cb28-3"><a></a><span class="fu">boxplot</span>(x, x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">50</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-25-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img data-src="ADR-2-Packages_plot_files/figure-revealjs/unnamed-chunk-25-1.png" width="288"></a></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="resumir-por-grupos-table-y-tapply" class="slide level2 smaller">
+<h2>Resumir por grupos: <code>table()</code> y <code>tapply()</code></h2>
+<p>Para informar del <strong>sentido y la magnitud</strong> de una diferencia necesitamos los valores de cada grupo</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a></a>peso <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="dv">10</span>), <span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="dv">12</span>))</span>
+<span id="cb29-2"><a></a>grupo <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"tratado"</span>), <span class="at">each =</span> <span class="dv">15</span>)</span>
+<span id="cb29-3"><a></a></span>
+<span id="cb29-4"><a></a><span class="co"># ¿Cuántos datos hay en cada grupo?</span></span>
+<span id="cb29-5"><a></a><span class="fu">table</span>(grupo)</span>
+<span id="cb29-6"><a></a></span>
+<span id="cb29-7"><a></a><span class="co"># Media y mediana de cada grupo</span></span>
+<span id="cb29-8"><a></a><span class="fu">tapply</span>(peso, grupo, mean)</span>
+<span id="cb29-9"><a></a><span class="fu">tapply</span>(peso, grupo, median)</span>
+<span id="cb29-10"><a></a></span>
+<span id="cb29-11"><a></a><span class="co"># Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>grupo
+control tratado 
+     15      15 
+ control  tratado 
+10.03008 11.94278 
+  control   tratado 
+ 9.696164 11.840131 </code></pre>
+</div>
+</div></div>
+</section>
+<section id="vamos-a-practicar-4" class="slide level2">
+<h2>Vamos a practicar</h2>
+<ul>
+<li>Ejercicios de clase: <a href="./ADR-2-Ejercicios.html#parte-5" target="_blank">Parte 5. Estadística descriptiva</a></li>
+<li>Tiempo: 10 minutos</li>
+</ul>
 </section>
 <section id="ejercicios-de-casa-homeworks" class="slide level2">
 <h2>Ejercicios de casa (Homeworks)</h2>

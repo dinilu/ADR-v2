@@ -163,6 +163,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#parte-2" id="toc-parte-2" class="nav-link" data-scroll-target="#parte-2">Parte 2: Gráficos básicos</a></li>
   <li><a href="#parte-3" id="toc-parte-3" class="nav-link" data-scroll-target="#parte-3">Parte 3: Personalizar y añadir elementos a un gráfico</a></li>
   <li><a href="#parte-4" id="toc-parte-4" class="nav-link" data-scroll-target="#parte-4">Parte 4: Guardar gráficos</a></li>
+  <li><a href="#parte-5" id="toc-parte-5" class="nav-link" data-scroll-target="#parte-5">Parte 5: Estadística descriptiva</a></li>
   </ul>
 </nav>
     </div>
@@ -172,7 +173,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Análisis de datos con R</h1>
-<p class="subtitle lead">Ejercicios de gráficos en R</p>
+<p class="subtitle lead">Ejercicios de paquetes, gráficos y estadística descriptiva en R</p>
 </div>
 
 
@@ -207,19 +208,10 @@ Nota
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por <strong>entrega completa y razonada</strong>, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado <code>Ejercicios_t2.R</code>. Organízalo con comentarios en castellano (con una almohadilla <code>#</code> delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.</p>
+<p>Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por <strong>entrega completa y razonada</strong>, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado <code>Ejercicios_t2.R</code>. Organízalo con comentarios en castellano (con una almohadilla <code>#</code> delante) seguidos del código de cada ejercicio. Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.</p>
 <p>Cada parte indica un tiempo orientativo para hacerla en clase. Los ejercicios marcados como <em>(Ampliación)</em> son para quien termine antes o quiera practicar más en casa: la entrega está completa sin ellos.</p>
-<p>Usa la misma plantilla que en el tema 1 (<a href="plantillas/Ejercicios_t1.R" download="Ejercicios_t1.R">Ejercicios_t1.R</a>): copia la cabecera y la estructura, y cambia el título, el nombre del fichero (<code>Ejercicios_t2.R</code>) y las partes y ejercicios por los de este tema.</p>
+<p>Para empezar, descarga la plantilla <a href="plantillas/Ejercicios_t2.R" download="Ejercicios_t2.R">Ejercicios_t2.R</a>: tiene la cabecera (fecha y declaración de uso de IA) y el enunciado de cada ejercicio, con un hueco para tu código y tu respuesta. Guárdala en la carpeta de tu proyecto de RStudio y complétala.</p>
 <p>Antes de entregar, repasa la <a href="./normas.html#antes-de-entregar">lista “antes de entregar”</a> y las normas de <a href="./normas.html#ia">uso de IA</a> (marca con <code># IA:</code> el código escrito o corregido por una IA).</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parte 1</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejercicio 1</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">40</span>, <span class="at">by =</span> <span class="dv">2</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejercicio 2</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">40</span>, <span class="at">by =</span> <span class="sc">-</span><span class="dv">2</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Este código da error porque especifiqué algo mal :)</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
 </div>
 </div>
 </div>
@@ -370,10 +362,10 @@ Pista
 <div class="callout-body-container callout-body">
 <p>Los cambios que haces con <code>par()</code> se quedan activos para todos los gráficos siguientes hasta que los deshagas. Puedes volver a un solo gráfico con <code>par(mfrow = c(1, 1))</code>, o guardar la configuración original antes de cambiarla y restaurarla al final:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))  <span class="co"># op guarda la configuración anterior</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(y)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(w)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)                     <span class="co"># vuelve a la configuración anterior</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))  <span class="co"># op guarda la configuración anterior</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(y)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(w)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)                     <span class="co"># vuelve a la configuración anterior</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 </div>
@@ -399,6 +391,27 @@ Pista
 </div>
 </div>
 </div>
+</section>
+<section id="parte-5" class="level1">
+<h1>Parte 5: Estadística descriptiva</h1>
+<p><em>Tiempo orientativo en clase: 10 minutos.</em></p>
+<p><strong>1. Carga en R el fichero de datos <code>Mammal data.csv</code> (está en <a href="data/Tema 3.zip">Tema 3.zip</a>). En ese fichero tenemos un tabla con las coordenadas geográficas de ciertos puntos (Longitud y Latitud), los datos de riqueza de especies de mamíferos que hay en cada uno de esos puntos, así como los valores de 19 variables bioclimáticas (bio_1 a bio_19) y la elevación media y su desviación estandar.</strong></p>
+<ol type="a">
+<li>Dibuja las coordenadas geográficas de la tabla de riqueza de mamíferos.</li>
+<li>Cambia el tipo de puntos del gráfico para representar cuadrados, en lugar de círculos.</li>
+<li>Modifica el comando para que cada cuadrado se represente de un tamaño diferente, en función del número de especies de mamíferos que viven en cada localidad. Cuadrados más pequeños en los sitios con menos especies y cuadrados más grandes en los sitios con más especies.</li>
+<li><em>(Ampliación)</em> Guarda el gráfico anterior como un fichero .pdf.</li>
+</ol>
+<p><strong>2. Calcula el valor medio, la mediana, la desviación típica, el mínimo y el máximo de la variable “bio_1”. ¿En qué unidades está? (consulta el <a href="./datos.html">diccionario de datos</a>)</strong></p>
+<p><strong>3. <em>(Ampliación)</em> Usa la función <code>apply()</code> combinada con las funciones <code>min</code>, <code>max</code> y <code>mean</code> para calcular los valores mínimos, maximos y medios de las 19 variables bioclimáticas (bio_1 a bio_19).</strong></p>
+<p><strong>4. Ciertas funciones pueden operar sobre distintos tipos de objetos. Por ejemplo, <code>summary</code> si se usa sobre un vector te devuelve los valores correspondientes al mínimo, primer cuartil, mediana (segundo cuartil), media, tercer cuartil y valor máximo.</strong></p>
+<ol type="a">
+<li>Ejecuta la función <code>summary()</code> sobre la variable <code>bio_1</code> del <code>data.frame</code> de datos.</li>
+<li>Prueba a ejecutar la función <code>summary()</code> directamente sobre el <code>data.frame</code> de datos sin especificar la columna de datos <code>bio_1</code>.</li>
+</ol>
+<blockquote class="blockquote">
+<p>¿Concuerdan los datos calculados con los valores calculados en el ejercicio 2? ¿Tiene sentido el resultado del comando 4.b?</p>
+</blockquote>
 
 
 </section>

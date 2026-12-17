@@ -205,18 +205,9 @@ Nota
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle <strong>antes de la clase siguiente</strong>. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado <code>Homeworks_t2.R</code>. Organízalo con comentarios en castellano (con una almohadilla <code>#</code> delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.</p>
-<p>Usa la misma plantilla que en el tema 1 (<a href="plantillas/Homeworks_t1.R" download="Homeworks_t1.R">Homeworks_t1.R</a>): copia la cabecera y la estructura, y cambia el título, el nombre del fichero (<code>Homeworks_t2.R</code>) y las partes y ejercicios por los de este tema.</p>
+<p>Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle <strong>antes de la clase siguiente</strong>. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado <code>Homeworks_t2.R</code>. Organízalo con comentarios en castellano (con una almohadilla <code>#</code> delante) seguidos del código de cada ejercicio. Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.</p>
+<p>Para empezar, descarga la plantilla <a href="plantillas/Homeworks_t2.R" download="Homeworks_t2.R">Homeworks_t2.R</a>: tiene la cabecera (fecha y declaración de uso de IA) y el enunciado de cada ejercicio, con un hueco para tu código y tu respuesta. Guárdala en la carpeta de tu proyecto de RStudio y complétala.</p>
 <p>Antes de entregar, repasa la <a href="./normas.html#antes-de-entregar">lista “antes de entregar”</a> y las normas de <a href="./normas.html#ia">uso de IA</a> (marca con <code># IA:</code> el código escrito o corregido por una IA). Cuando interpretes un test o una figura, sigue la <a href="./normas.html#plantilla">plantilla de interpretación</a>.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parte 1</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejercicio 1</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">40</span>, <span class="at">by =</span> <span class="dv">2</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejercicio 2</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">40</span>, <span class="at">by =</span> <span class="sc">-</span><span class="dv">2</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Este código da error porque especifiqué algo mal :)</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
 </div>
 </div>
 </div>
@@ -234,26 +225,26 @@ Nota
 <h2 class="anchored" data-anchor-id="parte-2---revisa-este-código-de-ia">Parte 2 - Revisa este código de IA</h2>
 <p>Un estudiante pidió a una IA que le ayudara con un análisis parecido al de la parte 1, pero con el fichero <code>Traits.csv</code> del tema 1. Este es el script que le devolvió. Parece razonable, pero tiene <strong>varios errores</strong>: unos impiden que se ejecute y otros no dan ningún mensaje de error pero producen figuras o conclusiones equivocadas.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Código generado por una IA a partir de esta petición:</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># "Con los datos Traits.csv del tema 1, dibuja los histogramas de altura y SLA</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#  con el mismo número de barras, y un gráfico de altura frente a SLA con su</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#  recta de regresión. Dime si hay relación entre las dos variables."</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>traits <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 1/Traits.csv"</span>)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Histogramas con el mismo número de barras</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(traits<span class="sc">$</span>height, <span class="at">breaks =</span> <span class="dv">6</span>, <span class="at">main =</span> <span class="st">"Altura"</span>, <span class="at">xlab =</span> <span class="st">"Altura"</span>)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(traits<span class="sc">$</span>SLA, <span class="at">breaks =</span> <span class="dv">6</span>, <span class="at">main =</span> <span class="st">"SLA"</span>, <span class="at">xlab =</span> <span class="st">"SLA"</span>)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Relación entre altura y SLA</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(traits<span class="sc">$</span>Height, traits<span class="sc">$</span>SLA, <span class="at">pch =</span> <span class="dv">19</span>,</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Altura"</span>, <span class="at">ylab =</span> <span class="st">"Superficie foliar específica (SLA)"</span>)</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="fu">lm</span>(traits<span class="sc">$</span>Height <span class="sc">~</span> traits<span class="sc">$</span>SLA), <span class="at">col =</span> <span class="st">"red"</span>)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(traits<span class="sc">$</span>Height, traits<span class="sc">$</span>SLA)</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Conclusión: la correlación es negativa (r = -0,48), así que no hay</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co"># relación entre la altura y la SLA.</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Código generado por una IA a partir de esta petición:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># "Con los datos Traits.csv del tema 1, dibuja los histogramas de altura y SLA</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#  con el mismo número de barras, y un gráfico de altura frente a SLA con su</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#  recta de regresión. Dime si hay relación entre las dos variables."</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>traits <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 1/Traits.csv"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Histogramas con el mismo número de barras</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(traits<span class="sc">$</span>height, <span class="at">breaks =</span> <span class="dv">6</span>, <span class="at">main =</span> <span class="st">"Altura"</span>, <span class="at">xlab =</span> <span class="st">"Altura"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(traits<span class="sc">$</span>SLA, <span class="at">breaks =</span> <span class="dv">6</span>, <span class="at">main =</span> <span class="st">"SLA"</span>, <span class="at">xlab =</span> <span class="st">"SLA"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Relación entre altura y SLA</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(traits<span class="sc">$</span>Height, traits<span class="sc">$</span>SLA, <span class="at">pch =</span> <span class="dv">19</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Altura"</span>, <span class="at">ylab =</span> <span class="st">"Superficie foliar específica (SLA)"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="fu">lm</span>(traits<span class="sc">$</span>Height <span class="sc">~</span> traits<span class="sc">$</span>SLA), <span class="at">col =</span> <span class="st">"red"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(traits<span class="sc">$</span>Height, traits<span class="sc">$</span>SLA)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Conclusión: la correlación es negativa (r = -0,48), así que no hay</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># relación entre la altura y la SLA.</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><strong>1. Copia el script en tu fichero debajo de un comentario <code># Parte 2</code>. Ejecútalo línea a línea y localiza todos los errores que encuentres (hay al menos cuatro, contando la conclusión).</strong></p>
 <p><strong>2. Corrige cada error y escribe encima de cada corrección un comentario que explique qué estaba mal y cómo te diste cuenta.</strong></p>

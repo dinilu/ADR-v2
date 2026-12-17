@@ -206,25 +206,16 @@ Nota
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle <strong>antes de la clase siguiente</strong>. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado <code>Homeworks_t3.R</code>. Organízalo con comentarios en castellano (con una almohadilla <code>#</code> delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.</p>
-<p>Usa la misma plantilla que en el tema 1 (<a href="plantillas/Homeworks_t1.R" download="Homeworks_t1.R">Homeworks_t1.R</a>): copia la cabecera y la estructura, y cambia el título, el nombre del fichero (<code>Homeworks_t3.R</code>) y las partes y ejercicios por los de este tema.</p>
+<p>Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle <strong>antes de la clase siguiente</strong>. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado <code>Homeworks_t3.R</code>. Organízalo con comentarios en castellano (con una almohadilla <code>#</code> delante) seguidos del código de cada ejercicio. Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.</p>
+<p>Para empezar, descarga la plantilla <a href="plantillas/Homeworks_t3.R" download="Homeworks_t3.R">Homeworks_t3.R</a>: tiene la cabecera (fecha y declaración de uso de IA) y el enunciado de cada ejercicio, con un hueco para tu código y tu respuesta. Guárdala en la carpeta de tu proyecto de RStudio y complétala.</p>
 <p>Antes de entregar, repasa la <a href="./normas.html#antes-de-entregar">lista “antes de entregar”</a> y las normas de <a href="./normas.html#ia">uso de IA</a> (marca con <code># IA:</code> el código escrito o corregido por una IA). Cuando interpretes un test o una figura, sigue la <a href="./normas.html#plantilla">plantilla de interpretación</a>.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parte 1</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejercicio 1</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">40</span>, <span class="at">by =</span> <span class="dv">2</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejercicio 2</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">40</span>, <span class="at">by =</span> <span class="sc">-</span><span class="dv">2</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Este código da error porque especifiqué algo mal :)</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
 </div>
 </div>
 </div>
 <section id="parte-1-gráficos-descriptivos" class="level1">
 <h1>Parte 1: Gráficos descriptivos</h1>
 <p><strong>El conjunto de datos <code>Maple data.csv</code> contiene información sobre la localización (Longitud -X-, Latitud -Y- y Elevación) de un conjunto de parcelas donde se han medido varias características abióticas (Temperaturas, Precipitación, pH del suelo, y relación C:N del suelo), así como la presencia/ausencia de la especie <em>Acer campestre</em>.</strong></p>
-<p><strong>1. Carga estos datos en la sesión de R y explora los datos.</strong> a. ¿Cuantas parcelas de muestreo hay? b. ¿Que porcentaje de parcelas incluyen la especie <em>Acer campestre</em>? c.&nbsp;¿Hay datos ausentes (NAs) en alguna de las variables? d.&nbsp;¿Cuantos datos faltan para cada variable?. e. ¿Cuales son los valores mínimos, medios y máximos de cada variable predictora?</p>
+<p><strong>1. Carga estos datos en la sesión de R y explora los datos.</strong> a. ¿Cuántas parcelas de muestreo hay? b. ¿Qué porcentaje de parcelas incluyen la especie <em>Acer campestre</em>? c.&nbsp;¿Hay datos ausentes (NAs) en alguna de las variables? d.&nbsp;¿Cuántos datos faltan para cada variable?. e. ¿Cuáles son los valores mínimos, medios y máximos de cada variable predictora?</p>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -241,10 +232,10 @@ Pista
 </div>
 </div>
 </div>
-<p><strong>2. Dibuja la localización (Coordinadas X e Y) de cada parcela de muestreo. Las parcelas que tienen presente a la especie <em>Acer campestre</em> dibújalas de color rojo y el resto de parcelas de color gris.</strong></p>
+<p><strong>2. Dibuja la localización (coordenadas X e Y) de cada parcela de muestreo. Las parcelas que tienen presente a la especie <em>Acer campestre</em> dibújalas de color rojo y el resto de parcelas de color gris.</strong></p>
 <p><strong>3. Utiliza la siguiente línea de código para dividir el área de gráficos en 6 partes <code>par(mfrow=c(2, 3))</code>. A continuación dibuja un histograma para cada una de las variables abióticas (temperaturas, precipitaciones, pH y C:N del suelo).</strong></p>
-<p><strong>4. Analizando los gráficos ¿Cuales de las variables presentarían una distribución normal?</strong></p>
-<p><strong>5. Ejecuta el código <code>par(mfrow=c(1,1))</code> para representar un sólo gráfico en el área de dibujo. A continuación, dibuja el histograma de los valores de la variable <code>Temp_jan</code> en los sitios donde no aparece la especie <em>Acer campestre</em> poniendo las barras de color gris. Después, dibuja un nuevo histograma para la misma variable pero en los sitios en los que si aparece <em>Acer campestre</em>, en esta ocasión pon las barras de color rojo y usa el argumento <code>add=T</code> para que dibuje el histograma encima del histograma anterior.</strong></p>
+<p><strong>4. Analizando los gráficos ¿Cuáles de las variables presentarían una distribución normal?</strong></p>
+<p><strong>5. Ejecuta el código <code>par(mfrow=c(1,1))</code> para representar un solo gráfico en el área de dibujo. A continuación, dibuja el histograma de los valores de la variable <code>Temp_jan</code> en los sitios donde no aparece la especie <em>Acer campestre</em> poniendo las barras de color gris. Después, dibuja un nuevo histograma para la misma variable pero en los sitios en los que sí aparece <em>Acer campestre</em>, en esta ocasión pon las barras de color rojo y usa el argumento <code>add=T</code> para que dibuje el histograma encima del histograma anterior.</strong></p>
 <p><strong>6. Viendo el gráfico ¿Crees que hay diferencias significativas en las condiciones de temperatura de enero entre las parcelas donde vive <em>Acer campestre</em> de las que no?</strong></p>
 <p><strong>7. Repite los ejercicios 5 y 6, pero con la variable <em>pH</em>.</strong></p>
 </section>
@@ -256,7 +247,11 @@ Pista
 </blockquote>
 <p><strong>2. Utiliza una función de contraste de hipótesis (i.e.&nbsp;t.test o wilcox.test, dependiendo de la normalidad de las variables) para comprobar si alguna de las variables analizadas podría explicar la presencia/ausencia de <em>Acer campestre</em>. Para ello deberéis indicarle al test los valores de la variable en las parcelas con <em>Acer campestre</em> y sin <em>Acer campestre</em>. Escribe un comentario en el código indicando si aprecias diferencias significativas entre los valores de la variable en los sitios donde está la especie y los que no.</strong></p>
 <blockquote class="blockquote">
-<p>Para cada test, usa la <a href="./normas.html#plantilla">plantilla de interpretación</a>: no basta con decir que hay diferencias, indica en qué grupo es mayor la variable y cuánto (medias o medianas de cada grupo, con <code>tapply()</code>). Si para alguna variable usas <code>t.test()</code>, comprueba antes con <code>var.test()</code> si las varianzas de los dos grupos son iguales y explica si mantienes la corrección de Welch (la opción por defecto) o usas <code>var.equal = TRUE</code>.</p>
+<p>Haz el test para todas las variables, pero no hace falta interpretarlas todas con el mismo detalle:</p>
+<ul>
+<li><strong>Para todas las variables</strong>, resume los resultados en una tabla como comentario, con una fila por variable y estas columnas: test usado, estadístico (W o t), p, y mediana (o media) con y sin <em>Acer campestre</em>.</li>
+<li><strong>Elige las dos variables que te parezcan más interesantes</strong> y, para ellas, escribe la interpretación completa con la <a href="./normas.html#plantilla">plantilla de interpretación</a>: no basta con decir que hay diferencias, indica en qué grupo es mayor la variable y cuánto (medias o medianas de cada grupo, con <code>tapply()</code>). Explica también por qué las has elegido. Si para alguna variable usas <code>t.test()</code>, comprueba antes con <code>var.test()</code> si las varianzas de los dos grupos son iguales y explica si mantienes la corrección de Welch (la opción por defecto) o usas <code>var.equal = TRUE</code>.</li>
+</ul>
 </blockquote>
 <p><strong>3. Carga el fichero <code>beetles.xlsx</code>. Este conjunto de datos lo he extraído del paquete <code>KnowBR</code> y tiene información de observaciones de diferentes especies de escarabajos en la Península Ibérica y Baleares. Además, le he incorporado los valores de 19 variables bioclimáticas en cada una de las observaciones (consulta su significado y unidades en el <a href="./datos.html">diccionario de datos</a>).</strong></p>
 <ol type="a">
@@ -268,7 +263,7 @@ Pista
 </blockquote>
 <ol start="3" type="a">
 <li><p>Repite el ejercicio con las variables <code>bio_7</code> (rango de temperaturas anual) y <code>bio_12</code> (precipitación anual)</p></li>
-<li><p>Repite la comparación de <code>bio_1</code> con la alternativa no paramétrica de la ANOVA, <code>kruskal.test()</code>. ¿Llegas a la misma conclusión? ¿Qué test te parece más adecuado para estos datos y por qué?</p></li>
+<li><p><em>(Ampliación)</em> Repite la comparación de <code>bio_1</code> con la alternativa no paramétrica de la ANOVA, <code>kruskal.test()</code>. ¿Llegas a la misma conclusión? ¿Qué test te parece más adecuado para estos datos y por qué?</p></li>
 </ol>
 <blockquote class="blockquote">
 <p>No olvides escribir el código y los comentarios con la explicación de tu interpretación de los resultados.</p>
@@ -278,29 +273,29 @@ Pista
 <h1>Parte 3: Revisa este código de IA</h1>
 <p>Un estudiante pidió a una IA que comprobara si <em>Acer campestre</em> vive en parcelas con veranos más cálidos. Este es el script que le devolvió. Se ejecuta sin errores, pero <strong>tiene varios problemas</strong> que llevan a una conclusión equivocada.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Código generado por una IA a partir de esta petición:</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># "Con Maple data.csv, comprueba si la temperatura de julio es MAYOR en las</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#  parcelas donde está Acer campestre que en las que no está, y dame la conclusión."</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>maple <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 3/Maple data.csv"</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Normalidad</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(maple<span class="sc">$</span>Temp_july)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># p &lt; 2.2e-16: la variable no es normal, así que usamos Wilcoxon</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Separamos las parcelas con y sin Acer</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>con_acer <span class="ot">&lt;-</span> maple[maple<span class="sc">$</span>Acer.campestre <span class="sc">==</span> <span class="dv">1</span>, ]</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>sin_acer <span class="ot">&lt;-</span> maple[maple<span class="sc">$</span>Acer.campestre <span class="sc">==</span> <span class="dv">0</span>, ]</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Test unilateral: ¿mayor temperatura donde está Acer?</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(Temp_july <span class="sc">~</span> Acer.campestre, <span class="at">data =</span> maple, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Temperatura media en cada grupo</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(con_acer<span class="sc">$</span>Temp_july)</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sin_acer<span class="sc">$</span>Temp_july)</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Conclusión: p = 0, así que la temperatura de julio es mayor en las</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co"># parcelas con Acer campestre.</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Código generado por una IA a partir de esta petición:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># "Con Maple data.csv, comprueba si la temperatura de julio es MAYOR en las</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#  parcelas donde está Acer campestre que en las que no está, y dame la conclusión."</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>maple <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 3/Maple data.csv"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Normalidad</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(maple<span class="sc">$</span>Temp_july)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># p &lt; 2.2e-16: la variable no es normal, así que usamos Wilcoxon</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Separamos las parcelas con y sin Acer</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>con_acer <span class="ot">&lt;-</span> maple[maple<span class="sc">$</span>Acer.campestre <span class="sc">==</span> <span class="dv">1</span>, ]</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>sin_acer <span class="ot">&lt;-</span> maple[maple<span class="sc">$</span>Acer.campestre <span class="sc">==</span> <span class="dv">0</span>, ]</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Test unilateral: ¿mayor temperatura donde está Acer?</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(Temp_july <span class="sc">~</span> Acer.campestre, <span class="at">data =</span> maple, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Temperatura media en cada grupo</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(con_acer<span class="sc">$</span>Temp_july)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sin_acer<span class="sc">$</span>Temp_july)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Conclusión: p = 0, así que la temperatura de julio es mayor en las</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># parcelas con Acer campestre.</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><strong>1. Copia el script en tu fichero debajo de un comentario <code># Parte 3</code>, ejecútalo y localiza los problemas (hay al menos cuatro: en la comprobación de la normalidad, en el test, en las medias y en la conclusión).</strong></p>
 <p><strong>2. Corrige cada problema y escribe encima de cada corrección un comentario que explique qué estaba mal.</strong></p>

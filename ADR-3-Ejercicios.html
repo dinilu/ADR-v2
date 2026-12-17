@@ -159,10 +159,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">En esta página</h2>
    
   <ul class="collapse">
-  <li><a href="#parte-1" id="toc-parte-1" class="nav-link active" data-scroll-target="#parte-1">Parte 1: Estadística descriptiva</a></li>
-  <li><a href="#parte-2" id="toc-parte-2" class="nav-link" data-scroll-target="#parte-2">Parte 2: t de Student</a></li>
-  <li><a href="#parte-3" id="toc-parte-3" class="nav-link" data-scroll-target="#parte-3">Parte 3: ¿Test paramétrico o no paramétrico?</a></li>
-  <li><a href="#parte-4" id="toc-parte-4" class="nav-link" data-scroll-target="#parte-4">Parte 4: ANOVA y correlación</a></li>
+  <li><a href="#parte-1" id="toc-parte-1" class="nav-link active" data-scroll-target="#parte-1">Parte 1: t de Student</a></li>
+  <li><a href="#parte-2" id="toc-parte-2" class="nav-link" data-scroll-target="#parte-2">Parte 2: ¿Test paramétrico o no paramétrico?</a></li>
+  <li><a href="#parte-3" id="toc-parte-3" class="nav-link" data-scroll-target="#parte-3">Parte 3: ANOVA y correlación</a></li>
   </ul>
 </nav>
     </div>
@@ -172,7 +171,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Análisis de datos con R</h1>
-<p class="subtitle lead">Ejercicios de estadística descriptiva y contraste de hipótesis en R</p>
+<p class="subtitle lead">Ejercicios de contraste de hipótesis en R</p>
 </div>
 
 
@@ -207,45 +206,15 @@ Nota
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por <strong>entrega completa y razonada</strong>, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado <code>Ejercicios_t3.R</code>. Organízalo con comentarios en castellano (con una almohadilla <code>#</code> delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.</p>
+<p>Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por <strong>entrega completa y razonada</strong>, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado <code>Ejercicios_t3.R</code>. Organízalo con comentarios en castellano (con una almohadilla <code>#</code> delante) seguidos del código de cada ejercicio. Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.</p>
 <p>Cada parte indica un tiempo orientativo para hacerla en clase. Los ejercicios marcados como <em>(Ampliación)</em> son para quien termine antes o quiera practicar más en casa: la entrega está completa sin ellos.</p>
-<p>Usa la misma plantilla que en el tema 1 (<a href="plantillas/Ejercicios_t1.R" download="Ejercicios_t1.R">Ejercicios_t1.R</a>): copia la cabecera y la estructura, y cambia el título, el nombre del fichero (<code>Ejercicios_t3.R</code>) y las partes y ejercicios por los de este tema.</p>
+<p>Para empezar, descarga la plantilla <a href="plantillas/Ejercicios_t3.R" download="Ejercicios_t3.R">Ejercicios_t3.R</a>: tiene la cabecera (fecha y declaración de uso de IA) y el enunciado de cada ejercicio, con un hueco para tu código y tu respuesta. Guárdala en la carpeta de tu proyecto de RStudio y complétala.</p>
 <p>Antes de entregar, repasa la <a href="./normas.html#antes-de-entregar">lista “antes de entregar”</a> y las normas de <a href="./normas.html#ia">uso de IA</a> (marca con <code># IA:</code> el código escrito o corregido por una IA).</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parte 1</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejercicio 1</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">40</span>, <span class="at">by =</span> <span class="dv">2</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejercicio 2</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">40</span>, <span class="at">by =</span> <span class="sc">-</span><span class="dv">2</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Este código da error porque especifiqué algo mal :)</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
 </div>
 </div>
 </div>
 <section id="parte-1" class="level1">
-<h1>Parte 1: Estadística descriptiva</h1>
-<p><em>Tiempo orientativo en clase: 10 minutos.</em></p>
-<p><strong>1. Carga en R, el fichero de datos <code>Mammal data.csv</code>. En ese fichero tenemos un tabla con las coordenadas geográficas de ciertos puntos (Longitud y Latitud), los datos de riqueza de especies de mamíferos que hay en cada uno de esos puntos, así como los valores de 19 variables bioclimáticas (bio_1 a bio_19) y la elevación media y su desviación estandar.</strong></p>
-<ol type="a">
-<li>Dibuja las coordenadas geográficas de la tabla de riqueza de mamíferos.</li>
-<li>Cambia el tipo de puntos del gráfico para representar cuadrados, en lugar de círculos.</li>
-<li>Modifica el comando para que cada cuadrado se represente de un tamaño diferente, en función del número de especies de mamíferos que viven en cada localidad. Cuadrados más pequeños en los sitios con menos especies y cuadrados más grandes en los sitios con más especies.</li>
-<li><em>(Ampliación)</em> Guarda el gráfico anterior como un fichero .pdf.</li>
-</ol>
-<p><strong>2. Calcula el valor medio, la mediana, la desviación típica, el mínimo y el máximo de la variable “bio_1”. ¿En qué unidades está? (consulta el <a href="./datos.html">diccionario de datos</a>)</strong></p>
-<p><strong>3. <em>(Ampliación)</em> Usa la función <code>apply()</code> combinada con las funciones <code>min</code>, <code>max</code> y <code>mean</code> para calcular los valores mínimos, maximos y medios de las 19 variables bioclimáticas (bio_1 a bio_19).</strong></p>
-<p><strong>4. Ciertas funciones pueden operar sobre distintos tipos de objetos. Por ejemplo, <code>summary</code> si se usa sobre un vector te devuelve los valores correspondientes al mínimo, primer cuartil, mediana (segundo cuartil), media, tercer cuartil y valor máximo.</strong></p>
-<ol type="a">
-<li>Ejecuta la función <code>summary()</code> sobre la variable <code>bio_1</code> del <code>data.frame</code> de datos.</li>
-<li>Prueba a ejecutar la función <code>summary()</code> directamente sobre el <code>data.frame</code> de datos sin especificar la columna de datos <code>bio_1</code>.</li>
-</ol>
-<blockquote class="blockquote">
-<p>¿Concuerdan los datos calculados con los valores calculados en el ejercicio 2? ¿Tiene sentido el resultado del comando 4.b?</p>
-</blockquote>
-</section>
-<section id="parte-2" class="level1">
-<h1>Parte 2: t de Student</h1>
+<h1>Parte 1: t de Student</h1>
 <p><em>Tiempo orientativo en clase: 20 minutos.</em></p>
 <p><strong>1. Carga el fichero de datos <code>mouse_weight.xlsx</code>. Esta tabla de datos tiene los pesos de ratones antes (<code>before</code>) y después (<code>after</code>) de aplicarles un tratamiento farmacológico. Cada fila es un mismo ratón pesado dos veces.</strong></p>
 <ol type="a">
@@ -278,27 +247,27 @@ Pista
 <p>No olvides realizar todos los pasos y proporcionar el texto explicando las distintas decisiones que tomas, así como la interpretación de los resultados.</p>
 </blockquote>
 </section>
-<section id="parte-3" class="level1">
-<h1>Parte 3: ¿Test paramétrico o no paramétrico?</h1>
+<section id="parte-2" class="level1">
+<h1>Parte 2: ¿Test paramétrico o no paramétrico?</h1>
 <p><em>Tiempo orientativo en clase: 10 minutos.</em></p>
 <p><strong>1. Volvamos a los ratones. Antes de fiarnos del t de Student hay que comprobar el supuesto de normalidad. En un test pareado, lo que debe ser normal son las diferencias entre las dos medidas de cada ratón, no cada variable por separado.</strong></p>
 <ol type="a">
 <li>Con <code>mouse_weight2.xlsx</code>, crea un vector <code>diferencias &lt;- after - before</code> y usa <code>shapiro.test()</code> para comprobar si sigue una distribución normal. Dibuja también su histograma.</li>
 <li>Aplica ahora <code>shapiro.test()</code> a <code>before</code> y a <code>after</code> por separado. ¿Llegas a la misma conclusión que con las diferencias?</li>
-<li>Repite el test pareado del ejercicio 2 de la parte 2 con <code>wilcox.test()</code> en lugar de <code>t.test()</code>. ¿Cambia la conclusión?</li>
+<li>Repite el test pareado del ejercicio 2 de la parte 1 con <code>wilcox.test()</code> en lugar de <code>t.test()</code>. ¿Cambia la conclusión?</li>
 <li><em>(Ampliación)</em> Repite los apartados a y c con <code>mouse_weight.xlsx</code>.</li>
 </ol>
 <blockquote class="blockquote">
 <p>¿Qué test elegirías finalmente? Justifica tu decisión en un comentario.</p>
 </blockquote>
 </section>
-<section id="parte-4" class="level1">
-<h1>Parte 4: ANOVA y correlación</h1>
-<p><em>Tiempo orientativo en clase: 20 minutos.</em></p>
+<section id="parte-3" class="level1">
+<h1>Parte 3: ANOVA y correlación</h1>
+<p><em>Tiempo orientativo en clase: 15 minutos.</em></p>
 <p><strong>1. En R hay paquetes que proporcionan conjuntos de datos ya disponibles. Si no lo hiciste en el tema 2, instala el paquete <code>palmerpenguins</code> desde la consola (no desde el script) con <code>install.packages("palmerpenguins")</code>. En tu script solo tienes que cargarlo:</strong></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> penguins</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> penguins</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ol type="a">
 <li>Usa la función <code>aov()</code> para ajustar una ANOVA y comprobar si la media de <code>bill_length_mm</code> y de <code>body_mass_g</code> es significativamente diferente en las tres especies de pingüinos (v.gr. <code>Adelie</code>, <code>Chinstrap</code> y <code>Gentoo</code>).</li>
@@ -311,7 +280,7 @@ Pista
 <ol start="4" type="a">
 <li><em>(Ampliación)</em> Repite el análisis con <code>bill_depth_mm</code> y <code>flipper_length_mm</code>.</li>
 </ol>
-<p><strong>2. Usando el conjunto de datos de los pingüinos:</strong></p>
+<p><strong>2. <em>(Ampliación)</em> Usando el conjunto de datos de los pingüinos:</strong></p>
 <ol type="a">
 <li>Usa la función <code>cor()</code> para medir la correlación entre las cuatro variables (v.gr. <code>bill_length_mm</code>, <code>bill_depth_mm</code>, <code>flipper_length_mm</code> y <code>body_mass_g</code>).</li>
 <li>Dibuja un gráfico de dispersión (puntos) de la pareja de variables con la correlación más alta y añade un texto con el coeficiente de correlación.</li>
