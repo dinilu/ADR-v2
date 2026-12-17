@@ -1,6 +1,6 @@
 ---
 title: 'Análisis de datos con R'
-subtitle: 'Ejercicios de gráficos en R'
+subtitle: 'Ejercicios de paquetes, gráficos y estadística descriptiva en R'
 author: 'Diego Nieto Lugilde'
 format: html
 toc: true
@@ -15,27 +15,14 @@ knitr::opts_chunk$set(echo = TRUE,
 ```
 
 ::: {.callout-note collapse=false}
-Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por **entrega completa y razonada**, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado `Ejercicios_t2.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
+Estos ejercicios forman parte de la evaluación del curso (10 % de la nota) y se puntúan por **entrega completa y razonada**, no por acierto: son tu práctica, y equivocarse aquí es parte del aprendizaje. Crea un script de R con RStudio llamado `Ejercicios_t2.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio. Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
 
 Cada parte indica un tiempo orientativo para hacerla en clase. Los ejercicios marcados como *(Ampliación)* son para quien termine antes o quiera practicar más en casa: la entrega está completa sin ellos.
 
-Usa la misma plantilla que en el tema 1 ([Ejercicios_t1.R](plantillas/Ejercicios_t1.R){download="Ejercicios_t1.R"}): copia la cabecera y la estructura, y cambia el título, el nombre del fichero (`Ejercicios_t2.R`) y las partes y ejercicios por los de este tema.
+Para empezar, descarga la plantilla [Ejercicios_t2.R](plantillas/Ejercicios_t2.R){download="Ejercicios_t2.R"}: tiene la cabecera (fecha y declaración de uso de IA) y el enunciado de cada ejercicio, con un hueco para tu código y tu respuesta. Guárdala en la carpeta de tu proyecto de RStudio y complétala.
 
 Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA).
 
-```{r}
-#| echo: true
-#| eval: false
-
-# Parte 1
-# Ejercicio 1
-seq(1, 40, by = 2)
-
-# Ejercicio 2
-seq(1, 40, by = -2)
-# Este código da error porque especifiqué algo mal :)
-
-```
 :::
 
 
@@ -139,3 +126,30 @@ par(op)                     # vuelve a la configuración anterior
 
 Funciona igual que `pdf()`, que viste en clase: abre el fichero con `png("figuras/mi_figura.png")`, dibuja el gráfico (todas las líneas, incluidos `points()` y `abline()`) y ciérralo con `dev.off()`. Si la carpeta `figuras/` no existe, créala antes desde el panel *Files* de RStudio.
 :::
+
+
+# Parte 5: Estadística descriptiva {#parte-5}
+
+*Tiempo orientativo en clase: 10 minutos.*
+
+
+**1. Carga en R el fichero de datos `Mammal data.csv` (está en [Tema 3.zip](data/Tema 3.zip)). En ese fichero tenemos un tabla con las coordenadas geográficas de ciertos puntos (Longitud y Latitud), los datos de riqueza de especies de mamíferos que hay en cada uno de esos puntos, así como los valores de 19 variables bioclimáticas (bio_1 a bio_19) y la elevación media y su desviación estandar.**
+
+a. Dibuja las coordenadas geográficas de la tabla de riqueza de mamíferos.
+b. Cambia el tipo de puntos del gráfico para representar cuadrados, en lugar de círculos.
+c. Modifica el comando para que cada cuadrado se represente de un tamaño diferente, en función del número de especies de mamíferos que viven en cada localidad. Cuadrados más pequeños en los sitios con menos especies y cuadrados más grandes en los sitios con más especies.
+d. *(Ampliación)* Guarda el gráfico anterior como un fichero .pdf.
+
+
+**2. Calcula el valor medio, la mediana, la desviación típica, el mínimo y el máximo de la variable "bio_1". ¿En qué unidades está? (consulta el [diccionario de datos](datos.qmd))**
+
+
+**3. *(Ampliación)* Usa la función `apply()` combinada con las funciones `min`, `max` y `mean` para calcular los valores mínimos, maximos y medios de las 19 variables bioclimáticas (bio_1 a bio_19).**
+
+
+**4. Ciertas funciones pueden operar sobre distintos tipos de objetos. Por ejemplo, `summary` si se usa sobre un vector te devuelve los valores correspondientes al mínimo, primer cuartil, mediana (segundo cuartil), media, tercer cuartil y valor máximo.**
+
+a. Ejecuta la función `summary()` sobre la variable `bio_1` del `data.frame` de datos.
+b. Prueba a ejecutar la función `summary()` directamente sobre el `data.frame` de datos sin especificar la columna de datos `bio_1`. 
+
+> ¿Concuerdan los datos calculados con los valores calculados en el ejercicio 2? ¿Tiene sentido el resultado del comando 4.b?

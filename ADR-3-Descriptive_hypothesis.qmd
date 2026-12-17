@@ -1,5 +1,5 @@
 ---
-title: "Estadística descriptiva y contraste de hipótesis en R"
+title: "Contraste de hipótesis en R"
 subtitle: "Análisis de datos con R"
 author: "Diego Nieto Lugilde"
 institute: "Máster Universitario en Gestión Ambiental y Biodiversidad. Universidad de Córdoba (España)"
@@ -21,12 +21,12 @@ editor: source
   + Vectores, matrices y *data frames*
   + Sesión, proyectos y directorio de trabajo
   + Leer y escribir ficheros de datos
-* Tema 2: Paquetes y gráficos
+* Tema 2: Paquetes, gráficos y estadística descriptiva
   + Instalar y usar paquetes (CRAN y GitHub)
-  + Gráficos con R base
-  + Personalizar, añadir elementos y guardar gráficos
-* Tema 3: Estadística descriptiva y contraste de hipótesis
+  + Gráficos con R base: personalizar, añadir elementos y guardar
   + Estadística descriptiva
+* Tema 3: Contraste de hipótesis
+  + ¿Qué es un contraste? Hipótesis nula y valor p
   + t de Student, ANOVA y correlación
   + Paramétricos vs no paramétricos
 * Tema 4: Tidyverse
@@ -34,68 +34,78 @@ editor: source
   + Manipular datos (`dplyr`)
   + Gráficos con `ggplot2`
 
-# Estadística descriptiva
-
-## Ya hemos visto algunas funciones en los ejercicios de días anteriores
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-x <- rnorm(50, 0, 1)
-
-min(x); mean(x); median(x); max(x)
-quantile(x)
-sd(x)
-```
-
-
-## Algunas de ellas para hacerlo de forma gráfica
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-#| fig-width: 3
-#| fig-height: 5
-
-par(mfrow = c(2, 1))
-hist(x)
-boxplot(x, x + rnorm(50))
-```
-
-
-## Resumir por grupos: `table()` y `tapply()` {.smaller}
-
-Para informar del **sentido y la magnitud** de una diferencia necesitamos los valores de cada grupo
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-peso <- c(rnorm(15, 10), rnorm(15, 12))
-grupo <- rep(c("control", "tratado"), each = 15)
-
-# ¿Cuántos datos hay en cada grupo?
-table(grupo)
-
-# Media y mediana de cada grupo
-tapply(peso, grupo, mean)
-tapply(peso, grupo, median)
-
-# Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)
-```
-
-
-## Vamos a practicar
-
-* Ejercicios de clase: [Parte 1. Estadística descriptiva](ADR-3-Ejercicios.qmd#parte-1){target="_blank"}
-* Tiempo: 10 minutos
-
-
 # Contraste de hipótesis
+
+## ¿Qué es un contraste? La hipótesis nula {.smaller}
+
+Un contraste compara los datos con una afirmación de partida, la **hipótesis nula (H~0~)**, que casi siempre dice "no hay diferencia" o "no hay relación":
+
+* Ratones: "pesan lo mismo antes y después del tratamiento"
+* Arce: "el pH del suelo es el mismo con y sin *Acer campestre*"
+
+El test mide **cuánto se alejan los datos** de lo que esperaríamos si H~0~ fuera cierta.
+
+> Escribe siempre tu H~0~ en palabras antes de hacer el test.
+
+
+## El valor p y el nivel de significación (α) {.smaller}
+
+* **p** es la probabilidad de obtener una diferencia como la observada, o mayor, **si H~0~ fuera cierta**
+  + p pequeña: los datos encajan mal con H~0~
+  + p grande: los datos son compatibles con H~0~ (lo que **no** demuestra que H~0~ sea cierta)
+* Por convenio, rechazamos H~0~ si **p < 0,05** (α = 0,05)
+* α es el riesgo que aceptamos de **equivocarnos** al rechazar una H~0~ cierta: 1 de cada 20 veces
+
+
+## Compruébalo: ¿cuántas veces sale p < 0,05 si H~0~ es cierta? {.smaller}
+
+Dos muestras de la **misma** población (misma media), 100 veces:
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+#| fig-width: 4
+#| fig-height: 3
+
+set.seed(1)
+# replicate() repite 100 veces el código
+p <- replicate(100,
+  t.test(rnorm(20, 10, 2),
+         rnorm(20, 10, 2))$p.value)
+
+sum(p < 0.05)  # unas 5 de 100
+hist(p, breaks = 20,
+     main = "", xlab = "Valor p")
+abline(v = 0.05, col = "red")
+```
+
+
+## Significativo no es lo mismo que importante {.smaller}
+
+La **misma** diferencia de 0,2 °C con muchos datos y con pocos:
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+set.seed(7)  # 4.500 parcelas por grupo
+a <- rnorm(4500, 15, 1)
+b <- rnorm(4500, 15.2, 1)
+mean(b) - mean(a)
+t.test(a, b)$p.value
+
+set.seed(13)  # 30 parcelas por grupo
+a <- rnorm(30, 15, 1)
+b <- rnorm(30, 15.2, 1)
+mean(b) - mean(a)
+t.test(a, b)$p.value
+```
+
+::: {.callout-warning appearance="simple"}
+Con muchos datos, diferencias minúsculas dan p muy pequeñas. Por eso hay que informar siempre del **sentido y la magnitud** (y del intervalo de confianza), no solo de la p.
+:::
 
 
 ## Test estadísticos en R
@@ -230,7 +240,7 @@ Escribe siempre en un comentario qué hipótesis estás comprobando y revisa con
 
 ## Vamos a practicar
 
-* Ejercicios de clase: [Parte 2. t de Student](ADR-3-Ejercicios.qmd#parte-2){target="_blank"}
+* Ejercicios de clase: [Parte 1. t de Student](ADR-3-Ejercicios.qmd#parte-1){target="_blank"}
 * Tiempo: 20 minutos
 
 
@@ -359,7 +369,7 @@ wilcox.test(x, y,
 
 ## Vamos a practicar
 
-* Ejercicios de clase: [Parte 3. ¿Paramétrico o no paramétrico?](ADR-3-Ejercicios.qmd#parte-3){target="_blank"}
+* Ejercicios de clase: [Parte 2. ¿Paramétrico o no paramétrico?](ADR-3-Ejercicios.qmd#parte-2){target="_blank"}
 * Tiempo: 10 minutos
 
 
@@ -488,8 +498,8 @@ Un bloque de comentarios debajo de cada test (también en el [homework](normas.q
 
 ## Vamos a practicar
 
-* Ejercicios de clase: [Parte 4. ANOVA y correlación](ADR-3-Ejercicios.qmd#parte-4){target="_blank"}
-* Tiempo: 20 minutos
+* Ejercicios de clase: [Parte 3. ANOVA y correlación](ADR-3-Ejercicios.qmd#parte-3){target="_blank"}
+* Tiempo: 15 minutos
 
 
 

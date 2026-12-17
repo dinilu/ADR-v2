@@ -23,12 +23,12 @@ editor: source
   + Vectores, matrices y *data frames*
   + Sesión, proyectos y directorio de trabajo
   + Leer y escribir ficheros de datos
-* Tema 2: Paquetes y gráficos
+* Tema 2: Paquetes, gráficos y estadística descriptiva
   + Instalar y usar paquetes (CRAN y GitHub)
-  + Gráficos con R base
-  + Personalizar, añadir elementos y guardar gráficos
-* Tema 3: Estadística descriptiva y contraste de hipótesis
+  + Gráficos con R base: personalizar, añadir elementos y guardar
   + Estadística descriptiva
+* Tema 3: Contraste de hipótesis
+  + ¿Qué es un contraste? Hipótesis nula y valor p
   + t de Student, ANOVA y correlación
   + Paramétricos vs no paramétricos
 * Tema 4: Tidyverse

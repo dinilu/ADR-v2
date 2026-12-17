@@ -15,25 +15,12 @@ knitr::opts_chunk$set(echo = TRUE,
 ```
 
 ::: {.callout-note collapse=false}
-Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle **antes de la clase siguiente**. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado `Homeworks_t3.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
+Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle **antes de la clase siguiente**. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado `Homeworks_t3.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio. Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
 
-Usa la misma plantilla que en el tema 1 ([Homeworks_t1.R](plantillas/Homeworks_t1.R){download="Homeworks_t1.R"}): copia la cabecera y la estructura, y cambia el título, el nombre del fichero (`Homeworks_t3.R`) y las partes y ejercicios por los de este tema.
+Para empezar, descarga la plantilla [Homeworks_t3.R](plantillas/Homeworks_t3.R){download="Homeworks_t3.R"}: tiene la cabecera (fecha y declaración de uso de IA) y el enunciado de cada ejercicio, con un hueco para tu código y tu respuesta. Guárdala en la carpeta de tu proyecto de RStudio y complétala.
 
 Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA). Cuando interpretes un test o una figura, sigue la [plantilla de interpretación](normas.qmd#plantilla).
 
-```{r}
-#| echo: true
-#| eval: false
-
-# Parte 1
-# Ejercicio 1
-seq(1, 40, by = 2)
-
-# Ejercicio 2
-seq(1, 40, by = -2)
-# Este código da error porque especifiqué algo mal :)
-
-```
 :::
 
 # Parte 1: Gráficos descriptivos
@@ -41,11 +28,11 @@ seq(1, 40, by = -2)
 **El conjunto de datos `Maple data.csv` contiene información sobre la localización (Longitud -X-, Latitud -Y- y Elevación) de un conjunto de parcelas donde se han medido varias características abióticas (Temperaturas, Precipitación, pH del suelo, y relación C:N del suelo), así como la presencia/ausencia de la especie *Acer campestre*.**
 
 **1. Carga estos datos en la sesión de R y explora los datos.**
-   a. ¿Cuantas parcelas de muestreo hay?
-   b. ¿Que porcentaje de parcelas incluyen la especie *Acer campestre*? 
+   a. ¿Cuántas parcelas de muestreo hay?
+   b. ¿Qué porcentaje de parcelas incluyen la especie *Acer campestre*? 
    c. ¿Hay datos ausentes (NAs) en alguna de las variables?
-   d. ¿Cuantos datos faltan para cada variable?.
-   e. ¿Cuales son los valores mínimos, medios y máximos de cada variable predictora?
+   d. ¿Cuántos datos faltan para cada variable?.
+   e. ¿Cuáles son los valores mínimos, medios y máximos de cada variable predictora?
  
 :::{.callout-tip  appearance="simple" collapse=true}
 ## Pista
@@ -53,13 +40,13 @@ seq(1, 40, by = -2)
 La función `is.na()` os será de gran ayuda.
 :::
 
-**2. Dibuja la localización (Coordinadas X e Y) de cada parcela de muestreo. Las parcelas que tienen presente a la especie *Acer campestre* dibújalas de color rojo y el resto de parcelas de color gris.**
+**2. Dibuja la localización (coordenadas X e Y) de cada parcela de muestreo. Las parcelas que tienen presente a la especie *Acer campestre* dibújalas de color rojo y el resto de parcelas de color gris.**
 
 **3. Utiliza la siguiente línea de código para dividir el área de gráficos en 6 partes `par(mfrow=c(2, 3))`. A continuación dibuja un histograma para cada una de las variables abióticas (temperaturas, precipitaciones, pH y C:N del suelo).**
 
-**4. Analizando los gráficos ¿Cuales de las variables presentarían una distribución normal?**
+**4. Analizando los gráficos ¿Cuáles de las variables presentarían una distribución normal?**
 
-**5. Ejecuta el código `par(mfrow=c(1,1))` para representar un sólo gráfico en el área de dibujo. A continuación, dibuja el histograma de los valores de la variable `Temp_jan` en los sitios donde no aparece la especie *Acer campestre* poniendo las barras de color gris. Después, dibuja un nuevo histograma para la misma variable pero en los sitios en los que si aparece *Acer campestre*, en esta ocasión pon las barras de color rojo y usa el argumento `add=T` para que dibuje el histograma encima del histograma anterior.**
+**5. Ejecuta el código `par(mfrow=c(1,1))` para representar un solo gráfico en el área de dibujo. A continuación, dibuja el histograma de los valores de la variable `Temp_jan` en los sitios donde no aparece la especie *Acer campestre* poniendo las barras de color gris. Después, dibuja un nuevo histograma para la misma variable pero en los sitios en los que sí aparece *Acer campestre*, en esta ocasión pon las barras de color rojo y usa el argumento `add=T` para que dibuje el histograma encima del histograma anterior.**
 
 **6. Viendo el gráfico ¿Crees que hay diferencias significativas en las condiciones de temperatura de enero entre las parcelas donde vive *Acer campestre* de las que no?**
 
@@ -74,7 +61,11 @@ La función `is.na()` os será de gran ayuda.
 
 **2. Utiliza una función de contraste de hipótesis (i.e. t.test o wilcox.test, dependiendo de la normalidad de las variables) para comprobar si alguna de las variables analizadas podría explicar la presencia/ausencia de *Acer campestre*. Para ello deberéis indicarle al test los valores de la variable en las parcelas con *Acer campestre* y sin *Acer campestre*. Escribe un comentario en el código indicando si aprecias diferencias significativas entre los valores de la variable en los sitios donde está la especie y los que no.**
 
-> Para cada test, usa la [plantilla de interpretación](normas.qmd#plantilla): no basta con decir que hay diferencias, indica en qué grupo es mayor la variable y cuánto (medias o medianas de cada grupo, con `tapply()`). Si para alguna variable usas `t.test()`, comprueba antes con `var.test()` si las varianzas de los dos grupos son iguales y explica si mantienes la corrección de Welch (la opción por defecto) o usas `var.equal = TRUE`.
+> Haz el test para todas las variables, pero no hace falta interpretarlas todas con el mismo detalle:
+>
+> - **Para todas las variables**, resume los resultados en una tabla como comentario, con una fila por variable y estas columnas: test usado, estadístico (W o t), p, y mediana (o media) con y sin *Acer campestre*.
+> - **Elige las dos variables que te parezcan más interesantes** y, para ellas, escribe la interpretación completa con la [plantilla de interpretación](normas.qmd#plantilla): no basta con decir que hay diferencias, indica en qué grupo es mayor la variable y cuánto (medias o medianas de cada grupo, con `tapply()`). Explica también por qué las has elegido.
+> Si para alguna variable usas `t.test()`, comprueba antes con `var.test()` si las varianzas de los dos grupos son iguales y explica si mantienes la corrección de Welch (la opción por defecto) o usas `var.equal = TRUE`.
 
 **3. Carga el fichero `beetles.xlsx`. Este conjunto de datos lo he extraído del paquete `KnowBR` y tiene información de observaciones de diferentes especies de escarabajos en la Península Ibérica y Baleares. Además, le he incorporado los valores de 19 variables bioclimáticas en cada una de las observaciones (consulta su significado y unidades en el [diccionario de datos](datos.qmd)).** 
 
@@ -88,7 +79,7 @@ b. Utiliza una ANOVA para comparar los valores de la variable `bio_1` (temperatu
 
 c. Repite el ejercicio con las variables `bio_7` (rango de temperaturas anual) y `bio_12` (precipitación anual)
 
-d. Repite la comparación de `bio_1` con la alternativa no paramétrica de la ANOVA, `kruskal.test()`. ¿Llegas a la misma conclusión? ¿Qué test te parece más adecuado para estos datos y por qué?
+d. *(Ampliación)* Repite la comparación de `bio_1` con la alternativa no paramétrica de la ANOVA, `kruskal.test()`. ¿Llegas a la misma conclusión? ¿Qué test te parece más adecuado para estos datos y por qué?
 
 > No olvides escribir el código y los comentarios con la explicación de tu interpretación de los resultados.
 

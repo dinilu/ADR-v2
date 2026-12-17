@@ -1,0 +1,130 @@
+---
+title: "Cuestionario final: preguntas de ejemplo"
+subtitle: "Para que sepas qué tipo de preguntas vas a encontrar"
+toc: true
+toc-depth: 2
+lang: es
+---
+
+El cuestionario final vale un 10 % de la nota y se hace sin ordenador. Además de preguntas sobre los fundamentos, incluye preguntas de **leer código y salidas de R**: qué devuelve una línea, qué concluyes de un test o dónde está el error. Aquí tienes seis ejemplos. Intenta responderlas antes de abrir la solución.
+
+```{r}
+#| include: false
+set.seed(2027)
+```
+
+## Pregunta 1. ¿Qué devuelve este código?
+
+```{r}
+#| eval: false
+x <- c(4, 8, 15, 16, 23)
+x[x > 10]
+```
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+`15 16 23`. La condición `x > 10` crea un vector lógico (`FALSE FALSE TRUE TRUE TRUE`) y, dentro de los corchetes, extrae solo los valores en las posiciones `TRUE`.
+:::
+
+## Pregunta 2. ¿Y este otro?
+
+```{r}
+#| eval: false
+peso <- c(60, NA, 85, 72)
+which(peso > 70)
+mean(peso)
+```
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+`which()` devuelve `3 4`: las **posiciones** de los valores mayores que 70 (el `NA` se ignora). `mean(peso)` devuelve `NA`, porque hay un dato ausente; para calcular la media sin él hay que usar `mean(peso, na.rm = TRUE)`, que da 72,33.
+:::
+
+## Pregunta 3. ¿Dónde están los errores?
+
+Este código debería dibujar un histograma de la altura de las especies del fichero `Traits.csv` con barras rojas. Encuentra los dos errores.
+
+```{r}
+#| eval: false
+traits <- read.csv("data/Tema 1/Traits.csv")
+hist(traits$height, col = red)
+```
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+1. La columna se llama `Height`, con mayúscula. `traits$height` devuelve `NULL` y `hist()` da el error `'x' must be numeric`.
+2. El color va entre comillas: `col = "red"`. Sin comillas, R busca un objeto llamado `red` y da el error `object 'red' not found`. R se detiene en el primer error, así que este segundo solo aparece cuando corriges el primero.
+:::
+
+## Pregunta 4. ¿Qué concluyes de este test?
+
+Se ha pesado a 20 ratones antes y después de un tratamiento (en gramos):
+
+```{r}
+#| echo: false
+antes <- rnorm(20, 250, 5)
+despues <- antes + rnorm(20, 6, 4)
+```
+
+```{r}
+t.test(despues, antes, paired = TRUE)
+```
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+```{r}
+#| echo: false
+tt <- t.test(despues, antes, paired = TRUE)
+dif <- round(unname(tt$estimate), 1)
+ic <- round(tt$conf.int, 1)
+```
+
+Como `r if (tt$p.value < 0.001) "p < 0,001" else paste("p =", format(round(tt$p.value, 3), decimal.mark = ","))`, rechazamos la hipótesis nula de que el peso no cambia. El sentido y la magnitud están en `mean difference`: después del tratamiento los ratones pesan, de media, `r format(dif, decimal.mark = ",")` g **más**, con un intervalo de confianza del 95 % de entre `r format(ic[1], decimal.mark = ",")` y `r format(ic[2], decimal.mark = ",")` g. Es un test pareado porque cada ratón se mide dos veces.
+:::
+
+## Pregunta 5. ¿Cómo informarías de esta ANOVA?
+
+Se compara la temperatura media anual (°C) de los sitios donde viven tres especies de escarabajos:
+
+```{r}
+#| echo: false
+temp <- c(rnorm(40, 11.6, 2.6), rnorm(40, 13.5, 2.8), rnorm(40, 12.8, 2.8))
+especie <- factor(rep(c("O. similis", "O. taurus", "O. vacca"), each = 40))
+```
+
+```{r}
+summary(aov(temp ~ especie))
+```
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+```{r}
+#| echo: false
+s <- summary(aov(temp ~ especie))[[1]]
+f <- format(round(s$`F value`[1], 2), decimal.mark = ",")
+pv <- s$`Pr(>F)`[1]
+ptxt <- if (pv < 0.001) "p < 0,001" else paste("p =", format(round(pv, 3), decimal.mark = ","))
+```
+
+*F*(`r s$Df[1]`, `r s$Df[2]`) = `r f`; `r ptxt`. Los grados de libertad son los de `especie` y `Residuals`. La ANOVA solo dice si **alguna** media es distinta; para saber cuáles difieren y en qué sentido hay que hacer después `TukeyHSD()` y mirar las medias de cada especie (por ejemplo, con `tapply(temp, especie, mean)`).
+:::
+
+## Pregunta 6. ¿Qué hipótesis comprueba este test?
+
+En una tabla `parcelas`, la columna `acer` vale `"con"` o `"sin"` según haya o no *Acer campestre*.
+
+```{r}
+#| eval: false
+t.test(pH ~ acer, data = parcelas, alternative = "greater")
+```
+
+::: {.callout-tip collapse="true"}
+## Solución
+
+Con una fórmula, `alternative = "greater"` comprueba si el **primer nivel** del factor tiene una media mayor que el segundo. Los niveles se ordenan alfabéticamente (`"con"` va antes que `"sin"`), así que este test comprueba si el pH es **mayor en las parcelas con Acer** que en las parcelas sin él. Si se quisiera la hipótesis contraria, habría que usar `alternative = "less"`.
+:::

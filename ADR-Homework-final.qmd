@@ -12,7 +12,7 @@ editor: source
 ::: {.callout-note collapse=false}
 Este homework cierra el curso y forma parte del 80 % de la nota correspondiente a los homeworks. Crea un script de R con RStudio llamado `Homework_final.R` y entrégalo en la actividad correspondiente de Moodle en la fecha que se indique allí.
 
-Usa la misma plantilla que en el tema 1 ([Homeworks_t1.R](plantillas/Homeworks_t1.R){download="Homeworks_t1.R"}): copia la cabecera y la estructura, y cambia el título y las secciones por las de este homework (pregunta, exploración, figura, contraste y párrafo de resultados).
+Para empezar, descarga la plantilla [Homework_final.R](plantillas/Homework_final.R){download="Homework_final.R"}: tiene la cabecera y una sección para cada parte (pregunta, exploración, figura, contraste y párrafo de resultados).
 
 Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA). Para interpretar tu test, sigue la [plantilla de interpretación](normas.qmd#plantilla).
 :::

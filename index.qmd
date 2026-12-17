@@ -4,15 +4,28 @@ subtitle: "Máster Universitario en Gestión Ambiental y Biodiversidad"
 lightbox: auto
 ---
 
+::: {.callout-important}
+## Antes de la clase 1
+
+1. Crea un **proyecto de RStudio** para la asignatura (*File > New Project > New Directory > New Project*), por ejemplo en una carpeta llamada `ADR`.
+2. Dentro de esa carpeta, crea una subcarpeta llamada `data`.
+3. Descarga [Tema 1.zip](data/Tema 1.zip) y descomprímelo dentro de `data`. Debe quedar la carpeta `data/Tema 1/` con los ficheros dentro.
+4. Comprueba que todo está bien: abre el proyecto y ejecuta en la consola `read.csv("data/Tema 1/Traits.csv")`. Si ves una tabla, está listo. Si da error, revisa los nombres de las carpetas.
+
+Haz lo mismo con [Tema 3.zip](data/Tema 3.zip) antes de la clase 2.
+:::
+
 Esta es la web con los materiales del curso. Antes de empezar, lee [cómo trabajar y entregar](normas.qmd){target="_blank"} (evaluación, lista "antes de entregar", uso de IA y cómo interpretar un test). Las variables y unidades de todos los ficheros están en el [diccionario de datos](datos.qmd){target="_blank"}.
 
 * **Clase 1:** Introducción a R. [Presentación](ADR-1_Intro.qmd){target="_blank"} - [Ejercicios](ADR-1-Ejercicios.qmd){target="_blank"} - [Homeworks](ADR-1-Homeworks.qmd){target="_blank"} - [Datos](data/Tema 1.zip){target="_blank"}
 
-* **Clase 2:** Paquetes y graficado en R. [Presentación](ADR-2-Packages_plot.qmd){target="_blank"} - [Ejercicios](ADR-2-Ejercicios.qmd){target="_blank"} - [Homeworks](ADR-2-Homeworks.qmd){target="_blank"} - [Datos](data/Tema 1.zip){target="_blank"} (los del tema 1)
+* **Clase 2:** Paquetes, gráficos y estadística descriptiva en R. [Presentación](ADR-2-Packages_plot.qmd){target="_blank"} - [Ejercicios](ADR-2-Ejercicios.qmd){target="_blank"} - [Homeworks](ADR-2-Homeworks.qmd){target="_blank"} - Datos: [Tema 1](data/Tema 1.zip){target="_blank"} y [Tema 3](data/Tema 3.zip){target="_blank"}
 
-* **Clase 3:** Estadística descriptiva y contraste de hipótesis en R. [Presentación](ADR-3-Descriptive_hypothesis.qmd){target="_blank"} - [Ejercicios](ADR-3-Ejercicios.qmd){target="_blank"} - [Homeworks](ADR-3-Homeworks.qmd){target="_blank"} - [Datos](data/Tema 3.zip){target="_blank"}
+* **Clase 3:** Contraste de hipótesis en R. [Presentación](ADR-3-Descriptive_hypothesis.qmd){target="_blank"} - [Ejercicios](ADR-3-Ejercicios.qmd){target="_blank"} - [Homeworks](ADR-3-Homeworks.qmd){target="_blank"} - [Datos](data/Tema 3.zip){target="_blank"}
 
 * **Clase 4:** Introducción a Tidyverse. [Presentación](ADR-4-Tidyverse.qmd){target="_blank"} - [Ejercicios](ADR-4-Ejercicios.qmd){target="_blank"} - [Homeworks](ADR-4-Homeworks.qmd){target="_blank"} - [Datos](data/Tema 3.zip){target="_blank"} (los de los temas 1 y 3)
+
+* **Cuestionario final:** [preguntas de ejemplo](cuestionario.qmd){target="_blank"}.
 
 * **Homework final:** [Tu propia pregunta](ADR-Homework-final.qmd){target="_blank"}: una pregunta elegida por ti, respondida con figura, contraste y un párrafo de resultados.
 

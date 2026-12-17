@@ -1,5 +1,5 @@
 ---
-title: "Paquetes y graficado en R"
+title: "Paquetes, gráficos y estadística descriptiva en R"
 subtitle: "Análisis de datos con R"
 author: "Diego Nieto Lugilde"
 institute: "Máster Universitario en Gestión Ambiental y Biodiversidad. Universidad de Córdoba (España)"
@@ -21,12 +21,12 @@ editor: source
   + Vectores, matrices y *data frames*
   + Sesión, proyectos y directorio de trabajo
   + Leer y escribir ficheros de datos
-* Tema 2: Paquetes y gráficos
+* Tema 2: Paquetes, gráficos y estadística descriptiva
   + Instalar y usar paquetes (CRAN y GitHub)
-  + Gráficos con R base
-  + Personalizar, añadir elementos y guardar gráficos
-* Tema 3: Estadística descriptiva y contraste de hipótesis
+  + Gráficos con R base: personalizar, añadir elementos y guardar
   + Estadística descriptiva
+* Tema 3: Contraste de hipótesis
+  + ¿Qué es un contraste? Hipótesis nula y valor p
   + t de Student, ANOVA y correlación
   + Paramétricos vs no paramétricos
 * Tema 4: Tidyverse
@@ -479,6 +479,68 @@ hbin <- hexbin(x, y, xbins = 40)
 
 plot(hbin)
 ```
+
+
+# Estadística descriptiva
+
+## Ya hemos visto algunas funciones en los ejercicios de la clase anterior
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+x <- rnorm(50, 0, 1)
+
+min(x); mean(x); median(x); max(x)
+quantile(x)
+sd(x)
+```
+
+
+## Algunas de ellas para hacerlo de forma gráfica
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+#| fig-width: 3
+#| fig-height: 5
+
+par(mfrow = c(2, 1))
+hist(x)
+boxplot(x, x + rnorm(50))
+```
+
+
+## Resumir por grupos: `table()` y `tapply()` {.smaller}
+
+Para informar del **sentido y la magnitud** de una diferencia necesitamos los valores de cada grupo
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+peso <- c(rnorm(15, 10), rnorm(15, 12))
+grupo <- rep(c("control", "tratado"), each = 15)
+
+# ¿Cuántos datos hay en cada grupo?
+table(grupo)
+
+# Media y mediana de cada grupo
+tapply(peso, grupo, mean)
+tapply(peso, grupo, median)
+
+# Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)
+```
+
+
+## Vamos a practicar
+
+* Ejercicios de clase: [Parte 5. Estadística descriptiva](ADR-2-Ejercicios.qmd#parte-5){target="_blank"}
+* Tiempo: 10 minutos
+
 
 
 ## Ejercicios de casa (Homeworks)	

@@ -15,25 +15,12 @@ knitr::opts_chunk$set(echo = TRUE,
 ```
 
 ::: {.callout-note collapse=false}
-Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle **antes de la clase siguiente**. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado `Homeworks_t1.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio (mira el ejemplo de abajo). Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
+Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle **antes de la clase siguiente**. Se valora tanto que el código funcione como tu interpretación de los resultados. Crea un script de R con RStudio llamado `Homeworks_t1.R`. Organízalo con comentarios en castellano (con una almohadilla `#` delante) seguidos del código de cada ejercicio. Si el ejercicio pide reflexionar sobre el resultado, escribe tus reflexiones y conclusiones como comentarios debajo del código. Cuando lo tengas completo, súbelo a la actividad correspondiente de Moodle.
 
 Para empezar, descarga la plantilla [Homeworks_t1.R](plantillas/Homeworks_t1.R){download="Homeworks_t1.R"}: tiene la cabecera (nombre, fecha y declaración de uso de IA), una sección de preparación para los paquetes y la lectura de datos, y un hueco para el código y la respuesta de cada ejercicio. Guárdala en la carpeta de tu proyecto de RStudio y complétala.
 
 Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA).
 
-```{r}
-#| echo: true
-#| eval: false
-
-# Parte 1
-# Ejercicio 1
-seq(1, 40, by = 2)
-
-# Ejercicio 2
-seq(1, 40, by = -2)
-# Este código da error porque especifiqué algo mal :)
-
-```
 :::
 
 
