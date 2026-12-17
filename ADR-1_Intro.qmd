@@ -596,6 +596,21 @@ No guardes la sesión al salir (*Tools > Global Options > General*: "Save worksp
 Mejor aún: crea un **proyecto de RStudio** (*File > New Project*). El directorio de trabajo será siempre la carpeta del proyecto y tu script funcionará en cualquier ordenador sin `setwd()`.
 :::
 
+## Scripts
+
+* Archivos de texto
+* Con llamadas a funciones (código)
+* Ordenado y secuencial:
+  + Cargar datos
+  + Modificar datos
+  + Análisis de datos
+  + Guardar/trazar resultados
+* Puede/debe contener comentarios legibles por humanos
+  + Usar # antes del comentario
+
+> No se manejan desde la consola de R, si no desde la interfaz de Rstudio.
+
+
 ## Trabajar con datos
 
 * Lectura de datos del disco duro
@@ -654,9 +669,25 @@ apply(datos, 2, sum)
 
 # Abundancia máxima de cada especie (filas)
 apply(datos, 1, max)
+```
 
-# ifelse(): un valor si se cumple la condición y otro si no
-ifelse(datos[1:3, 1:4] > 20, "abundante", "escasa")
+
+## Elegir un valor según una condición: `ifelse()` {.smaller}
+
+`ifelse(condición, valor si se cumple, valor si no se cumple)`: comprueba la condición en **cada elemento** y devuelve un resultado del mismo tamaño
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+peso <- c(60, 85, 72, 95)
+ifelse(peso > 80, "pesado", "ligero")
+
+# Con una columna (primeras 6 especies)
+sitio1 <- head(abundancia$Site1)
+sitio1
+ifelse(sitio1 > 20, "abundante", "escasa")
 ```
 
 
@@ -681,21 +712,6 @@ Mean(c(1, 2, 3))
 ::: {.callout-tip appearance="simple"}
 Si usas IA, pégale el error y tu código y pídele que te **explique la causa**, no solo que lo arregle.
 :::
-
-
-## Scripts
-
-* Archivos de texto
-* Con llamadas a funciones (código)
-* Ordenado y secuencial:
-  + Cargar datos
-  + Modificar datos
-  + Análisis de datos
-  + Guardar/trazar resultados
-* Puede/debe contener comentarios legibles por humanos
-  + Usar # antes del comentario
-
-> No se manejan desde la consola de R, si no desde la interfaz de Rstudio.
 
 
 ## Vamos a practicar {.practica background-color="#F2B705"}

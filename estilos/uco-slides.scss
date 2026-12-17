@@ -48,3 +48,5 @@ $presentation-h1-font-size: 2.2em;
 .reveal .indice ul { margin-top: .2em; }
 .reveal .indice p { margin: .5em 0 .1em; color: #1B1449; }
 .reveal.has-dark-background .footer a, .reveal.has-dark-background .footer p { color: $uco-oro !important; }
+/* El subrayado del título no debe dejar que el primer punto suba a su lado */
+.reveal h2 { display: table; }

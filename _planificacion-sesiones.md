@@ -6,7 +6,7 @@ Supuestos: cerca de 1 minuto por diapositiva con código (algo más en el tema 3
 
 | Sesión | Feedback del homework anterior | Explicación | Práctica en clase | Presentar el homework | Total | Margen |
 |---|---|---|---|---|---|---|
-| 1. Introducción a R | (5 min de presentación del curso y RStudio) | 48 diapositivas, unos 48 min | 20 + 15 + 25 = 60 min | 5 min | 118 min | 2 min |
+| 1. Introducción a R | (5 min de presentación del curso y RStudio) | 49 diapositivas, unos 49 min | 20 + 15 + 25 = 60 min | 5 min | 119 min | 1 min |
 | 2. Paquetes, gráficos y descriptiva | 10 min | 39 diapositivas, unos 41 min | 5 + 10 + 20 + 5 + 15 = 55 min | 5 min | 111 min | 9 min |
 | 3. Contraste de hipótesis | 10 min | 33 diapositivas, unos 46 min (12 de ellos para "¿Qué es un contraste?") | 20 + 10 + 15 = 45 min | 5 min | 106 min | 14 min |
 | 4. Tidyverse | 10 min | 31 diapositivas, unos 30 min | 15 + 15 + 15 = 45 min | 10 min | 95 min | 25 min |
