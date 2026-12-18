@@ -75,7 +75,9 @@ Aquí deberás usar primero la función `seq()` para generar las secuencias que 
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-Aquí tendrás que combinar el uso de varias funciones. Por un lado los operadores condicionales (`<`, `<=`, `>`, `>=`, `==`, `!=`...) permiten realizar una comprobación sobre todos los valores de un vector. El resultado es un vector de valores lógicos (`TRUE` o `FALSE`) dependiendo de si cada elemento cumple la condición, o no. Posteriormente, podrás usar la función `which()`, que al pasarle un vector de valores lógicos, nos dice que posiciones de dicho vector son `TRUE`. Esto nos permite generar un índice, al que solemos llamar `i`, con las posiciones de los valores que nos interesan. Una vez que tengas ese índice, sólo necesitas usarlo dentro de un corchete (`[]`) para extraer los valores de las posiciones de interés.
+- Para que `país` sea categórico, crea el vector de texto y conviértelo con `factor()`.
+- Las operaciones con vectores se hacen elemento a elemento: si `peso` y `altura` tienen 15 valores, una sola fórmula calcula los 15 IMC a la vez.
+- Una condición (`>`, `<`, `==`...) sobre un vector devuelve `TRUE` o `FALSE` para cada elemento. `which()` te dice en qué posiciones hay `TRUE`, y esas posiciones se usan dentro de `[]` para extraer los valores de otro vector.
 :::
 
 
@@ -99,7 +101,7 @@ Aquí necesitas usar la función `matrix()`. Esta función admite una serie de v
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-Aquí deberás usar la función `data.frame()`. Esta función acepta como argumentos vectores con un nombre. La forma de especificarlos es la siguiente: `data.frame(nombre = vector)`. Puedes especificar tantos argumentos como necesites: `data.frame(nombre1 = vector1, nombre2 = vector2, nombre3 = vector3)`. Recuerda que para extraer la información de las columnas de un *data frame*, puedes usar tanto corchetes (`[]`), como `$`. 
+Aquí deberás usar la función `data.frame()`. Esta función acepta como argumentos vectores con un nombre. La forma de especificarlos es la siguiente: `data.frame(nombre = vector)`. Puedes especificar tantos argumentos como necesites: `data.frame(nombre1 = vector1, nombre2 = vector2, nombre3 = vector3)`. Recuerda que para extraer la información de las columnas de un *data frame*, puedes usar tanto corchetes (`[]`), como `$`. Si asignas un valor a una columna que no existe (`tabla$nueva <- ...`), R la crea.
 :::
 
 **3. Usando el *data frame* "datos", quédate con las filas de las personas con un IMC superior a 25 (compáralo con el resultado del ejercicio 6 de la parte 1). Después, quédate solo con las columnas `nombres` e `IMC` de las personas nacidas en dos países que elijas, usando el operador `%in%`.**
@@ -107,7 +109,7 @@ Aquí deberás usar la función `data.frame()`. Esta función acepta como argume
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-Para filtrar filas, la condición va antes de la coma: `datos[datos$IMC > 25, ]`. Para elegir columnas, sus nombres van después de la coma: `datos[filas, c("nombres", "IMC")]`. `x %in% c("A", "B")` devuelve `TRUE` para los elementos de `x` que son `"A"` o `"B"`.
+Dentro de los corchetes de un *data frame*, lo que va **antes de la coma** elige filas y lo que va **después** elige columnas: `tabla[condición, ]` se queda con las filas que cumplen la condición, y `tabla[filas, c("columna1", "columna2")]` con esas columnas. `x %in% c("A", "B")` devuelve `TRUE` para los elementos de `x` que son `"A"` o `"B"`.
 :::
 
 
@@ -120,7 +122,7 @@ Para filtrar filas, la condición va antes de la coma: `datos[datos$IMC > 25, ]`
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-Usa la función `read.csv(path)`, donde `path` indica la ubicación del archivo en el disco duro y este argumento se introduce como una cadena de texto (entre comillas). Ten en cuenta que los datos se leen en la memoria RAM del ordenador para que R trabaje con ellos. Los cambios que realices en los datos se almacenan solo en la memoria (NO alteran el archivo de datos original). Esta función devuelve un *data frame*. Desde la versión 4.0 de R, las columnas de texto se leen como `character` y ya no se convierten en `factor`, así que no necesitas la opción `as.is = T` que verás en código antiguo. Usa rutas relativas a la carpeta de tu proyecto (por ejemplo, `"data/Tema 1/Abundance.csv"`), nunca rutas absolutas del tipo `"C:/Users/..."`.
+`read.csv("ruta")` lee el fichero y devuelve un *data frame*; guárdalo en un objeto con `<-`. Escribe la ruta entre comillas y relativa a la carpeta de tu proyecto (empieza por `"data/..."`), nunca del tipo `"C:/Users/..."`. Lo que cambies después en R no modifica el fichero original.
 :::
 
 
@@ -146,7 +148,10 @@ La función `apply(X, MARGIN, FUN)` realiza alguna función (`FUN`) en cada fila
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-La función `which(x)` devuelve los índices de los elementos de `x` que son `TRUE`. Nota que `x` debe ser un vector o matriz de tipo *logic* (i.e. todos los valores son `TRUE` o `FALSE`).
+La función `which(x)` devuelve las posiciones de los elementos de `x` que son `TRUE` (`x` tiene que ser lógico, es decir, `TRUE` o `FALSE`).
+
+- *Lupinus bicolor* es una **fila** de la tabla: localízala con una condición sobre la columna `Species` y deja fuera esa misma columna, que no es numérica.
+- `which()` devuelve posiciones, no nombres. Para ver qué sitios o qué especies son, usa esas posiciones dentro de `[]` sobre los nombres de las columnas o sobre la columna `Species`.
 ::: 
 
 
@@ -155,7 +160,7 @@ La función `which(x)` devuelve los índices de los elementos de `x` que son `TR
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-La función `ifelse(test, yes, no)` comprueba una condición (`test`) y si se cumple devuelve el valor especificado en el argumento `yes`. Si la condición no se cumple, devuelve el valor especificado en el argumento `no`. Las condiciones se especifican con los operadores lógicos (v.gr. `>`) de la siguiente manera: `vector > 25` lo que comparará cada valor del objeto `vector` y lo compara con 25, devolviendo `TRUE` o `FALSE` en cada caso dependiendo del resultado de la comparación. Por tanto, el resultado de la función es otro vector de la misma longitud pero de tipo lógico.
+Igual que en el ejercicio 2, deja fuera la columna `Species`. La función `ifelse(test, yes, no)` comprueba una condición (`test`) y si se cumple devuelve el valor especificado en el argumento `yes`. Si la condición no se cumple, devuelve el valor especificado en el argumento `no`. Las condiciones se especifican con los operadores lógicos (v.gr. `>`) de la siguiente manera: `vector > 25` lo que comparará cada valor del objeto `vector` y lo compara con 25, devolviendo `TRUE` o `FALSE` en cada caso dependiendo del resultado de la comparación. Por tanto, el resultado de la función es otro vector de la misma longitud pero de tipo lógico.
 :::
 
 
@@ -172,7 +177,7 @@ La función `ifelse(test, yes, no)` comprueba una condición (`test`) y si se cu
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-La función `write.csv(x, file)` te permitirá guardar el objeto `x` con el nombre especificado en `file`. Al tratarse de un nombre de fichero se especifica entre comillas `file = "fichero.csv"`.
+La función `write.csv(x, file)` te permitirá guardar el objeto `x` con el nombre especificado en `file`. Al tratarse de un nombre de fichero se especifica entre comillas `file = "fichero.csv"`. Añade `row.names = FALSE`: si no, R guarda también una primera columna con los números de fila, y al volver a leer el fichero todas las columnas quedan desplazadas.
 :::
 
 ::: {.nav-paginas}

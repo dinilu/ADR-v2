@@ -16,7 +16,7 @@ Descarga los ficheros comprimidos y descomprímelos **dentro de la carpeta `data
 - [Tema 1.zip](data/Tema 1.zip) → `data/Tema 1/Abundance.csv`, `data/Tema 1/Traits.csv`...
 - [Tema 2.zip](data/Tema 2.zip) → `data/Tema 2/Mammal data.csv`
 - [Tema 3.zip](data/Tema 3.zip) → `data/Tema 3/Maple data.csv`, `data/Tema 3/beetles.xlsx`...
-- [Tema 4.zip](data/Tema 4.zip) → `data/Tema 4/Parcelas_clima.csv`, `data/Tema 4/Parcelas_suelo.csv`
+- [Tema 4.zip](data/Tema 4.zip) → `data/Tema 4/Parcelas_clima.csv`, `data/Tema 4/Parcelas_suelo.csv`, `data/Tema 4/Arboles.csv`...
 
 Así podrás leerlos con rutas relativas, por ejemplo `read.csv("data/Tema 1/Abundance.csv")`, sin usar `setwd()`.
 :::
@@ -183,7 +183,20 @@ Guardado con un Excel en español: **separador `;`**, **decimal `,`** y los dato
 | `pH` | pH del suelo | Sin unidades (escala 0-14) |
 | `C_N` | Relación carbono/nitrógeno del suelo | Cociente sin unidades |
 
-Para leerlo bien: `read.csv("data/Tema 4/Parcelas_suelo.csv", sep = ";", dec = ",", na.strings = "-")`.
+## `Arboles.csv` y `Parcelas_inventario.csv`
+
+Inventario forestal **simulado** que se usa en las diapositivas del tema 4: 150 árboles medidos en 12 parcelas. `Arboles.csv` está guardado con un Excel en español (separador `;`, decimal `,` y datos ausentes escritos como `s/d`); `Parcelas_inventario.csv` es un CSV estándar.
+
+| Variable | Fichero | Significado | Unidades / valores |
+|---|---|---|---|
+| `Parcela` / `Plot` | Los dos | Código de la parcela (se llama distinto en cada fichero) | Texto, `P01` a `P12` |
+| `Especie` | `Arboles.csv` | Nombre científico del árbol | Texto |
+| `Diametro` | `Arboles.csv` | Diámetro del tronco a 1,30 m | cm |
+| `Altura` | `Arboles.csv` | Altura del árbol | m |
+| `Estado` | `Arboles.csv` | Estado del árbol | 0 = vivo, 1 = seco |
+| `Orientacion` | `Parcelas_inventario.csv` | Orientación de la ladera | `Norte` o `Sur` |
+| `Pendiente` | `Parcelas_inventario.csv` | Pendiente del terreno | % |
+| `Altitud` | `Parcelas_inventario.csv` | Altitud de la parcela | m |
 
 # Datos incluidos en paquetes de R
 

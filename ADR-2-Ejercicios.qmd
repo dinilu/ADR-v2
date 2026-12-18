@@ -49,7 +49,7 @@ Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-ent
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-`tapply(variable, grupo, función)` aplica la función a la variable por separado en cada grupo. Hay pingüinos sin dato de masa corporal (`NA`): añade `na.rm = TRUE` al final, `tapply(penguins$body_mass_g, penguins$species, mean, na.rm = TRUE)`.
+`tapply(variable, grupo, función)` aplica la función a la variable por separado en cada grupo. Hay pingüinos sin dato de masa corporal (`NA`): si el resultado sale `NA`, añade `na.rm = TRUE` como último argumento.
 :::
 
 **2. Usa `sort()` sobre la tabla de pingüinos por isla (`island`) para ordenarla de mayor a menor. ¿En qué isla hay más pingüinos? Después, usa `order()` para ordenar las filas de `penguins` de mayor a menor masa corporal y muestra la especie, el sexo y la masa de los tres pingüinos más pesados.**
@@ -57,7 +57,7 @@ Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-ent
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-`sort(table(x), decreasing = TRUE)` ordena los recuentos. `order()` devuelve las **posiciones** de las filas en el orden pedido, así que se usa dentro de los corchetes, antes de la coma: `penguins[order(penguins$body_mass_g, decreasing = TRUE), c("species", "sex", "body_mass_g")]`. Con `head(..., 3)` te quedas con las tres primeras filas.
+`sort()` ordena los valores, y con `decreasing = TRUE` lo hace de mayor a menor. `order()` no devuelve los valores, sino las **posiciones** de las filas en el orden pedido; por eso se usa dentro de los corchetes, antes de la coma: `tabla[order(tabla$columna), ]`. Después de la coma puedes elegir las columnas que quieres ver, y con `head(..., 3)` te quedas con las tres primeras filas.
 :::
 
 **3. Carga en R el fichero de datos `Mammal data.csv` (está en [Tema 2.zip](data/Tema 2.zip)). En ese fichero tenemos un tabla con las coordenadas geográficas de ciertos puntos (Longitud y Latitud), los datos de riqueza de especies de mamíferos que hay en cada uno de esos puntos, así como los valores de 19 variables bioclimáticas (bio_1 a bio_19) y la elevación media y su desviación estandar.**
@@ -128,7 +128,7 @@ Para dibujar la recta, `lm(y ~ x)` calcula su intercepto y su pendiente (`y`, la
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-Hay varias funciones (`points(x, y)`, `segments(x0, y0, x1, y1)`, `arrows(x0, y0, x1, y1)`, `polygon(x, y)`), que en lugar de generar gráficos nuevos, dibuja puntos, segmentos de línea, flechas o polígonos en el último gráfico que se haya generado. `legend()` añade la leyenda, como en las diapositivas.
+Hay funciones que, en lugar de generar un gráfico nuevo, añaden elementos al último que se haya dibujado: `points(x, y)` añade puntos, `abline()` líneas y `legend()` la leyenda, como en las diapositivas. Elige un color distinto (`col`) para cada serie y usa los mismos en la leyenda.
 :::
 
 **5. Usa `par(mfrow = c(1, 2))` para dibujar, uno al lado del otro, el histograma de `y` y el de `w`. Después, dibuja de nuevo el gráfico de puntos de `x` frente a `y`. ¿Qué ha pasado? Arréglalo restaurando el área de dibujo.**
@@ -136,17 +136,16 @@ Hay varias funciones (`points(x, y)`, `segments(x0, y0, x1, y1)`, `arrows(x0, y0
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-Los cambios que haces con `par()` se quedan activos para todos los gráficos siguientes hasta que los deshagas. Puedes volver a un solo gráfico con `par(mfrow = c(1, 1))`, o guardar la configuración original antes de cambiarla y restaurarla al final:
-
-```{r}
-op <- par(mfrow = c(1, 2))  # op guarda la configuración anterior
-hist(y)
-hist(w)
-par(op)                     # vuelve a la configuración anterior
-```
+Piensa en qué hace `par()` con los gráficos que vienen **después**. Repasa la diapositiva *Cuidado: los cambios de `par()` se quedan activos*.
 :::
 
 **6. *(Ampliación)* Con los datos de mamíferos, dibuja las coordenadas geográficas de los puntos (`Longitud` y `Latitud`) con cuadrados cuyo tamaño dependa del número de especies de mamíferos: más pequeños donde hay menos especies y más grandes donde hay más.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+`cex` no tiene por qué ser un único número: si le das un vector, cada punto tendrá su propio tamaño. Pero la riqueza tiene valores demasiado grandes para usarlos tal cual como `cex`: transfórmala antes a un rango razonable (por ejemplo, entre 0 y 3). Para los cuadrados, busca el `pch` adecuado.
+:::
 
 
 # Parte 5: Guardar gráficos {#parte-5}
@@ -173,7 +172,7 @@ Funciona igual que `pdf()`, que viste en clase: abre el fichero con `png("figura
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-Con datos ausentes, `cor()` devuelve `NA`. Usa `cor(x, y, use = "complete.obs")` para calcularla solo con las filas que tienen los dos valores.
+Si el resultado te sorprende, piensa en los datos ausentes de `penguins` y busca en la ayuda de `cor()` (`?cor`) el argumento `use`.
 :::
 
 ::: {.nav-paginas}

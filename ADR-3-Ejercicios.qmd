@@ -86,12 +86,24 @@ c. A continuación, usa la función `TukeyHSD()` para realizar un análisis post
 
 d. *(Ampliación)* Repite el análisis con `bill_depth_mm` y `flipper_length_mm`.
 
+::: {.callout-tip collapse="true"}
+## Pista
+
+Haz un `aov()` para cada variable, con el mismo tipo de fórmula que usabas en `boxplot()`: `variable ~ grupo`. Guarda el resultado en un objeto, porque tanto `summary()` como `TukeyHSD()` se aplican sobre ese objeto.
+:::
+
 
 **2. ¿Es igual la proporción de machos y hembras en las tres especies de pingüinos?**
 
 a. Usa `table()` para hacer la tabla de contingencia de especie (`species`) y sexo (`sex`), y `prop.table()` para verla en proporciones dentro de cada especie.
 b. Usa `chisq.test()` para contrastar si la proporción de sexos es la misma en las tres especies. Escribe la hipótesis nula y tu conclusión.
 c. *(Ampliación)* Haz lo mismo con especie e isla (`island`). ¿Qué te dice el aviso que da R, si aparece?
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+`table(x, y)` cruza dos variables: la primera va en las filas y la segunda en las columnas. En `prop.table()`, el argumento `margin` decide si las proporciones suman 1 por filas (`margin = 1`) o por columnas (`margin = 2`); sin él, se calculan sobre el total. Piensa cuál necesitas para comparar especies. `chisq.test()` se aplica sobre la tabla de recuentos, no sobre la de proporciones.
+:::
 
 **3. *(Ampliación)* Usando el conjunto de datos de los pingüinos:**
 

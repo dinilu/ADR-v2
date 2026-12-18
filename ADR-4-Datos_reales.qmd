@@ -63,6 +63,7 @@ editor: source
 ## El flujo de cualquier análisis {.smaller}
 
 ```{dot}
+//| fig-height: 1.6
 digraph {
   rankdir="LR";
   node [shape=box, style="rounded"];
@@ -72,41 +73,39 @@ digraph {
 
 * Ya sabéis **resumir, dibujar y contrastar** (temas 1 a 3)
 * Hoy, los pasos anteriores, que son los que más tiempo llevan con datos propios
-* Usaremos las parcelas de *Acer campestre* del tema 3, pero repartidas en **dos ficheros**, como suele pasar en la realidad: uno de clima y otro de suelo
+* En las diapositivas, un **inventario forestal** repartido en dos ficheros, como suele pasar en la realidad: uno con los árboles y otro con las parcelas
+* En los ejercicios haréis lo mismo con las parcelas de *Acer campestre* del tema 3, separadas en un fichero de clima y otro de suelo
 
 
 # Importar y comprobar {background-color="#1B1449"}
 
 ## Primero, mira el fichero por dentro {.smaller}
 
-Abre el CSV con el Bloc de notas (o en RStudio: *File > Open File*) antes de leerlo
+Abre el CSV con el Bloc de notas (o en RStudio: *File > Open File*) antes de leerlo. Así empieza `Arboles.csv`:
 
 ```
-Parcela;pH;C_N
-Ren066;4,5;15
-Gap072;7,5;9
-PLL135;3,8;25
+Parcela;Especie;Diametro;Altura;Estado
+P01;Quercus suber;27,3;8,9;0
+P01;Quercus ilex;33,4;8,1;0
+P01;Quercus ilex;35;12;0
 ```
 
 * ¿Qué separa las columnas? Aquí, `;`
 * ¿Cómo se escriben los decimales? Aquí, con coma
-* ¿Cómo se marcan los datos que faltan? Aquí, con `-`
+* ¿Cómo se marcan los datos que faltan? Hay que buscarlos: en este fichero, con `s/d` (sin dato)
 
 
-## Si lo lees sin más, sale mal (y sin error) {.smaller}
+## Si lo lees sin más, sale mal {.smaller}
 
 ```{r}
 #| echo: true
-#| output-location: column
-#| results: hold
+#| error: true
 
-suelo <- read.csv("data/Tema 4/Parcelas_suelo.csv")
-str(suelo)
+arboles <- read.csv("data/Tema 4/Arboles.csv")
 ```
 
-::: {.callout-warning appearance="simple"}
-R no da ningún error: lo ves solo si **compruebas** con `str()`. Una sola columna con `;` dentro es la señal de que falta `sep = ";"`.
-:::
+* `read.csv()` espera comas entre columnas, y aquí las comas son los decimales: le salen más columnas en los datos que nombres en la cabecera
+* Otras veces es peor: **no hay error**, pero todo queda en una sola columna con `;` dentro. Solo lo ves si **compruebas** con `str()`
 
 
 ## `sep`, `dec` y `na.strings` {.smaller}
@@ -116,14 +115,14 @@ R no da ningún error: lo ves solo si **compruebas** con `str()`. Una sola colum
 #| output-location: column
 #| results: hold
 
-suelo <- read.csv("data/Tema 4/Parcelas_suelo.csv",
-                  sep = ";", dec = ",")
-str(suelo)   # pH sigue siendo texto: por los "-"
+arboles <- read.csv("data/Tema 4/Arboles.csv",
+                    sep = ";", dec = ",")
+str(arboles)   # Altura sigue siendo texto: por los "s/d"
 
-suelo <- read.csv("data/Tema 4/Parcelas_suelo.csv",
-                  sep = ";", dec = ",",
-                  na.strings = "-")
-str(suelo)
+arboles <- read.csv("data/Tema 4/Arboles.csv",
+                    sep = ";", dec = ",",
+                    na.strings = "s/d")
+str(arboles)
 ```
 
 
@@ -134,16 +133,16 @@ str(suelo)
 #| output-location: column
 #| results: hold
 
-clima <- read.csv("data/Tema 4/Parcelas_clima.csv")
+info <- read.csv("data/Tema 4/Parcelas_inventario.csv")
 
-dim(clima)
-dim(suelo)
+dim(arboles)
+dim(info)
 
 # ¿Cuántos datos faltan en cada columna?
-colSums(is.na(suelo))
+colSums(is.na(arboles))
 
 # ¿Valores imposibles?
-summary(suelo$pH)
+summary(arboles$Diametro)
 ```
 
 ::: {.callout-tip appearance="simple"}
@@ -162,18 +161,17 @@ Ejercicios de clase: [Parte 1. Importar y comprobar](ADR-4-Ejercicios.qmd#parte-
 
 ## Códigos que en realidad son grupos {.smaller}
 
-`Acer.campestre` vale 0 o 1. Para tablas, gráficos y tests es mejor un **factor** con nombres claros
+`Estado` vale 0 (vivo) o 1 (seco). Para tablas, gráficos y tests es mejor un **factor** con nombres claros
 
 ```{r}
 #| echo: true
 #| output-location: column
 #| results: hold
 
-clima$Acer <- factor(clima$Acer.campestre,
-                     levels = c(0, 1),
-                     labels = c("Ausente",
-                                "Presente"))
-table(clima$Acer)
+arboles$Estado <- factor(arboles$Estado,
+                         levels = c(0, 1),
+                         labels = c("Vivo", "Seco"))
+table(arboles$Estado)
 ```
 
 
@@ -186,10 +184,10 @@ En un fichero la columna se llama `Parcela` y en el otro `Plot`. Para unirlas, m
 #| output-location: column
 #| results: hold
 
-names(suelo)
+names(info)
 
-names(suelo)[names(suelo) == "Parcela"] <- "Plot"
-names(suelo)
+names(info)[names(info) == "Plot"] <- "Parcela"
+names(info)
 ```
 
 
@@ -203,14 +201,13 @@ El paquete `tidyr` (parte de *tidyverse*) separa el contenido de una columna. Po
 #| results: hold
 
 library(tidyr)
-abundancia <- read.csv("data/Tema 1/Abundance.csv")
 
-abundancia <- separate(abundancia, Species,
-                       into = c("Genus", "Epithet"),
-                       sep = " ", remove = FALSE)
-head(abundancia[, 1:4], 4)
+arboles <- separate(arboles, Especie,
+                    into = c("Genero", "Epiteto"),
+                    sep = " ", remove = FALSE)
+head(arboles[, 1:4], 4)
 
-table(abundancia$Genus)
+table(arboles$Genero)
 ```
 
 
@@ -223,14 +220,15 @@ table(abundancia$Genus)
 #| output-location: column
 #| results: hold
 
-nrow(suelo)
+nrow(arboles)
 
-# Solo filas con pH
-suelo_ph <- suelo[complete.cases(suelo$pH), ]
-nrow(suelo_ph)
+# Solo árboles con altura
+arboles_h <- arboles[complete.cases(arboles$Altura), ]
+nrow(arboles_h)
 
-# Filas sin ningún NA
-nrow(suelo[complete.cases(suelo), ])
+# Si analizas el diámetro, no hace falta
+# quitar nada: no tiene NA
+sum(is.na(arboles$Diametro))
 ```
 
 
@@ -245,19 +243,17 @@ Ejercicios de clase: [Parte 2. Limpiar](ADR-4-Ejercicios.qmd#parte-2){target="_b
 
 ## Unir dos tablas: `merge()` {.smaller}
 
-Las filas de los dos ficheros **no están en el mismo orden**: pegarlas una al lado de la otra sería un error. `merge()` las une por una columna común
+Cada árbol tiene el código de su parcela, pero la orientación está en el otro fichero. `merge()` une las tablas por la columna común y copia los datos de la parcela en cada uno de sus árboles
 
 ```{r}
 #| echo: true
 #| output-location: column
 #| results: hold
 
-head(clima$Plot, 3)
-head(suelo$Plot, 3)
-
-parcelas <- merge(clima, suelo, by = "Plot")
-dim(parcelas)
-head(parcelas[, c("Plot", "Acer", "pH")], 3)
+datos <- merge(arboles, info, by = "Parcela")
+dim(datos)
+head(datos[, c("Parcela", "Especie",
+               "Diametro", "Orientacion")], 3)
 ```
 
 
@@ -270,13 +266,13 @@ head(parcelas[, c("Plot", "Acer", "pH")], 3)
 #| output-location: column
 #| results: hold
 
-nrow(clima); nrow(suelo); nrow(parcelas)
+nrow(arboles); nrow(datos)
 
 # ¿Qué filas de una tabla no están en la otra?
-sum(!clima$Plot %in% suelo$Plot)
+sum(!arboles$Parcela %in% info$Parcela)
 
 # Para conservarlas todas (con NA donde falte)
-# merge(clima, suelo, by = "Plot", all = TRUE)
+# merge(arboles, info, by = "Parcela", all = TRUE)
 ```
 
 
@@ -289,12 +285,12 @@ sum(!clima$Plot %in% suelo$Plot)
 #| fig-width: 4
 #| fig-height: 4
 
-tapply(parcelas$pH, parcelas$Acer,
-       median, na.rm = TRUE)
+tapply(datos$Diametro, datos$Orientacion,
+       median)
 
-boxplot(pH ~ Acer, data = parcelas,
-        xlab = "Acer campestre",
-        ylab = "pH del suelo")
+boxplot(Diametro ~ Orientacion, data = datos,
+        xlab = "Orientación de la parcela",
+        ylab = "Diámetro del tronco (cm)")
 ```
 
 
@@ -305,10 +301,10 @@ Dos grupos y una variable que no es normal: test de Wilcoxon (tema 3).
 ```{r}
 #| echo: true
 
-wilcox.test(pH ~ Acer, data = parcelas)
+wilcox.test(Diametro ~ Orientacion, data = datos)
 ```
 
-El pH es más alto en las parcelas con *Acer campestre* (mediana 7,6 frente a 4,5).
+Los árboles de las parcelas orientadas al sur tienen troncos más delgados (mediana 24,0 cm frente a 27,8 cm).
 
 
 ## Vamos a practicar {.practica background-color="#F2B705"}
@@ -348,11 +344,11 @@ library(ggplot2)
 library(dplyr)
 
 # R base
-round(mean(parcelas$pH, na.rm = TRUE), 1)
+round(mean(datos$Altura, na.rm = TRUE), 1)
 
-# Con tubería: se lee "toma el pH,
+# Con tubería: se lee "toma la altura,
 # y después la media, y después redondea"
-parcelas$pH |> mean(na.rm = TRUE) |> round(1)
+datos$Altura |> mean(na.rm = TRUE) |> round(1)
 ```
 
 
@@ -360,13 +356,13 @@ parcelas$pH |> mean(na.rm = TRUE) |> round(1)
 
 | `dplyr` | Qué hace | En R base |
 |---|---|---|
-| `filter(datos, pH > 7)` | Filas que cumplen una condición | `datos[datos$pH > 7, ]` |
-| `select(datos, Plot, pH)` | Elegir columnas | `datos[, c("Plot", "pH")]` |
+| `filter(datos, Altura > 10)` | Filas que cumplen una condición | `datos[datos$Altura > 10, ]` |
+| `select(datos, Parcela, Altura)` | Elegir columnas | `datos[, c("Parcela", "Altura")]` |
 | `mutate(datos, nuevo = a - b)` | Crear o cambiar columnas | `datos$nuevo <- datos$a - datos$b` |
-| `arrange(datos, desc(pH))` | Ordenar filas | `datos[order(datos$pH, decreasing = TRUE), ]` |
-| `group_by(datos, Acer)` + `summarize(m = mean(pH))` | Resumir por grupos | `tapply(datos$pH, datos$Acer, mean)` |
-| `count(datos, Acer)` | Contar por grupos | `table(datos$Acer)` |
-| `left_join(a, b, by = "Plot")` | Unir tablas | `merge(a, b, by = "Plot", all.x = TRUE)` |
+| `arrange(datos, desc(Altura))` | Ordenar filas | `datos[order(datos$Altura, decreasing = TRUE), ]` |
+| `group_by(datos, Estado)` + `summarize(m = mean(Diametro))` | Resumir por grupos | `tapply(datos$Diametro, datos$Estado, mean)` |
+| `count(datos, Estado)` | Contar por grupos | `table(datos$Estado)` |
+| `left_join(a, b, by = "Parcela")` | Unir tablas | `merge(a, b, by = "Parcela", all.x = TRUE)` |
 
 
 ## Un ejemplo típico de la IA, línea a línea {.smaller}
@@ -376,14 +372,14 @@ parcelas$pH |> mean(na.rm = TRUE) |> round(1)
 #| output-location: column
 #| results: hold
 
-parcelas |>
-  filter(!is.na(pH)) |>        # quita filas sin pH
-  group_by(Acer) |>            # un grupo por Acer
-  summarize(n = n(),           # nº de parcelas
-            ph = median(pH))   # mediana de pH
+datos |>
+  filter(!is.na(Altura)) |>   # quita filas sin altura
+  group_by(Estado) |>         # un grupo por estado
+  summarize(n = n(),          # nº de árboles
+            altura = median(Altura))  # mediana
 ```
 
-> Lo mismo en R base: `table()` y `tapply()` sobre las filas con pH. Comprueba siempre que las dos versiones dan el mismo resultado.
+> Lo mismo en R base: `table()` y `tapply()` sobre las filas con altura. Comprueba siempre que las dos versiones dan el mismo resultado.
 
 
 ## Y un gráfico con `ggplot2` {.smaller}
@@ -399,13 +395,14 @@ Se construye por capas unidas con `+`: los datos y qué va en cada eje (`aes()`)
 
 library(ggplot2)
 
-ggplot(parcelas, aes(x = Acer, y = pH)) +
+ggplot(datos, aes(x = Orientacion,
+                  y = Diametro)) +
   geom_boxplot() +
-  labs(x = "Acer campestre",
-       y = "pH del suelo")
+  labs(x = "Orientación de la parcela",
+       y = "Diámetro del tronco (cm)")
 ```
 
-> Es el mismo gráfico que `boxplot(pH ~ Acer, data = parcelas, ...)`.
+> Es el mismo gráfico que el `boxplot()` de antes.
 
 
 ## Vamos a practicar {.practica background-color="#F2B705"}
