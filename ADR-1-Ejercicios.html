@@ -177,9 +177,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Homeworks</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Tema 4 · Tidyverse</li>
+        <li class="dropdown-header">Tema 4 · Del fichero al resultado</li>
         <li>
-    <a class="dropdown-item" href="./ADR-4-Tidyverse.html">
+    <a class="dropdown-item" href="./ADR-4-Datos_reales.html">
  <span class="dropdown-text">Presentación</span></a>
   </li>  
         <li>
@@ -288,18 +288,16 @@ Nota
 </div>
 <section id="parte-1" class="level1">
 <h1>Parte 1: Trabajando con vectores</h1>
-<div class="badge-tiempo"><i class="bi bi-clock"></i>20 minutos en clase</div>
+<div class="badge-tiempo"><i class="bi bi-clock"></i>15 minutos en clase</div>
 <div class="ejercicio">
 <p><strong>1. Como muchas funciones en R, <code>seq()</code> es flexible y puede trabajar de formas muy diferentes. Merece la pena entender cómo y porqué funciona de la forma en la que lo hace. Prueba los siguientes comandos y explica debajo de cada uno de ellos cual es el resultado y porqué crees que devuelve dicho resultado:</strong></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>()</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">5</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">0</span>, <span class="at">to =</span> <span class="dv">5</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">to =</span> <span class="dv">5</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">to =</span> <span class="dv">5</span>, <span class="at">by =</span> <span class="fl">0.5</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">10</span>, <span class="at">to =</span> <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">10</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">5</span>, <span class="at">to =</span> <span class="dv">1</span>, <span class="at">by =</span> <span class="sc">-</span><span class="dv">2</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">5</span>, <span class="at">to =</span> <span class="dv">1</span>, <span class="at">by =</span> <span class="dv">2</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">5</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">to =</span> <span class="dv">5</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">to =</span> <span class="dv">5</span>, <span class="at">by =</span> <span class="fl">0.5</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">10</span>, <span class="at">to =</span> <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">10</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">5</span>, <span class="at">to =</span> <span class="dv">1</span>, <span class="at">by =</span> <span class="sc">-</span><span class="dv">2</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">from =</span> <span class="dv">5</span>, <span class="at">to =</span> <span class="dv">1</span>, <span class="at">by =</span> <span class="dv">2</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 <div class="ejercicio">
@@ -367,8 +365,8 @@ Pista
 <section id="parte-2" class="level1">
 <h1>Parte 2: Trabajando con matrices y data.frames</h1>
 <div class="badge-tiempo"><i class="bi bi-clock"></i>15 minutos en clase</div>
-<div class="ejercicio">
-<p><strong>1. Crea una matriz llamada “A” que tenga 12 filas y 8 columnas, donde cada elemento en la matriz sea un número diferente generado aleatoriamente de una distribución normal con una media de 3 y una desviación estándar de 2. Establece una nueva variable “b” que sea igual al elemento en la quinta fila y la sexta columna de “A”.</strong></p>
+<div class="ejercicio ampliacion">
+<p><strong>1. <span class="badge-ampliacion">Ampliación</span> Crea una matriz llamada “A” que tenga 12 filas y 8 columnas, donde cada elemento en la matriz sea un número diferente generado aleatoriamente de una distribución normal con una media de 3 y una desviación estándar de 2. Establece una nueva variable “b” que sea igual al elemento en la quinta fila y la sexta columna de “A”.</strong></p>
 <blockquote class="blockquote">
 <p>Ten en cuenta que, una vez que se establece, <code>b</code> es independiente de <code>A</code>. Mantendrá su valor como esté definido, incluso si los elementos de <code>A</code> cambian posteriormente.</p>
 </blockquote>
@@ -408,12 +406,8 @@ Pista
 </div>
 </div>
 </div>
-</section>
-<section id="parte-3" class="level1">
-<h1>Parte 3: Usando ficheros de datos</h1>
-<div class="badge-tiempo"><i class="bi bi-clock"></i>25 minutos en clase</div>
 <div class="ejercicio">
-<p><strong>1. Lee en R un fichero de datos de ejemplo (“Abundance.csv”, dentro de la carpeta <code>Tema 1</code> de los datos) que incluye información sobre la abundancia de varias especies en diferentes sitios y llama al <em>data frame</em> resultante “abundancia”. Usa <code>head()</code>, <code>names()</code> y <code>str()</code> para explorar la estructura del <em>data frame</em> “abundancia”. Contesta las siguientes preguntas ¿Cuáles son los nombres de las especies muestreadas? ¿Cuantos sitios se han muestreado?</strong></p>
+<p><strong>3. Usando el <em>data frame</em> “datos”, quédate con las filas de las personas con un IMC superior a 25 (compáralo con el resultado del ejercicio 6 de la parte 1). Después, quédate solo con las columnas <code>nombres</code> e <code>IMC</code> de las personas nacidas en dos países que elijas, usando el operador <code>%in%</code>.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -426,16 +420,17 @@ Pista
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Usa la función <code>read.csv(path)</code>, donde <code>path</code> indica la ubicación del archivo en el disco duro y este argumento se introduce como una cadena de texto (entre comillas). Ten en cuenta que los datos se leen en la memoria RAM del ordenador para que R trabaje con ellos. Los cambios que realices en los datos se almacenan solo en la memoria (NO alteran el archivo de datos original). Esta función devuelve un <em>data frame</em>. Desde la versión 4.0 de R, las columnas de texto se leen como <code>character</code> y ya no se convierten en <code>factor</code>, así que no necesitas la opción <code>as.is = T</code> que verás en código antiguo. Usa rutas relativas a la carpeta de tu proyecto (por ejemplo, <code>"data/Tema 1/Abundance.csv"</code>), nunca rutas absolutas del tipo <code>"C:/Users/..."</code>.</p>
+<p>Para filtrar filas, la condición va antes de la coma: <code>datos[datos$IMC &gt; 25, ]</code>. Para elegir columnas, sus nombres van después de la coma: <code>datos[filas, c("nombres", "IMC")]</code>. <code>x %in% c("A", "B")</code> devuelve <code>TRUE</code> para los elementos de <code>x</code> que son <code>"A"</code> o <code>"B"</code>.</p>
 </div>
 </div>
 </div>
 </div>
+</section>
+<section id="parte-3" class="level1">
+<h1>Parte 3: Usando ficheros de datos</h1>
+<div class="badge-tiempo"><i class="bi bi-clock"></i>25 minutos en clase</div>
 <div class="ejercicio">
-<p><strong>2. Usa la función <code>apply()</code> para calcular la abundancia promedio de cada especie.</strong></p>
-<blockquote class="blockquote">
-<p>Ten en cuenta que ahora estamos trabajando con un <em>data frame</em>, por lo que no todas las columnas son numéricas. La columna con el nombre de especie no puede realizar operaciones numéricas, por lo que tendrás que excluir esa columna de alguna manera. Para ello puedes usar los corchetes <code>[]</code> de forma similar a como hacíamos para seleccionar elementos dentro de un vector o de una matriz.</p>
-</blockquote>
+<p><strong>1. Lee en R un fichero de datos de ejemplo (“Abundance.csv”, dentro de la carpeta <code>Tema 1</code> de los datos) que incluye información sobre la abundancia de varias especies en diferentes sitios y llama al <em>data frame</em> resultante “abundancia”. Usa <code>head()</code>, <code>names()</code> y <code>str()</code> para explorar la estructura del <em>data frame</em> “abundancia”. Contesta las siguientes preguntas ¿Cuáles son los nombres de las especies muestreadas? ¿Cuantos sitios se han muestreado?</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -447,6 +442,28 @@ Pista
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Usa la función <code>read.csv(path)</code>, donde <code>path</code> indica la ubicación del archivo en el disco duro y este argumento se introduce como una cadena de texto (entre comillas). Ten en cuenta que los datos se leen en la memoria RAM del ordenador para que R trabaje con ellos. Los cambios que realices en los datos se almacenan solo en la memoria (NO alteran el archivo de datos original). Esta función devuelve un <em>data frame</em>. Desde la versión 4.0 de R, las columnas de texto se leen como <code>character</code> y ya no se convierten en <code>factor</code>, así que no necesitas la opción <code>as.is = T</code> que verás en código antiguo. Usa rutas relativas a la carpeta de tu proyecto (por ejemplo, <code>"data/Tema 1/Abundance.csv"</code>), nunca rutas absolutas del tipo <code>"C:/Users/..."</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="ejercicio">
+<p><strong>2. Usa la función <code>apply()</code> para calcular la abundancia promedio de cada especie.</strong></p>
+<blockquote class="blockquote">
+<p>Ten en cuenta que ahora estamos trabajando con un <em>data frame</em>, por lo que no todas las columnas son numéricas. La columna con el nombre de especie no puede realizar operaciones numéricas, por lo que tendrás que excluir esa columna de alguna manera. Para ello puedes usar los corchetes <code>[]</code> de forma similar a como hacíamos para seleccionar elementos dentro de un vector o de una matriz.</p>
+</blockquote>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>La función <code>apply(X, MARGIN, FUN)</code> realiza alguna función (<code>FUN</code>) en cada fila o columna de una matriz o marco de datos (<code>X</code>). <code>MARGIN</code> permite especificar si se debe realizar la función en filas (<code>MARGIN = 1</code>) o en columnas (<code>MARGIN = 2</code>). <code>FUN</code> permite especificar la función a realizar (e.g.&nbsp;<code>FUN = mean</code>, <code>FUN = sd</code> o <code>FUN = sum</code>)</p>
 <blockquote class="blockquote">
@@ -462,25 +479,6 @@ Pista
 <div class="ejercicio">
 <p><strong>4. Usa la función <code>which()</code> para determinar qué sitios tienen al menos 10 individuos de <em>Lupinus bicolor</em>. Usa la función <code>which()</code> para determinar qué especies tienen una abundancia de al menos 5 en el <em>Site5</em>.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Pista
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>La función <code>which(x)</code> devuelve los índices de los elementos de <code>x</code> que son <code>TRUE</code>. Nota que <code>x</code> debe ser un vector o matriz de tipo <em>logic</em> (i.e.&nbsp;todos los valores son <code>TRUE</code> o <code>FALSE</code>).</p>
-</div>
-</div>
-</div>
-</div>
-<div class="ejercicio">
-<p><strong>5. Crea una nueva matriz llamada “presencia” donde cada elemento de “presencia” es 1, si el valor correspondiente de “abundancia” es mayor que 0, y 0 en el caso contrario.</strong></p>
-<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -491,6 +489,25 @@ Pista
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La función <code>which(x)</code> devuelve los índices de los elementos de <code>x</code> que son <code>TRUE</code>. Nota que <code>x</code> debe ser un vector o matriz de tipo <em>logic</em> (i.e.&nbsp;todos los valores son <code>TRUE</code> o <code>FALSE</code>).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="ejercicio">
+<p><strong>5. Crea una nueva matriz llamada “presencia” donde cada elemento de “presencia” es 1, si el valor correspondiente de “abundancia” es mayor que 0, y 0 en el caso contrario.</strong></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>La función <code>ifelse(test, yes, no)</code> comprueba una condición (<code>test</code>) y si se cumple devuelve el valor especificado en el argumento <code>yes</code>. Si la condición no se cumple, devuelve el valor especificado en el argumento <code>no</code>. Las condiciones se especifican con los operadores lógicos (v.gr. <code>&gt;</code>) de la siguiente manera: <code>vector &gt; 25</code> lo que comparará cada valor del objeto <code>vector</code> y lo compara con 25, devolviendo <code>TRUE</code> o <code>FALSE</code> en cada caso dependiendo del resultado de la comparación. Por tanto, el resultado de la función es otro vector de la misma longitud pero de tipo lógico.</p>
 </div>
@@ -509,7 +526,7 @@ Pista
 <p>Usa exactamente ese nombre: lo necesitarás en el homework de este tema.</p>
 </blockquote>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -518,7 +535,7 @@ Pista
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>La función <code>write.csv(x, file)</code> te permitirá guardar el objeto <code>x</code> con el nombre especificado en <code>file</code>. Al tratarse de un nombre de fichero se especifica entre comillas <code>file = "fichero.csv"</code>.</p>
 </div>

@@ -177,9 +177,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Homeworks</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Tema 4 · Tidyverse</li>
+        <li class="dropdown-header">Tema 4 · Del fichero al resultado</li>
         <li>
-    <a class="dropdown-item" href="./ADR-4-Tidyverse.html">
+    <a class="dropdown-item" href="./ADR-4-Datos_reales.html">
  <span class="dropdown-text">Presentación</span></a>
   </li>  
         <li>
@@ -232,9 +232,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">En esta página</h2>
    
   <ul class="collapse">
-  <li><a href="#parte-1" id="toc-parte-1" class="nav-link active" data-scroll-target="#parte-1">Parte 1: Datos ordenados con <code>tidyr</code></a></li>
-  <li><a href="#parte-2" id="toc-parte-2" class="nav-link" data-scroll-target="#parte-2">Parte 2: Manipular datos con <code>dplyr</code></a></li>
-  <li><a href="#parte-3" id="toc-parte-3" class="nav-link" data-scroll-target="#parte-3">Parte 3: Gráficos con <code>ggplot2</code></a></li>
+  <li><a href="#parte-1" id="toc-parte-1" class="nav-link active" data-scroll-target="#parte-1">Parte 1: Importar y comprobar</a></li>
+  <li><a href="#parte-2" id="toc-parte-2" class="nav-link" data-scroll-target="#parte-2">Parte 2: Limpiar</a></li>
+  <li><a href="#parte-3" id="toc-parte-3" class="nav-link" data-scroll-target="#parte-3">Parte 3: Combinar y analizar</a></li>
+  <li><a href="#parte-4" id="toc-parte-4" class="nav-link" data-scroll-target="#parte-4">Parte 4: Leer código de la IA</a></li>
   </ul>
 </nav>
     </div>
@@ -244,7 +245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Análisis de datos con R</h1>
-<p class="subtitle lead">Ejercicios de tidyverse</p>
+<p class="subtitle lead">Ejercicios del tema 4: del fichero al resultado</p>
 </div>
 
 
@@ -286,18 +287,16 @@ Nota
 </div>
 </div>
 </div>
-<p>En este tema vamos a usar datos que ya conoces, los de los temas 1 y 3, para que puedas comparar el código de <em>tidyverse</em> con el de R base. Empieza tu script cargando el paquete. <strong>Instálalo antes de venir a clase</strong>, una sola vez y desde la consola, con <code>install.packages("tidyverse")</code>: tarda varios minutos y en clase no hay tiempo.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
+<p>En este tema vas a trabajar con las parcelas de <em>Acer campestre</em> del tema 3, pero repartidas en dos ficheros, como suele pasar con datos reales: <code>Parcelas_clima.csv</code> y <code>Parcelas_suelo.csv</code>. Descarga <a href="data/Tema 4.zip" class="btn-descarga">Tema 4.zip</a> y descomprímelo dentro de la carpeta <code>data</code> de tu proyecto, como los anteriores. Para la parte 2 también necesitas los datos del tema 1.</p>
+<p>Para la parte 2 y la parte 4 necesitas el paquete <em>tidyverse</em>. <strong>Instálalo antes de venir a clase</strong>, una sola vez y desde la consola, con <code>install.packages("tidyverse")</code>: tarda varios minutos y en clase no hay tiempo.</p>
 <section id="parte-1" class="level1">
-<h1>Parte 1: Datos ordenados con <code>tidyr</code></h1>
+<h1>Parte 1: Importar y comprobar</h1>
 <div class="badge-tiempo"><i class="bi bi-clock"></i>15 minutos en clase</div>
 <div class="ejercicio">
-<p><strong>1. Lee el fichero <code>Abundance.csv</code> del tema 1 con la función <code>read_csv()</code> (con guion bajo) y guárdalo en un objeto llamado <code>abundancia</code>. Compara lo que se ve en la consola con lo que obtenías con <code>read.csv()</code>. ¿Qué tipo de objeto es ahora?</strong></p>
+<p><strong>1. Abre <code>Parcelas_suelo.csv</code> con el Bloc de notas o desde RStudio (<em>File &gt; Open File</em>) y mira las primeras líneas. ¿Qué carácter separa las columnas? ¿Cómo se escriben los decimales? ¿Cómo están marcados los datos que faltan?</strong></p>
 </div>
 <div class="ejercicio">
-<p><strong>2. La tabla está en formato “ancho”: una columna por sitio. ¿Es una tabla <em>tidy</em>? Usa <code>pivot_longer()</code> para convertirla en una tabla “larga” con tres columnas: <code>Species</code>, <code>Site</code> y <code>Abundance</code>. Guárdala como <code>abundancia_larga</code>. ¿Cuántas filas tiene? ¿Por qué?</strong></p>
+<p><strong>2. Lee <code>Parcelas_suelo.csv</code> con <code>read.csv()</code> sin ningún argumento más y comprueba el resultado con <code>str()</code>. ¿Qué ha pasado? Después, léelo de nuevo con los argumentos <code>sep</code>, <code>dec</code> y <code>na.strings</code> adecuados y guárdalo en un objeto llamado <code>suelo</code>. Comprueba con <code>str()</code> que <code>pH</code> y <code>C_N</code> son ahora numéricas.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -310,26 +309,23 @@ Pista
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>En <code>pivot_longer()</code>, el argumento <code>cols</code> indica qué columnas se “apilan”. Puedes indicarlas por posición (<code>cols = 2:11</code>) o diciendo cuáles <strong>no</strong> se apilan (<code>cols = -Species</code>). Los argumentos <code>names_to</code> y <code>values_to</code> dan nombre a las dos columnas nuevas.</p>
+<p><code>read.csv("ruta", sep = ";", dec = ",", na.strings = "-")</code>. Si una columna de números sale como <code>chr</code>, suele haber algo en ella que R no entiende como número: una coma decimal o un código de dato ausente.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="ejercicio">
-<p><strong>3. Usa <code>pivot_wider()</code> para volver a la tabla original a partir de <code>abundancia_larga</code>. Comprueba con <code>dim()</code> que tiene las mismas dimensiones que <code>abundancia</code>.</strong></p>
-</div>
-<div class="ejercicio">
-<p><strong>4. Usa <code>separate()</code> para dividir la columna <code>Species</code> de <code>abundancia</code> en dos columnas nuevas, <code>Genus</code> (género) y <code>Epithet</code> (epíteto específico). Usa el argumento <code>remove = FALSE</code> para conservar también la columna original.</strong></p>
-</div>
-<div class="ejercicio">
-<p><strong>5. Usa <code>table()</code> sobre la columna <code>Genus</code> de la tabla anterior para saber cuántas especies hay de cada género. ¿Qué género tiene más especies? (En la parte 2 verás <code>count()</code>, que hace lo mismo al estilo de <em>tidyverse</em>).</strong></p>
+<p><strong>3. Lee <code>Parcelas_clima.csv</code> y guárdalo en un objeto llamado <code>clima</code>. Para las dos tablas, comprueba el número de filas y columnas, cuántos <code>NA</code> hay en cada columna y si los mínimos y máximos de las variables tienen sentido (consulta el <a href="./datos.html">diccionario de datos</a>).</strong></p>
+<blockquote class="blockquote">
+<p>¿Tienen las dos tablas el mismo número de parcelas? ¿Qué columnas tienen más datos ausentes?</p>
+</blockquote>
 </div>
 </section>
 <section id="parte-2" class="level1">
-<h1>Parte 2: Manipular datos con <code>dplyr</code></h1>
+<h1>Parte 2: Limpiar</h1>
 <div class="badge-tiempo"><i class="bi bi-clock"></i>15 minutos en clase</div>
 <div class="ejercicio">
-<p><strong>1. Usando <code>abundancia_larga</code> y tuberías (<code>|&gt;</code>), calcula para cada especie su abundancia media y en cuántos sitios está presente. Ordena el resultado de mayor a menor abundancia media. ¿Cuáles son las tres especies más abundantes?</strong></p>
+<p><strong>1. Crea en <code>clima</code> una columna <code>Acer</code> que sea un factor con los niveles <code>"Ausente"</code> y <code>"Presente"</code> a partir de la columna <code>Acer.campestre</code> (0 y 1). Comprueba con <code>table()</code> cuántas parcelas hay de cada tipo.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -342,29 +338,16 @@ Pista
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Encadena <code>group_by(Species)</code>, <code>summarize()</code> y <code>arrange()</code>. Dentro de <code>summarize()</code> puedes crear varias columnas a la vez: <code>summarize(media = mean(Abundance), presente = sum(Abundance &gt; 0))</code>. Para ordenar de mayor a menor usa <code>desc()</code>.</p>
+<p><code>factor(x, levels = c(0, 1), labels = c("Ausente", "Presente"))</code> convierte los códigos en grupos con nombre. <code>levels()</code> te dice el orden de los niveles.</p>
 </div>
 </div>
 </div>
-<blockquote class="blockquote">
-<p>Compara este código con el que usaste en el tema 1 con <code>apply()</code> para calcular la abundancia media de cada especie. ¿Cuál te resulta más fácil de leer?</p>
-</blockquote>
 </div>
 <div class="ejercicio">
-<p><strong>2. Lee el fichero <code>Maple data.csv</code> del tema 3 con <code>read_csv()</code>. Quédate solo con las parcelas que tienen dato de <code>Temp_july</code> (con <code>filter()</code> y <code>is.na()</code>) y calcula, para las parcelas con y sin <em>Acer campestre</em>, el número de parcelas, la temperatura media de julio y la mediana del pH.</strong></p>
-</div>
-<div class="ejercicio ampliacion">
-<p><strong>3. <span class="badge-ampliacion">Ampliación</span> Usa <code>mutate()</code> para crear una columna <code>Rango_temp</code> con la diferencia entre la temperatura de julio y la de enero. Con <code>select()</code> y <code>arrange()</code>, muestra las tres parcelas con mayor rango de temperatura.</strong></p>
+<p><strong>2. La columna con el código de la parcela se llama <code>Plot</code> en <code>clima</code> y <code>Parcela</code> en <code>suelo</code>. Cambia el nombre en <code>suelo</code> para que se llame <code>Plot</code> y comprueba el resultado con <code>names()</code>.</strong></p>
 </div>
 <div class="ejercicio">
-<p><strong>4. Crea con <code>mutate()</code> e <code>if_else()</code> una columna <code>Acer</code> que diga <code>"Presente"</code> o <code>"Ausente"</code> en lugar de 1 y 0. Guarda el resultado en el mismo objeto (lo usarás en la parte 3) y cuenta cuántas parcelas hay de cada tipo con <code>count()</code>.</strong></p>
-</div>
-</section>
-<section id="parte-3" class="level1">
-<h1>Parte 3: Gráficos con <code>ggplot2</code></h1>
-<div class="badge-tiempo"><i class="bi bi-clock"></i>15 minutos en clase</div>
-<div class="ejercicio">
-<p><strong>1. Con los datos de <code>Maple data.csv</code> y la columna <code>Acer</code> del ejercicio anterior, dibuja con <code>ggplot()</code> y <code>geom_histogram()</code> el histograma del pH, coloreando las barras según la presencia de <em>Acer campestre</em>.</strong></p>
+<p><strong>3. Lee el fichero <code>Abundance.csv</code> del tema 1 y usa <code>separate()</code> del paquete <code>tidyr</code> para dividir la columna <code>Species</code> en dos columnas nuevas, <code>Genus</code> (género) y <code>Epithet</code> (epíteto específico). Usa el argumento <code>remove = FALSE</code> para conservar también la columna original. Después, usa <code>table()</code> y <code>sort()</code> para saber qué género tiene más especies.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -377,22 +360,68 @@ Pista
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>El color de relleno de las barras se indica dentro de <code>aes()</code> con <code>fill = Acer</code>. Prueba los argumentos <code>bins</code>, <code>position = "identity"</code> y <code>alpha</code> de <code>geom_histogram()</code> para que las dos distribuciones se vean bien superpuestas.</p>
+<p><code>separate(tabla, columna, into = c("nueva1", "nueva2"), sep = " ")</code> corta el texto de la columna por el separador indicado (aquí, el espacio entre género y epíteto). Carga antes el paquete con <code>library(tidyr)</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="ejercicio ampliacion">
+<p><strong>4. <span class="badge-ampliacion">Ampliación</span> ¿Cuántas parcelas de <code>suelo</code> tienen dato de pH? ¿Y de pH y C:N a la vez? Usa <code>complete.cases()</code>.</strong></p>
+</div>
+</section>
+<section id="parte-3" class="level1">
+<h1>Parte 3: Combinar y analizar</h1>
+<div class="badge-tiempo"><i class="bi bi-clock"></i>15 minutos en clase</div>
+<div class="ejercicio">
+<p><strong>1. Une <code>clima</code> y <code>suelo</code> en una sola tabla llamada <code>parcelas</code> con <code>merge()</code>, usando la columna <code>Plot</code>. Comprueba con <code>nrow()</code> que no has perdido parcelas.</strong></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>merge(tabla1, tabla2, by = "columna")</code> une las filas que tienen el mismo valor en esa columna, aunque estén en distinto orden. Solo conserva las filas que están en las dos tablas: si el número de filas baja, alguna parcela no coincide.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="ejercicio">
-<p><strong>2. Dibuja la localización de las parcelas (<code>X</code> e <code>Y</code>) con <code>geom_point()</code>, coloreando los puntos según la presencia de <em>Acer campestre</em>. Añade títulos a los ejes y a la leyenda en castellano con <code>labs()</code>.</strong></p>
-</div>
-<div class="ejercicio ampliacion">
-<p><strong>3. <span class="badge-ampliacion">Ampliación</span> Guarda la figura del ejercicio 2 en la carpeta <code>figuras/</code> de tu proyecto con <code>ggsave()</code>.</strong></p>
+<p><strong>2. Con la tabla combinada, responde a esta pregunta: ¿es distinto el C:N del suelo (<code>C_N</code>) en las parcelas con y sin <em>Acer campestre</em>? Calcula la mediana de cada grupo, dibuja un diagrama de cajas con los ejes en castellano y elige y aplica el test adecuado.</strong></p>
 <blockquote class="blockquote">
-<p>¿Qué diferencias ves entre dibujar con <code>ggplot2</code> y con las funciones de R base que usaste en los temas 2 y 3?</p>
+<p>Interpreta el resultado con la <a href="./normas.html#plantilla">plantilla de interpretación</a>: resultado, sentido y magnitud de la diferencia y conclusión.</p>
 </blockquote>
 </div>
+</section>
+<section id="parte-4" class="level1">
+<h1>Parte 4: Leer código de la IA</h1>
+<div class="badge-tiempo"><i class="bi bi-clock"></i>10 minutos en clase</div>
+<div class="ejercicio">
+<p><strong>1. Una IA ha propuesto este código para resumir los datos de la parte 3. Cópialo en tu script, ejecútalo y escribe encima de cada línea un comentario que explique qué hace.</strong></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>parcelas <span class="sc">|&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(C_N)) <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Acer) <span class="sc">|&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">cn_mediana =</span> <span class="fu">median</span>(C_N),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">elevacion_media =</span> <span class="fu">mean</span>(Elevation))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+<div class="ejercicio">
+<p><strong>2. Comprueba que el resultado coincide con el que obtienes en R base con <code>table()</code> y <code>tapply()</code> sobre las filas con dato de <code>C_N</code>. Si no coincide, explica por qué.</strong></p>
+</div>
+<div class="ejercicio ampliacion">
+<p><strong>3. <span class="badge-ampliacion">Ampliación</span> Dibuja con <code>ggplot()</code> y <code>geom_boxplot()</code> el mismo diagrama de cajas de la parte 3, con los títulos de los ejes en castellano usando <code>labs()</code>.</strong></p>
+</div>
 <div class="nav-paginas">
-<p><a href="./ADR-4-Tidyverse.html">← Presentación del tema 4</a> <a href="./ADR-4-Homeworks.html">Homeworks del tema 4 →</a></p>
+<p><a href="./ADR-4-Datos_reales.html">← Presentación del tema 4</a> <a href="./ADR-4-Homeworks.html">Homeworks del tema 4 →</a></p>
 </div>
 
 

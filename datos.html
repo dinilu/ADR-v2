@@ -142,9 +142,9 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Homeworks</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Tema 4 · Tidyverse</li>
+        <li class="dropdown-header">Tema 4 · Del fichero al resultado</li>
         <li>
-    <a class="dropdown-item" href="./ADR-4-Tidyverse.html">
+    <a class="dropdown-item" href="./ADR-4-Datos_reales.html">
  <span class="dropdown-text">Presentación</span></a>
   </li>  
         <li>
@@ -216,6 +216,11 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#beetles.xlsx" id="toc-beetles.xlsx" class="nav-link" data-scroll-target="#beetles.xlsx"><code>beetles.xlsx</code></a></li>
   <li><a href="#variables-bioclimáticas-bio_1-a-bio_19" id="toc-variables-bioclimáticas-bio_1-a-bio_19" class="nav-link" data-scroll-target="#variables-bioclimáticas-bio_1-a-bio_19">Variables bioclimáticas (<code>bio_1</code> a <code>bio_19</code>)</a></li>
   </ul></li>
+  <li><a href="#tema-4" id="toc-tema-4" class="nav-link" data-scroll-target="#tema-4">Tema 4</a>
+  <ul class="collapse">
+  <li><a href="#parcelas_clima.csv" id="toc-parcelas_clima.csv" class="nav-link" data-scroll-target="#parcelas_clima.csv"><code>Parcelas_clima.csv</code></a></li>
+  <li><a href="#parcelas_suelo.csv" id="toc-parcelas_suelo.csv" class="nav-link" data-scroll-target="#parcelas_suelo.csv"><code>Parcelas_suelo.csv</code></a></li>
+  </ul></li>
   <li><a href="#datos-incluidos-en-paquetes-de-r" id="toc-datos-incluidos-en-paquetes-de-r" class="nav-link" data-scroll-target="#datos-incluidos-en-paquetes-de-r">Datos incluidos en paquetes de R</a></li>
   </ul>
 </nav>
@@ -259,6 +264,7 @@ Cómo descargar y organizar los datos
 <li><a href="data/Tema 1.zip" class="btn-descarga">Tema 1.zip</a> → <code>data/Tema 1/Abundance.csv</code>, <code>data/Tema 1/Traits.csv</code>…</li>
 <li><a href="data/Tema 2.zip" class="btn-descarga">Tema 2.zip</a> → <code>data/Tema 2/Mammal data.csv</code></li>
 <li><a href="data/Tema 3.zip" class="btn-descarga">Tema 3.zip</a> → <code>data/Tema 3/Maple data.csv</code>, <code>data/Tema 3/beetles.xlsx</code>…</li>
+<li><a href="data/Tema 4.zip" class="btn-descarga">Tema 4.zip</a> → <code>data/Tema 4/Parcelas_clima.csv</code>, <code>data/Tema 4/Parcelas_suelo.csv</code></li>
 </ul>
 <p>Así podrás leerlos con rutas relativas, por ejemplo <code>read.csv("data/Tema 1/Abundance.csv")</code>, sin usar <code>setwd()</code>.</p>
 </div>
@@ -703,6 +709,96 @@ Rasgos de las plantas (Tema 1): escala logarítmica
 </tbody>
 </table>
 <p>Fuente: <a href="https://www.worldclim.org/data/bioclim.html">WorldClim</a>.</p>
+</section>
+</section>
+<section id="tema-4" class="level1">
+<h1>Tema 4</h1>
+<p>Son las <strong>mismas 4.523 parcelas de <code>Maple data.csv</code></strong>, pero repartidas en dos ficheros, como suele llegar la información en un proyecto real: el clima por un lado y el suelo por otro. En el tema 4 aprenderás a leerlos, limpiarlos y unirlos.</p>
+<section id="parcelas_clima.csv" class="level2">
+<h2 class="anchored" data-anchor-id="parcelas_clima.csv"><code>Parcelas_clima.csv</code></h2>
+<p>CSV estándar (separador <code>,</code> y decimal <code>.</code>). Una fila por parcela.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Significado</th>
+<th>Unidades / valores</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Plot</code></td>
+<td>Código de la parcela</td>
+<td>Texto</td>
+</tr>
+<tr class="even">
+<td><code>X</code>, <code>Y</code></td>
+<td>Coordenadas de la parcela</td>
+<td>Metros en un sistema proyectado</td>
+</tr>
+<tr class="odd">
+<td><code>Elevation</code></td>
+<td>Altitud</td>
+<td>m</td>
+</tr>
+<tr class="even">
+<td><code>Temp_annual</code>, <code>Temp_jan</code>, <code>Temp_july</code></td>
+<td>Temperatura media anual, de enero y de julio</td>
+<td>°C</td>
+</tr>
+<tr class="odd">
+<td><code>Precipitation</code></td>
+<td>Precipitación anual</td>
+<td>mm</td>
+</tr>
+<tr class="even">
+<td><code>Acer.campestre</code></td>
+<td>Presencia de <em>Acer campestre</em></td>
+<td>1 = presente, 0 = ausente</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parcelas_suelo.csv" class="level2">
+<h2 class="anchored" data-anchor-id="parcelas_suelo.csv"><code>Parcelas_suelo.csv</code></h2>
+<p>Guardado con un Excel en español: <strong>separador <code>;</code></strong>, <strong>decimal <code>,</code></strong> y los datos ausentes escritos como <strong><code>-</code></strong>. Las filas no están en el mismo orden que en el fichero de clima.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Significado</th>
+<th>Unidades / valores</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Parcela</code></td>
+<td>Código de la parcela (el mismo que <code>Plot</code> en el fichero de clima)</td>
+<td>Texto</td>
+</tr>
+<tr class="even">
+<td><code>pH</code></td>
+<td>pH del suelo</td>
+<td>Sin unidades (escala 0-14)</td>
+</tr>
+<tr class="odd">
+<td><code>C_N</code></td>
+<td>Relación carbono/nitrógeno del suelo</td>
+<td>Cociente sin unidades</td>
+</tr>
+</tbody>
+</table>
+<p>Para leerlo bien: <code>read.csv("data/Tema 4/Parcelas_suelo.csv", sep = ";", dec = ",", na.strings = "-")</code>.</p>
 </section>
 </section>
 <section id="datos-incluidos-en-paquetes-de-r" class="level1">

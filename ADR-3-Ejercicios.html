@@ -177,9 +177,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Homeworks</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Tema 4 · Tidyverse</li>
+        <li class="dropdown-header">Tema 4 · Del fichero al resultado</li>
         <li>
-    <a class="dropdown-item" href="./ADR-4-Tidyverse.html">
+    <a class="dropdown-item" href="./ADR-4-Datos_reales.html">
  <span class="dropdown-text">Presentación</span></a>
   </li>  
         <li>
@@ -234,7 +234,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#parte-1" id="toc-parte-1" class="nav-link active" data-scroll-target="#parte-1">Parte 1: t de Student</a></li>
   <li><a href="#parte-2" id="toc-parte-2" class="nav-link" data-scroll-target="#parte-2">Parte 2: ¿Test paramétrico o no paramétrico?</a></li>
-  <li><a href="#parte-3" id="toc-parte-3" class="nav-link" data-scroll-target="#parte-3">Parte 3: ANOVA y correlación</a></li>
+  <li><a href="#parte-3" id="toc-parte-3" class="nav-link" data-scroll-target="#parte-3">Parte 3: ANOVA, chi-cuadrado y correlación</a></li>
   </ul>
 </nav>
     </div>
@@ -341,10 +341,10 @@ Pista
 </div>
 </section>
 <section id="parte-3" class="level1">
-<h1>Parte 3: ANOVA y correlación</h1>
-<div class="badge-tiempo"><i class="bi bi-clock"></i>15 minutos en clase</div>
+<h1>Parte 3: ANOVA, chi-cuadrado y correlación</h1>
+<div class="badge-tiempo"><i class="bi bi-clock"></i>20 minutos en clase</div>
 <div class="ejercicio">
-<p><strong>1. En R hay paquetes que proporcionan conjuntos de datos ya disponibles. Si no lo hiciste en el tema 2, instala el paquete <code>palmerpenguins</code> desde la consola (no desde el script) con <code>install.packages("palmerpenguins")</code>. En tu script solo tienes que cargarlo:</strong></p>
+<p><strong>1. Vuelve a usar los datos de pingüinos del tema 2. En tu script solo tienes que cargar el paquete:</strong></p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>penguins <span class="ot">&lt;-</span> penguins</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -361,8 +361,16 @@ Pista
 <li><span class="badge-ampliacion">Ampliación</span> Repite el análisis con <code>bill_depth_mm</code> y <code>flipper_length_mm</code>.</li>
 </ol>
 </div>
+<div class="ejercicio">
+<p><strong>2. ¿Es igual la proporción de machos y hembras en las tres especies de pingüinos?</strong></p>
+<ol type="a">
+<li>Usa <code>table()</code> para hacer la tabla de contingencia de especie (<code>species</code>) y sexo (<code>sex</code>), y <code>prop.table()</code> para verla en proporciones dentro de cada especie.</li>
+<li>Usa <code>chisq.test()</code> para contrastar si la proporción de sexos es la misma en las tres especies. Escribe la hipótesis nula y tu conclusión.</li>
+<li><span class="badge-ampliacion">Ampliación</span> Haz lo mismo con especie e isla (<code>island</code>). ¿Qué te dice el aviso que da R, si aparece?</li>
+</ol>
+</div>
 <div class="ejercicio ampliacion">
-<p><strong>2. <span class="badge-ampliacion">Ampliación</span> Usando el conjunto de datos de los pingüinos:</strong></p>
+<p><strong>3. <span class="badge-ampliacion">Ampliación</span> Usando el conjunto de datos de los pingüinos:</strong></p>
 <ol type="a">
 <li>Usa la función <code>cor()</code> para medir la correlación entre las cuatro variables (v.gr. <code>bill_length_mm</code>, <code>bill_depth_mm</code>, <code>flipper_length_mm</code> y <code>body_mass_g</code>).</li>
 <li>Para la pareja de variables con la correlación más alta, usa <code>cor.test()</code> para comprobar si es significativa, dibuja su gráfico de dispersión y añade un texto con el coeficiente de correlación.</li>

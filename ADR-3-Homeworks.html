@@ -177,9 +177,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Homeworks</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Tema 4 · Tidyverse</li>
+        <li class="dropdown-header">Tema 4 · Del fichero al resultado</li>
         <li>
-    <a class="dropdown-item" href="./ADR-4-Tidyverse.html">
+    <a class="dropdown-item" href="./ADR-4-Datos_reales.html">
  <span class="dropdown-text">Presentación</span></a>
   </li>  
         <li>
@@ -337,7 +337,7 @@ Pista
 <div class="ejercicio">
 <p><strong>2. Utiliza una función de contraste de hipótesis (i.e.&nbsp;t.test o wilcox.test, dependiendo de la normalidad de las variables) para comprobar si alguna de las variables analizadas podría explicar la presencia/ausencia de <em>Acer campestre</em>. Para ello deberéis indicarle al test los valores de la variable en las parcelas con <em>Acer campestre</em> y sin <em>Acer campestre</em>. Escribe un comentario en el código indicando si aprecias diferencias significativas entre los valores de la variable en los sitios donde está la especie y los que no.</strong></p>
 <blockquote class="blockquote">
-<p>Haz el test para todas las variables, pero no hace falta interpretarlas todas con el mismo detalle:</p>
+<p>Haz el test para todas las variables <strong>salvo <code>Temp_july</code></strong>, que revisarás en la parte 3. No hace falta interpretarlas todas con el mismo detalle:</p>
 <ul>
 <li><strong>Para todas las variables</strong>, resume los resultados en una tabla como comentario, con una fila por variable y estas columnas: test usado, estadístico (W o t), p, y mediana (o media) con y sin <em>Acer campestre</em>.</li>
 <li><strong>Elige las dos variables que te parezcan más interesantes</strong> y, para ellas, escribe la interpretación completa con la <a href="./normas.html#plantilla">plantilla de interpretación</a>: no basta con decir que hay diferencias, indica en qué grupo es mayor la variable y cuánto (medias o medianas de cada grupo, con <code>tapply()</code>). Explica también por qué las has elegido. Si para alguna variable usas <code>t.test()</code>, comprueba antes con <code>var.test()</code> si las varianzas de los dos grupos son iguales y explica si mantienes la corrección de Welch (la opción por defecto) o usas <code>var.equal = TRUE</code>.</li>
@@ -416,10 +416,10 @@ Pista
 </div>
 </div>
 <blockquote class="blockquote">
-<p><strong>Antes de la clase 4</strong>: instala el paquete <em>tidyverse</em> desde la consola con <code>install.packages("tidyverse")</code>. Tarda varios minutos y en clase no hay tiempo para hacerlo.</p>
+<p><strong>Antes de la clase 4</strong>: instala el paquete <em>tidyverse</em> desde la consola con <code>install.packages("tidyverse")</code> (tarda varios minutos y en clase no hay tiempo para hacerlo) y descomprime <a href="data/Tema 4.zip" class="btn-descarga">Tema 4.zip</a> en la carpeta <code>data</code> de tu proyecto.</p>
 </blockquote>
 <div class="nav-paginas">
-<p><a href="./ADR-3-Ejercicios.html">← Ejercicios del tema 3</a> <a href="./ADR-4-Tidyverse.html" target="_blank">Presentación del tema 4 →</a></p>
+<p><a href="./ADR-3-Ejercicios.html">← Ejercicios del tema 3</a> <a href="./ADR-4-Datos_reales.html" target="_blank">Presentación del tema 4 →</a></p>
 </div>
 
 

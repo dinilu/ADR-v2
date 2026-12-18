@@ -143,9 +143,9 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Homeworks</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Tema 4 · Tidyverse</li>
+        <li class="dropdown-header">Tema 4 · Del fichero al resultado</li>
         <li>
-    <a class="dropdown-item" href="./ADR-4-Tidyverse.html">
+    <a class="dropdown-item" href="./ADR-4-Datos_reales.html">
  <span class="dropdown-text">Presentación</span></a>
   </li>  
         <li>
@@ -198,9 +198,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">En esta página</h2>
    
   <ul class="collapse">
-  <li><a href="#parte-1---los-escarabajos-otra-vez" id="toc-parte-1---los-escarabajos-otra-vez" class="nav-link active" data-scroll-target="#parte-1---los-escarabajos-otra-vez">Parte 1 - Los escarabajos, otra vez</a></li>
-  <li><a href="#parte-2---una-figura-con-varios-paneles" id="toc-parte-2---una-figura-con-varios-paneles" class="nav-link" data-scroll-target="#parte-2---una-figura-con-varios-paneles">Parte 2 - Una figura con varios paneles</a></li>
-  <li><a href="#parte-3---la-ia-como-traductora" id="toc-parte-3---la-ia-como-traductora" class="nav-link" data-scroll-target="#parte-3---la-ia-como-traductora">Parte 3 - La IA como traductora</a></li>
+  <li><a href="#parte-1---preparar-los-datos" id="toc-parte-1---preparar-los-datos" class="nav-link active" data-scroll-target="#parte-1---preparar-los-datos">Parte 1 - Preparar los datos</a></li>
+  <li><a href="#parte-2---figura-y-contraste" id="toc-parte-2---figura-y-contraste" class="nav-link" data-scroll-target="#parte-2---figura-y-contraste">Parte 2 - Figura y contraste</a></li>
+  <li><a href="#parte-3---el-párrafo-de-resultados" id="toc-parte-3---el-párrafo-de-resultados" class="nav-link" data-scroll-target="#parte-3---el-párrafo-de-resultados">Parte 3 - El párrafo de resultados</a></li>
+  <li><a href="#parte-4---revisa-el-código-de-la-ia" id="toc-parte-4---revisa-el-código-de-la-ia" class="nav-link" data-scroll-target="#parte-4---revisa-el-código-de-la-ia">Parte 4 - Revisa el código de la IA</a></li>
   </ul>
 </nav>
     </div>
@@ -210,7 +211,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Análisis de datos con R</h1>
-<p class="subtitle lead">Homeworks de tidyverse</p>
+<p class="subtitle lead">Homeworks del tema 4: del fichero al resultado</p>
 </div>
 
 
@@ -251,14 +252,14 @@ Nota
 </div>
 </div>
 </div>
-<p>En este homework vas a rehacer con <em>tidyverse</em> un análisis que ya hiciste en R base en el homework del tema 3. Así podrás comparar las dos formas de trabajar y comprobar que llegas a los mismos resultados.</p>
-<section id="parte-1---los-escarabajos-otra-vez" class="level2">
-<h2 class="anchored" data-anchor-id="parte-1---los-escarabajos-otra-vez">Parte 1 - Los escarabajos, otra vez</h2>
+<p>En este homework vas a hacer un análisis completo, del fichero al resultado, con datos que ya conoces del tema 1: las presencias de especies en 176 sitios (<code>Test Presences.csv</code>) y los rasgos de esas especies (<code>Test Traits.csv</code>). La pregunta es: <strong>¿ocupan más sitios las especies más altas?</strong></p>
+<section id="parte-1---preparar-los-datos" class="level2">
+<h2 class="anchored" data-anchor-id="parte-1---preparar-los-datos">Parte 1 - Preparar los datos</h2>
 <div class="ejercicio">
-<p><strong>1. Lee el fichero <code>beetles.xlsx</code> con la función <code>read_excel()</code> del paquete <code>readxl</code> (se instala con <em>tidyverse</em>, pero hay que cargarlo aparte con <code>library(readxl)</code>).</strong></p>
+<p><strong>1. Lee los dos ficheros y comprueba con <code>str()</code>, <code>dim()</code> y <code>colSums(is.na())</code> cómo se han leído.</strong></p>
 </div>
 <div class="ejercicio">
-<p><strong>2. Usa <code>count()</code> y <code>slice_max()</code> para obtener las tres especies con más observaciones. Después, usa <code>filter()</code> y el operador <code>%in%</code> para quedarte solo con las observaciones de esas tres especies.</strong></p>
+<p><strong>2. A partir de <code>Test Presences.csv</code>, crea un <em>data frame</em> llamado <code>ocupacion</code> con dos columnas: <code>Species</code> y <code>n_sitios</code>, el número de sitios en los que está presente cada especie.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -271,25 +272,28 @@ Pista
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>count(Species)</code> devuelve una tabla con una fila por especie y una columna <code>n</code> con el número de observaciones. <code>slice_max(n, n = 3)</code> se queda con las tres filas con el valor de <code>n</code> más alto. Con <code>filter(Species %in% top3$Species)</code> te quedas con las filas cuya especie está en ese vector.</p>
+<p>Cada fila es una especie y cada columna, a partir de la segunda, un sitio con 1 (presente) o 0 (ausente). Puedes sumar las filas con <code>apply(tabla[, -1], 1, sum)</code>, como en el tema 1, o con <code>rowSums(tabla[, -1])</code>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="ejercicio">
-<p><strong>3. Con <code>group_by()</code> y <code>summarize()</code>, calcula para cada una de las tres especies el número de observaciones y la media y la desviación típica de <code>bio_1</code>. Fíjate en los <code>NA</code> (consulta el argumento <code>na.rm</code>).</strong></p>
+<p><strong>3. Une <code>ocupacion</code> y los rasgos con <code>merge()</code> por la columna <code>Species</code>. ¿Cuántas especies hay en cada tabla y cuántas en la tabla combinada?</strong></p>
+</div>
+<div class="ejercicio">
+<p><strong>4. Usa <code>%in%</code> para averiguar qué especies de una tabla no están en la otra. Entre ellas hay una que en realidad sí está, pero con el nombre mal escrito en uno de los ficheros: encuéntrala, corrige el nombre en R (no en el fichero original) y vuelve a unir las tablas.</strong></p>
 <blockquote class="blockquote">
-<p>¿Coinciden las tres especies y sus medias con las que obtuviste en el homework del tema 3? Si no coinciden, busca el motivo y explícalo.</p>
+<p>¿Por qué es peligroso que <code>merge()</code> pierda filas sin avisar? ¿Cómo lo comprobarías siempre en tus propios datos?</p>
 </blockquote>
 </div>
+</section>
+<section id="parte-2---figura-y-contraste" class="level2">
+<h2 class="anchored" data-anchor-id="parte-2---figura-y-contraste">Parte 2 - Figura y contraste</h2>
 <div class="ejercicio">
-<p><strong>4. Dibuja con <code>ggplot2</code> un diagrama de cajas (<code>geom_boxplot()</code>) de <code>bio_1</code> para las tres especies. Usa <code>labs()</code> para que los ejes tengan nombres en castellano y con unidades (consulta el <a href="./datos.html">diccionario de datos</a>). La figura debe ser aceptable para un documento formal.</strong></p>
+<p><strong>1. Dibuja un gráfico de dispersión de la altura (<code>Height</code>, eje x) frente al número de sitios ocupados (<code>n_sitios</code>, eje y), aceptable para un documento formal: ejes en castellano, con unidades o escala (la altura está en escala logarítmica, mira el <a href="./datos.html">diccionario de datos</a>). Guárdalo en la carpeta <code>figuras/</code> de tu proyecto.</strong></p>
 </div>
 <div class="ejercicio">
-<p><strong>5. Ajusta de nuevo la ANOVA de <code>bio_1</code> entre las tres especies (puedes usar <code>aov()</code> con la tabla filtrada) y escribe la interpretación con la <a href="./normas.html#plantilla">plantilla</a>: F, grados de libertad, p, qué especie vive en sitios más cálidos y cuánto más.</strong></p>
-</div>
-<div class="ejercicio">
-<p><strong>6. Escribe un párrafo de resultados (de 5 a 10 líneas, como comentario al final de esta parte) tal y como lo pondrías en la sección de resultados de un artículo o de tu TFM. Incluye qué encontraste, el sentido y la magnitud de las diferencias (medias de cada especie) y el resultado del test entre paréntesis, y termina con qué puede significar para estas especies.</strong></p>
+<p><strong>2. Elige el test adecuado para comprobar si hay relación entre las dos variables y justifica la elección en un comentario (tipo de variables, normalidad).</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -302,34 +306,44 @@ Pista
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Un ejemplo de cómo se escribe, con otros datos: <em>“Los pinos de la ladera norte fueron más altos (14,1 m de media) que los de la ladera sur (11,8 m; t de Student, t = 3,2, gl = 38, p = 0,003), probablemente por la mayor disponibilidad de agua en las laderas de umbría.”</em> Escribe frases completas, sin copiar la salida de R, y no pongas <code>p = 0</code>: si es muy pequeña, escribe <code>p &lt; 0,001</code>.</p>
+<p>Para la relación entre dos variables numéricas, <code>cor.test()</code> hace la correlación de Pearson por defecto y la de Spearman con <code>method = "spearman"</code>. Comprueba antes la normalidad de las dos variables. Si R avisa de que no puede calcular la p exacta por empates (<em>ties</em>), añade <code>exact = FALSE</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="ejercicio ampliacion">
+<p><strong>3. <span class="badge-ampliacion">Ampliación</span> Repite la figura y el test con <code>SLA</code> y con <code>Leaf.Mass</code>.</strong></p>
+</div>
+</section>
+<section id="parte-3---el-párrafo-de-resultados" class="level2">
+<h2 class="anchored" data-anchor-id="parte-3---el-párrafo-de-resultados">Parte 3 - El párrafo de resultados</h2>
+<div class="ejercicio">
+<p><strong>1. Escribe un párrafo de resultados (de 5 a 10 líneas, como comentario al final del script) tal y como lo pondrías en la sección de resultados de un artículo o de tu TFM. Incluye cuántas especies analizaste (y por qué no todas), el coeficiente de correlación y la p entre paréntesis, el sentido y la fuerza de la relación, y qué puede significar para estas especies.</strong></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Un ejemplo de cómo se escribe, con otros datos: <em>“Los pinos de la ladera norte fueron más altos (14,1 m de media) que los de la ladera sur (11,8 m; t de Student, t = 3,2, gl = 38, p = 0,003), probablemente por la mayor disponibilidad de agua en las laderas de umbría.”</em> Escribe frases completas, sin copiar la salida de R. Un resultado no significativo también es un resultado: explica qué significa, sin decir que “no sale nada”.</p>
 </div>
 </div>
 </div>
 </div>
 </section>
-<section id="parte-2---una-figura-con-varios-paneles" class="level2">
-<h2 class="anchored" data-anchor-id="parte-2---una-figura-con-varios-paneles">Parte 2 - Una figura con varios paneles</h2>
+<section id="parte-4---revisa-el-código-de-la-ia" class="level2">
+<h2 class="anchored" data-anchor-id="parte-4---revisa-el-código-de-la-ia">Parte 4 - Revisa el código de la IA</h2>
 <div class="ejercicio">
-<p><strong>1. Usa <code>select()</code> y <code>pivot_longer()</code> para pasar <code>bio_1</code>, <code>bio_7</code> y <code>bio_12</code> a formato largo (una columna <code>variable</code> y otra <code>valor</code>).</strong></p>
+<p><strong>1. Pide a una IA que haga la parte 1 (calcular la ocupación y unir las tablas) con <em>tidyverse</em>. Pega el código en tu script marcado con <code># IA:</code>, junto con la petición que le hiciste.</strong></p>
 </div>
 <div class="ejercicio">
-<p><strong>2. Con esa tabla, dibuja los diagramas de cajas de las tres variables para las tres especies en una sola figura, con un panel por variable. Usa <code>facet_wrap()</code> con el argumento <code>scales = "free_y"</code>.</strong></p>
-<blockquote class="blockquote">
-<p>¿Por qué hace falta <code>scales = "free_y"</code>? ¿Qué especie destaca en cada variable? Relaciónalo con lo que sabes del clima de la Península Ibérica.</p>
-</blockquote>
-</div>
-</section>
-<section id="parte-3---la-ia-como-traductora" class="level2">
-<h2 class="anchored" data-anchor-id="parte-3---la-ia-como-traductora">Parte 3 - La IA como traductora</h2>
-<div class="ejercicio">
-<p><strong>1. Elige un bloque de código en R base de alguno de tus homeworks anteriores (por ejemplo, el cálculo de medias por grupo o una de tus figuras). Pide a una IA que lo traduzca a <em>tidyverse</em>. Pega el resultado en tu script marcado con <code># IA:</code> y la petición que le hiciste.</strong></p>
-</div>
-<div class="ejercicio">
-<p><strong>2. Debajo, explica con tus palabras qué hace cada línea del código traducido. Ejecuta las dos versiones y comprueba que dan el mismo resultado; si no es así, explica por qué.</strong></p>
-<blockquote class="blockquote">
-<p>¿Qué versión te resulta más fácil de leer? ¿Cuál preferirías usar en tu TFM? Razona tu respuesta.</p>
-</blockquote>
+<p><strong>2. Escribe encima de cada línea qué hace, ejecútalo y comprueba si obtiene el mismo número de especies que tú. ¿Ha detectado la IA el nombre mal escrito? Si no da el mismo resultado, explica por qué.</strong></p>
 </div>
 <div class="nav-paginas">
 <p><a href="./ADR-4-Ejercicios.html">← Ejercicios del tema 4</a> <a href="./index.html">Inicio →</a></p>

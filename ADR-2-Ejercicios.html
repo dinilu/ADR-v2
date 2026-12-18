@@ -177,9 +177,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Homeworks</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Tema 4 · Tidyverse</li>
+        <li class="dropdown-header">Tema 4 · Del fichero al resultado</li>
         <li>
-    <a class="dropdown-item" href="./ADR-4-Tidyverse.html">
+    <a class="dropdown-item" href="./ADR-4-Datos_reales.html">
  <span class="dropdown-text">Presentación</span></a>
   </li>  
         <li>
@@ -233,10 +233,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul class="collapse">
   <li><a href="#parte-1" id="toc-parte-1" class="nav-link active" data-scroll-target="#parte-1">Parte 1: Paquetes</a></li>
-  <li><a href="#parte-2" id="toc-parte-2" class="nav-link" data-scroll-target="#parte-2">Parte 2: Gráficos básicos</a></li>
-  <li><a href="#parte-3" id="toc-parte-3" class="nav-link" data-scroll-target="#parte-3">Parte 3: Personalizar y añadir elementos a un gráfico</a></li>
-  <li><a href="#parte-4" id="toc-parte-4" class="nav-link" data-scroll-target="#parte-4">Parte 4: Guardar gráficos</a></li>
-  <li><a href="#parte-5" id="toc-parte-5" class="nav-link" data-scroll-target="#parte-5">Parte 5: Estadística descriptiva y correlación</a></li>
+  <li><a href="#parte-2" id="toc-parte-2" class="nav-link" data-scroll-target="#parte-2">Parte 2: Estadística descriptiva</a></li>
+  <li><a href="#parte-3" id="toc-parte-3" class="nav-link" data-scroll-target="#parte-3">Parte 3: Gráficos básicos</a></li>
+  <li><a href="#parte-4" id="toc-parte-4" class="nav-link" data-scroll-target="#parte-4">Parte 4: Personalizar y añadir elementos a un gráfico</a></li>
+  <li><a href="#parte-5" id="toc-parte-5" class="nav-link" data-scroll-target="#parte-5">Parte 5: Guardar gráficos</a></li>
+  <li><a href="#parte-6" id="toc-parte-6" class="nav-link" data-scroll-target="#parte-6">Parte 6: Correlación</a></li>
   </ul>
 </nav>
     </div>
@@ -315,10 +316,10 @@ Pista
 </div>
 </section>
 <section id="parte-2" class="level1">
-<h1>Parte 2: Gráficos básicos</h1>
+<h1>Parte 2: Estadística descriptiva</h1>
 <div class="badge-tiempo"><i class="bi bi-clock"></i>10 minutos en clase</div>
 <div class="ejercicio">
-<p><strong>1. Dibuja un histograma del vector <code>a</code> que creaste en los Ejercicios de la Clase anterior.</strong></p>
+<p><strong>1. Con los datos <code>penguins</code> de la parte 1, usa <code>summary()</code> para resumir la masa corporal (<code>body_mass_g</code>). Después, usa <code>table()</code> para contar cuántos pingüinos hay de cada especie (<code>species</code>) y <code>tapply()</code> para calcular la masa corporal media de cada especie. ¿Qué especie es la más pesada y cuánto más pesa, en promedio, que la más ligera?</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -331,16 +332,13 @@ Pista
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La función <code>hist (x)</code> dibuja un histograma de los valores almacenados en <code>x</code>. Se puede personalizar de varias maneras, incluido el uso de puntos de cambio para cambiar la definición de la anchura de las barras. Explora las posibilidades con <code>?hist</code></p>
+<p><code>tapply(variable, grupo, función)</code> aplica la función a la variable por separado en cada grupo. Hay pingüinos sin dato de masa corporal (<code>NA</code>): añade <code>na.rm = TRUE</code> al final, <code>tapply(penguins$body_mass_g, penguins$species, mean, na.rm = TRUE)</code>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="ejercicio">
-<p><strong>2. Cambia el color de las barras del histograma con la opción <code>col</code> y cambia el color de los bordes con la opción de <code>border</code>.</strong></p>
-</div>
-<div class="ejercicio">
-<p><strong>3. Con los datos <code>penguins</code> de la parte 1, dibuja un diagrama de cajas (<code>boxplot()</code>) de la masa corporal (<code>body_mass_g</code>) de cada especie y un gráfico de barras (<code>barplot()</code>) con el número de pingüinos de cada especie. Pon nombres en castellano y con unidades a los ejes. ¿Qué especie es la más pesada? ¿Cuál tiene más individuos?</strong></p>
+<p><strong>2. Usa <code>sort()</code> sobre la tabla de pingüinos por isla (<code>island</code>) para ordenarla de mayor a menor. ¿En qué isla hay más pingüinos? Después, usa <code>order()</code> para ordenar las filas de <code>penguins</code> de mayor a menor masa corporal y muestra la especie, el sexo y la masa de los tres pingüinos más pesados.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -353,17 +351,30 @@ Pista
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>boxplot()</code> acepta una fórmula, como en las diapositivas: <code>boxplot(variable ~ grupo, data = tabla)</code>. Para el gráfico de barras necesitas antes contar los individuos de cada especie: la función <code>table(penguins$species)</code> devuelve ese recuento, y se lo puedes pasar directamente a <code>barplot()</code>.</p>
+<p><code>sort(table(x), decreasing = TRUE)</code> ordena los recuentos. <code>order()</code> devuelve las <strong>posiciones</strong> de las filas en el orden pedido, así que se usa dentro de los corchetes, antes de la coma: <code>penguins[order(penguins$body_mass_g, decreasing = TRUE), c("species", "sex", "body_mass_g")]</code>. Con <code>head(..., 3)</code> te quedas con las tres primeras filas.</p>
 </div>
 </div>
 </div>
+</div>
+<div class="ejercicio">
+<p><strong>3. Carga en R el fichero de datos <code>Mammal data.csv</code> (está en <a href="data/Tema 2.zip" class="btn-descarga">Tema 2.zip</a>). En ese fichero tenemos un tabla con las coordenadas geográficas de ciertos puntos (Longitud y Latitud), los datos de riqueza de especies de mamíferos que hay en cada uno de esos puntos, así como los valores de 19 variables bioclimáticas (bio_1 a bio_19) y la elevación media y su desviación estandar.</strong></p>
+<ol type="a">
+<li>Calcula el valor medio, la mediana, la desviación típica, el mínimo y el máximo de la variable <code>bio_1</code>. ¿En qué unidades está? (consulta el <a href="./datos.html">diccionario de datos</a>)</li>
+<li>Ejecuta <code>summary()</code> sobre la variable <code>bio_1</code> y después sobre el <em>data frame</em> completo, sin especificar ninguna columna.</li>
+</ol>
+<blockquote class="blockquote">
+<p>¿Concuerdan los valores de <code>summary()</code> con los que calculaste en el apartado a? ¿Tiene sentido el resultado de <code>summary()</code> sobre el <em>data frame</em> completo?</p>
+</blockquote>
+</div>
+<div class="ejercicio ampliacion">
+<p><strong>4. <span class="badge-ampliacion">Ampliación</span> Usa la función <code>apply()</code> combinada con las funciones <code>min</code>, <code>max</code> y <code>mean</code> para calcular los valores mínimos, maximos y medios de las 19 variables bioclimáticas (bio_1 a bio_19).</strong></p>
 </div>
 </section>
 <section id="parte-3" class="level1">
-<h1>Parte 3: Personalizar y añadir elementos a un gráfico</h1>
-<div class="badge-tiempo"><i class="bi bi-clock"></i>20 minutos en clase</div>
+<h1>Parte 3: Gráficos básicos</h1>
+<div class="badge-tiempo"><i class="bi bi-clock"></i>10 minutos en clase</div>
 <div class="ejercicio">
-<p><strong>1. Vuelve a dibujar el histograma del vector <code>a</code> de la parte 2 y usa <code>abline()</code> para representar el valor de la media de la distribución como una línea vertical punteada.</strong></p>
+<p><strong>1. Dibuja un histograma de la masa corporal de los pingüinos (<code>body_mass_g</code>).</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -376,13 +387,16 @@ Pista
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La función <code>abline (a, b)</code> dibuja una línea en la gráfica ya existente con la pendiente especificada <code>b</code> e intercepto <code>a</code>. También puede dibujar líneas horizontales o verticales. Para ello, en lugar de especificar los argumentos <code>a</code> y <code>b</code>, deberás especificar un valor concreto usando <code>h = valor</code> o <code>v = valor</code>, dependiendo si quieres dibujar una línea horizontal o vertical.</p>
+<p>La función <code>hist(x)</code> dibuja un histograma de los valores almacenados en <code>x</code>. Se puede personalizar de varias maneras, incluido el uso de puntos de cambio para cambiar la definición de la anchura de las barras. Explora las posibilidades con <code>?hist</code></p>
 </div>
 </div>
 </div>
 </div>
 <div class="ejercicio">
-<p><strong>2. Crea dos variables correlacionadas <code>x</code> e <code>y</code>, usando <code>x &lt;- rnorm (200)</code> e <code>y &lt;- x + rnorm (200)</code> y dibuja <code>x</code> vs.&nbsp;<code>y</code> y juega con los parámetros de trazado.</strong></p>
+<p><strong>2. Cambia el color de las barras del histograma con la opción <code>col</code> y cambia el color de los bordes con la opción de <code>border</code>.</strong></p>
+</div>
+<div class="ejercicio">
+<p><strong>3. Dibuja un diagrama de cajas (<code>boxplot()</code>) de la masa corporal de cada especie y un gráfico de barras (<code>barplot()</code>) con el número de pingüinos de cada especie. Pon nombres en castellano y con unidades a los ejes. ¿Coincide lo que ves con lo que calculaste en la parte 2?</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -395,13 +409,20 @@ Pista
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La función <code>plot (x, y,...)</code> dibuja los datos de <code>x</code> contra los datos de <code>y</code>. Es personalizable utilizando una amplia gama de opciones. Puedes consultar todas las opciones con <code>?plot</code></p>
+<p><code>boxplot()</code> acepta una fórmula, como en las diapositivas: <code>boxplot(variable ~ grupo, data = tabla)</code>. Para el gráfico de barras, pásale a <code>barplot()</code> la tabla de recuentos que hiciste con <code>table()</code> en la parte 2.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="ejercicio">
-<p><strong>3. Usa la función <code>abline()</code> para incluir una recta de regresión entre las dos variables.</strong></p>
+<p><strong>4. Con los datos de mamíferos de la parte 2, dibuja el histograma y el diagrama de cajas de la riqueza de mamíferos (<code>Mammal</code>). ¿Cómo es la distribución: simétrica o con muchos sitios pobres y pocos muy ricos?</strong></p>
+</div>
+</section>
+<section id="parte-4" class="level1">
+<h1>Parte 4: Personalizar y añadir elementos a un gráfico</h1>
+<div class="badge-tiempo"><i class="bi bi-clock"></i>20 minutos en clase</div>
+<div class="ejercicio">
+<p><strong>1. Vuelve a dibujar el histograma de la masa corporal de los pingüinos y usa <code>abline()</code> para representar el valor de la media como una línea vertical punteada.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -414,13 +435,13 @@ Pista
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Recuerda, además, que la función <code>abline (a, b)</code> dibuja una línea en la gráfica ya existente con la pendiente especificada <code>b</code> e intercepto <code>a</code>. Para calcular el intercepto y la pendiente puedes usar la función <code>lm(y ~ x)</code>, que ajusta un modelo lineal de <code>y</code> (variable respuesta, a la izquierda de <code>~</code>) en función de <code>x</code>. Si guardas el modelo en un objeto (<code>modelo &lt;- lm(y ~ x)</code>), <code>abline(modelo)</code> dibuja directamente la recta. ¡Ojo con el orden! <code>lm(x ~ y)</code> ajusta otra recta distinta.</p>
+<p>La función <code>abline(a, b)</code> dibuja una línea en la gráfica ya existente con la pendiente especificada <code>b</code> e intercepto <code>a</code>. También puede dibujar líneas horizontales o verticales. Para ello, en lugar de especificar los argumentos <code>a</code> y <code>b</code>, deberás especificar un valor concreto usando <code>h = valor</code> o <code>v = valor</code>, dependiendo si quieres dibujar una línea horizontal o vertical. <code>lty = 2</code> dibuja la línea punteada. Recuerda el <code>na.rm = TRUE</code> al calcular la media.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="ejercicio">
-<p><strong>4. Genera un nuevo conjunto de datos <code>w</code> correlacionado con <code>x</code>, usando <code>w &lt;- 0.5 * x + rnorm(200)</code>. Añade este nuevo conjunto de datos al gráfico anterior pero cambiando el color para que se distingan bien los datos de <code>y</code> y <code>w</code>. Además, añade otra recta de regresión entre <code>w</code> y <code>x</code>.</strong></p>
+<p><strong>2. Crea dos variables correlacionadas <code>x</code> e <code>y</code>, usando <code>x &lt;- rnorm(200)</code> e <code>y &lt;- x + rnorm(200)</code> y dibuja <code>x</code> vs.&nbsp;<code>y</code> y juega con los parámetros de trazado.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -433,13 +454,13 @@ Pista
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Hay varias funciones (<code>points(x, y)</code>, <code>segments(x0, y0, x1, y1)</code>, <code>arrows(x0, y0, x1, y1)</code>, <code>polygon(x, y)</code>), que en lugar de generar gráficos nuevos, dibuja puntos, segmentos de línea, flechas o polígonos en el último gráfico que se haya generado.</p>
+<p>La función <code>plot(x, y, ...)</code> dibuja los datos de <code>x</code> contra los datos de <code>y</code>. Es personalizable utilizando una amplia gama de opciones. Puedes consultar todas las opciones con <code>?plot</code></p>
 </div>
 </div>
 </div>
 </div>
 <div class="ejercicio">
-<p><strong>5. Usa <code>par(mfrow = c(1, 2))</code> para dibujar, uno al lado del otro, el histograma de <code>y</code> y el de <code>w</code>. Después, dibuja de nuevo el gráfico de puntos de <code>x</code> frente a <code>y</code>. ¿Qué ha pasado? Arréglalo restaurando el área de dibujo.</strong></p>
+<p><strong>3. Usa la función <code>abline()</code> para incluir una recta de tendencia entre las dos variables.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -452,23 +473,13 @@ Pista
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Los cambios que haces con <code>par()</code> se quedan activos para todos los gráficos siguientes hasta que los deshagas. Puedes volver a un solo gráfico con <code>par(mfrow = c(1, 1))</code>, o guardar la configuración original antes de cambiarla y restaurarla al final:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))  <span class="co"># op guarda la configuración anterior</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(y)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(w)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)                     <span class="co"># vuelve a la configuración anterior</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Para dibujar la recta, <code>lm(y ~ x)</code> calcula su intercepto y su pendiente (<code>y</code>, la variable del eje vertical, va a la izquierda de <code>~</code>). Si guardas el resultado en un objeto (<code>recta &lt;- lm(y ~ x)</code>), <code>abline(recta)</code> la dibuja directamente. ¡Ojo con el orden! <code>lm(x ~ y)</code> calcula otra recta distinta. Qué es y cómo se interpreta un modelo lineal lo veréis en la parte de la asignatura dedicada a los modelos.</p>
 </div>
 </div>
 </div>
 </div>
-</div>
-</section>
-<section id="parte-4" class="level1">
-<h1>Parte 4: Guardar gráficos</h1>
-<div class="badge-tiempo"><i class="bi bi-clock"></i>5 minutos en clase</div>
 <div class="ejercicio">
-<p><strong>1. Guarda el gráfico resultante del ejercicio 4 de la parte 3 en un archivo de tipo <code>.png</code> dentro de una carpeta <code>figuras/</code> de tu proyecto.</strong></p>
+<p><strong>4. Genera un nuevo conjunto de datos <code>w</code> correlacionado con <code>x</code>, usando <code>w &lt;- 0.5 * x + rnorm(200)</code>. Añade este nuevo conjunto de datos al gráfico anterior pero cambiando el color para que se distingan bien los datos de <code>y</code> y <code>w</code>. Además, añade otra recta de tendencia entre <code>w</code> y <code>x</code> y una leyenda.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -481,40 +492,87 @@ Pista
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Funciona igual que <code>pdf()</code>, que viste en clase: abre el fichero con <code>png("figuras/mi_figura.png")</code>, dibuja el gráfico (todas las líneas, incluidos <code>points()</code> y <code>abline()</code>) y ciérralo con <code>dev.off()</code>. Si la carpeta <code>figuras/</code> no existe, créala antes desde el panel <em>Files</em> de RStudio.</p>
+<p>Hay varias funciones (<code>points(x, y)</code>, <code>segments(x0, y0, x1, y1)</code>, <code>arrows(x0, y0, x1, y1)</code>, <code>polygon(x, y)</code>), que en lugar de generar gráficos nuevos, dibuja puntos, segmentos de línea, flechas o polígonos en el último gráfico que se haya generado. <code>legend()</code> añade la leyenda, como en las diapositivas.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="ejercicio">
+<p><strong>5. Usa <code>par(mfrow = c(1, 2))</code> para dibujar, uno al lado del otro, el histograma de <code>y</code> y el de <code>w</code>. Después, dibuja de nuevo el gráfico de puntos de <code>x</code> frente a <code>y</code>. ¿Qué ha pasado? Arréglalo restaurando el área de dibujo.</strong></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Los cambios que haces con <code>par()</code> se quedan activos para todos los gráficos siguientes hasta que los deshagas. Puedes volver a un solo gráfico con <code>par(mfrow = c(1, 1))</code>, o guardar la configuración original antes de cambiarla y restaurarla al final:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))  <span class="co"># op guarda la configuración anterior</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(y)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(w)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)                     <span class="co"># vuelve a la configuración anterior</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="ejercicio ampliacion">
+<p><strong>6. <span class="badge-ampliacion">Ampliación</span> Con los datos de mamíferos, dibuja las coordenadas geográficas de los puntos (<code>Longitud</code> y <code>Latitud</code>) con cuadrados cuyo tamaño dependa del número de especies de mamíferos: más pequeños donde hay menos especies y más grandes donde hay más.</strong></p>
+</div>
+</section>
+<section id="parte-5" class="level1">
+<h1>Parte 5: Guardar gráficos</h1>
+<div class="badge-tiempo"><i class="bi bi-clock"></i>5 minutos en clase</div>
+<div class="ejercicio">
+<p><strong>1. Guarda el gráfico resultante del ejercicio 4 de la parte 4 en un archivo de tipo <code>.png</code> dentro de una carpeta <code>figuras/</code> de tu proyecto.</strong></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Funciona igual que <code>pdf()</code>, que viste en clase: abre el fichero con <code>png("figuras/mi_figura.png")</code>, dibuja el gráfico (todas las líneas, incluidos <code>points()</code>, <code>abline()</code> y <code>legend()</code>) y ciérralo con <code>dev.off()</code>. Si la carpeta <code>figuras/</code> no existe, créala antes desde el panel <em>Files</em> de RStudio.</p>
 </div>
 </div>
 </div>
 </div>
 </section>
-<section id="parte-5" class="level1">
-<h1>Parte 5: Estadística descriptiva y correlación</h1>
-<div class="badge-tiempo"><i class="bi bi-clock"></i>15 minutos en clase</div>
+<section id="parte-6" class="level1">
+<h1>Parte 6: Correlación</h1>
+<div class="badge-tiempo"><i class="bi bi-clock"></i>10 minutos en clase</div>
 <div class="ejercicio">
-<p><strong>1. Carga en R el fichero de datos <code>Mammal data.csv</code> (está en <a href="data/Tema 2.zip" class="btn-descarga">Tema 2.zip</a>). En ese fichero tenemos un tabla con las coordenadas geográficas de ciertos puntos (Longitud y Latitud), los datos de riqueza de especies de mamíferos que hay en cada uno de esos puntos, así como los valores de 19 variables bioclimáticas (bio_1 a bio_19) y la elevación media y su desviación estandar.</strong></p>
-<ol type="a">
-<li>Dibuja las coordenadas geográficas de los puntos con cuadrados cuyo tamaño dependa del número de especies de mamíferos: más pequeños donde hay menos especies y más grandes donde hay más.</li>
-<li>Dibuja el histograma y el diagrama de cajas de la riqueza de mamíferos (<code>Mammal</code>). ¿Cómo es la distribución: simétrica o con muchos sitios pobres y pocos muy ricos?</li>
-</ol>
+<p><strong>1. Calcula la correlación entre la riqueza de mamíferos (<code>Mammal</code>) y la temperatura media anual (<code>bio_1</code>), y dibuja el gráfico de dispersión de las dos variables. ¿La relación es positiva o negativa? ¿Te parece fuerte o débil?</strong></p>
 </div>
 <div class="ejercicio">
-<p><strong>2. Calcula el valor medio, la mediana, la desviación típica, el mínimo y el máximo de la variable “bio_1”. ¿En qué unidades está? (consulta el <a href="./datos.html">diccionario de datos</a>)</strong></p>
+<p><strong>2. Con los datos <code>penguins</code>, calcula la correlación entre la longitud del pico (<code>bill_length_mm</code>) y la masa corporal (<code>body_mass_g</code>), y dibuja su gráfico de dispersión con los ejes en castellano y con unidades. ¿Qué pasa si no tienes en cuenta los <code>NA</code>?</strong></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<div class="ejercicio ampliacion">
-<p><strong>3. <span class="badge-ampliacion">Ampliación</span> Usa la función <code>apply()</code> combinada con las funciones <code>min</code>, <code>max</code> y <code>mean</code> para calcular los valores mínimos, maximos y medios de las 19 variables bioclimáticas (bio_1 a bio_19).</strong></p>
+<div class="callout-title-container flex-fill">
+Pista
 </div>
-<div class="ejercicio">
-<p><strong>4. Ciertas funciones pueden operar sobre distintos tipos de objetos. Por ejemplo, <code>summary</code> si se usa sobre un vector te devuelve los valores correspondientes al mínimo, primer cuartil, mediana (segundo cuartil), media, tercer cuartil y valor máximo.</strong></p>
-<ol type="a">
-<li>Ejecuta la función <code>summary()</code> sobre la variable <code>bio_1</code> del <code>data.frame</code> de datos.</li>
-<li>Prueba a ejecutar la función <code>summary()</code> directamente sobre el <code>data.frame</code> de datos sin especificar la columna de datos <code>bio_1</code>.</li>
-</ol>
-<blockquote class="blockquote">
-<p>¿Concuerdan los datos calculados con los valores calculados en el ejercicio 2? ¿Tiene sentido el resultado del comando 4.b?</p>
-</blockquote>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div class="ejercicio">
-<p><strong>5. Calcula la correlación entre la riqueza de mamíferos (<code>Mammal</code>) y la temperatura media anual (<code>bio_1</code>), y dibuja el gráfico de dispersión de las dos variables. ¿La relación es positiva o negativa? ¿Te parece fuerte o débil?</strong></p>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Con datos ausentes, <code>cor()</code> devuelve <code>NA</code>. Usa <code>cor(x, y, use = "complete.obs")</code> para calcularla solo con las filas que tienen los dos valores.</p>
+</div>
+</div>
+</div>
 </div>
 <div class="nav-paginas">
 <p><a href="./ADR-2-Packages_plot.html">← Presentación del tema 2</a> <a href="./ADR-2-Homeworks.html">Homeworks del tema 2 →</a></p>

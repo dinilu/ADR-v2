@@ -234,24 +234,27 @@ Diego Nieto Lugilde
 <p><strong>Tema 2: Paquetes, gráficos y estadística descriptiva</strong></p>
 <ul>
 <li>Instalar y usar paquetes de CRAN (leer Excel)</li>
-<li>Gráficos con R base: histogramas, barras, cajas y puntos</li>
+<li>Estadística descriptiva: resumir, por grupos y ordenar</li>
+<li>Gráficos con R base: histogramas, barras y cajas</li>
 <li>Personalizar, añadir texto y leyendas, y guardar</li>
-<li>Estadística descriptiva por grupos y correlación</li>
+<li>Correlación entre dos variables</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <p><strong>Tema 3: Contraste de hipótesis</strong></p>
 <ul>
 <li>¿Qué es un contraste? Hipótesis nula, valor p y α</li>
 <li>t de Student: una muestra, dos muestras y pareada</li>
+<li>Factores y el sentido de la hipótesis</li>
 <li>Paramétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)</li>
-<li>ANOVA y test de Tukey</li>
+<li>ANOVA y test de Tukey; chi-cuadrado para recuentos</li>
 <li>Cómo informar de un resultado (también de una correlación)</li>
 </ul>
-<p><strong>Tema 4: Tidyverse</strong></p>
+<p><strong>Tema 4: Del fichero al resultado</strong></p>
 <ul>
-<li>Datos ordenados (<code>tibble</code>, <code>tidyr</code>)</li>
-<li>Manipular datos (<code>dplyr</code>)</li>
-<li>Gráficos con <code>ggplot2</code></li>
+<li>Importar y comprobar datos reales (<code>sep</code>, <code>dec</code>, <code>NA</code>)</li>
+<li>Limpiar: factores, nombres de columnas y <code>separate()</code></li>
+<li>Combinar tablas con <code>merge()</code></li>
+<li>Leer el código de <em>tidyverse</em> que te da la IA</li>
 </ul>
 </div></div>
 </section></section>
@@ -277,22 +280,6 @@ Diego Nieto Lugilde
 <pre><code>[1] 4</code></pre>
 </div>
 </div>
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Note</strong></p>
-</div>
-<div class="callout-content">
-<p>Aquí, 16 es el objeto sobre el que aplicamos la función <code>sqrt()</code> (raíz cuadrada)</p>
-</div>
-</div>
-</div>
-</section>
-<section id="la-estructura-de-r-1" class="slide level2">
-<h2>La estructura de R</h2>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -773,7 +760,7 @@ Diego Nieto Lugilde
 <pre><code>[1] 1 2 3 4
  [1]  1  2  3  4  5  6  7  8  9 10
 [1]  4  2  5 10
-[1] 9.024878 4.142366 5.164520</code></pre>
+[1] 5.870562 1.443531 4.930319</code></pre>
 </div>
 </div></div>
 </section>
@@ -861,52 +848,35 @@ Diego Nieto Lugilde
 <section id="vamos-a-practicar" class="slide level2 practica" data-background-color="#F2B705">
 <h2>Vamos a practicar</h2>
 <p>Ejercicios de clase: <a href="./ADR-1-Ejercicios.html#parte-1" target="_blank">Parte 1. Trabajando con vectores</a></p>
-<p><span class="tiempo">⏱ 20 minutos</span></p>
+<p><span class="tiempo">⏱ 15 minutos</span></p>
 </section></section>
 <section>
 <section id="matrices-y-data-frames" class="title-slide slide level1 center" data-background-color="#1B1449">
 <h1>Matrices y <em>data frames</em></h1>
 
 </section>
-<section id="matrices" class="slide level2">
-<h2>Matrices</h2>
-<div class="cell columns column-output-location">
-<div class="column">
-<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a></a>A <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="dv">0</span>, <span class="at">nrow =</span> <span class="dv">6</span>, <span class="at">ncol =</span> <span class="dv">5</span>)</span>
-<span id="cb33-2"><a></a>A</span>
-<span id="cb33-3"><a></a></span>
-<span id="cb33-4"><a></a>A <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="at">nrow =</span> <span class="dv">6</span>, <span class="at">ncol =</span> <span class="dv">5</span>)</span>
-<span id="cb33-5"><a></a><span class="co"># ¿En qué orden se rellena?</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div><div class="column">
-<div class="cell-output cell-output-stdout">
-<pre><code>     [,1] [,2] [,3] [,4] [,5]
-[1,]    0    0    0    0    0
-[2,]    0    0    0    0    0
-[3,]    0    0    0    0    0
-[4,]    0    0    0    0    0
-[5,]    0    0    0    0    0
-[6,]    0    0    0    0    0</code></pre>
-</div>
-</div></div>
-</section>
-<section id="extrayendo-valores-de-matrices" class="slide level2 smaller">
-<h2>Extrayendo valores de matrices</h2>
+<section id="matrices-filas-y-columnas" class="slide level2 smaller">
+<h2>Matrices: filas y columnas</h2>
 <ul>
-<li>El orden es siempre [filas, columnas]: <code>M[2, 3]</code> es el elemento de la 2ª fila y 3ª columna; <code>M[2, ]</code>, toda la 2ª fila</li>
-<li>Los números entre corchetes se denominan índices (i y j)</li>
+<li>Una matriz es una tabla en la que <strong>todos los datos son del mismo tipo</strong> (por ejemplo, todos números)</li>
+<li>Para extraer valores, el orden es siempre <code>[filas, columnas]</code>: <code>A[2, 3]</code> es el elemento de la 2ª fila y 3ª columna; <code>A[2, ]</code>, toda la 2ª fila</li>
+<li>Lo mismo vale para los <em>data frames</em>, que es lo que usaréis casi siempre</li>
 </ul>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a></a>A <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>, <span class="at">nrow =</span> <span class="dv">6</span>, <span class="at">ncol =</span> <span class="dv">5</span>)</span>
-<span id="cb35-2"><a></a></span>
-<span id="cb35-3"><a></a>A[<span class="dv">3</span>, <span class="dv">4</span>]</span>
-<span id="cb35-4"><a></a></span>
-<span id="cb35-5"><a></a>A[<span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>), <span class="dv">4</span>]</span>
-<span id="cb35-6"><a></a><span class="co"># ???</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a></a>A <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>, <span class="at">nrow =</span> <span class="dv">3</span>, <span class="at">ncol =</span> <span class="dv">4</span>)</span>
+<span id="cb33-2"><a></a>A</span>
+<span id="cb33-3"><a></a></span>
+<span id="cb33-4"><a></a>A[<span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb33-5"><a></a>A[<span class="dv">2</span>, ]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 21
-[1] 19 20 21</code></pre>
+<pre><code>     [,1] [,2] [,3] [,4]
+[1,]    1    4    7   10
+[2,]    2    5    8   11
+[3,]    3    6    9   12
+[1] 8
+[1]  2  5  8 11</code></pre>
 </div>
 </div></div>
 </section>
@@ -914,41 +884,89 @@ Diego Nieto Lugilde
 <h2>¿Pueden los objetos mezclar tipos de datos?</h2>
 <p><a href="img/Tema1/objetos_2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="img/Tema1/objetos_2.png"></a></p>
 </section>
-<section id="data-frame" class="slide level2">
+<section id="data-frame" class="slide level2 smaller">
 <h2><em>Data frame</em></h2>
 <ul>
-<li>Un data frame es una lista de vectores de la misma longitud</li>
-<li>Son equivalente a matrices con diferentes tipos de datos en cada columna</li>
-<li>Se usan para almacenar diferentes variables a partir de las mismas mediciones</li>
+<li>Una tabla en la que <strong>cada columna es un vector</strong> (todas de la misma longitud) y cada columna puede ser de un tipo distinto</li>
+<li>Cada fila es una observación (una parcela, un individuo) y cada columna, una variable</li>
 </ul>
-</section>
-<section id="data-frame-1" class="slide level2">
-<h2><em>Data frame</em></h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb37-2"><a></a>    <span class="at">name =</span> <span class="fu">c</span>(<span class="st">"Diego"</span>, <span class="st">"Lucía"</span>, <span class="st">"Paco"</span>),</span>
-<span id="cb37-3"><a></a>    <span class="at">age =</span> <span class="fu">c</span>(<span class="dv">27</span>, <span class="dv">23</span>, <span class="dv">24</span>)</span>
-<span id="cb37-4"><a></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a></a>parcelas <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb35-2"><a></a>  <span class="at">parcela =</span> <span class="fu">c</span>(<span class="st">"P1"</span>, <span class="st">"P2"</span>, <span class="st">"P3"</span>, <span class="st">"P4"</span>, <span class="st">"P5"</span>),</span>
+<span id="cb35-3"><a></a>  <span class="at">especie =</span> <span class="fu">c</span>(<span class="st">"Encina"</span>, <span class="st">"Pino"</span>, <span class="st">"Encina"</span>,</span>
+<span id="cb35-4"><a></a>              <span class="st">"Alcornoque"</span>, <span class="st">"Pino"</span>),</span>
+<span id="cb35-5"><a></a>  <span class="at">altura =</span> <span class="fu">c</span>(<span class="fl">8.2</span>, <span class="fl">12.5</span>, <span class="fl">6.9</span>, <span class="fl">10.1</span>, <span class="fl">14.3</span>)</span>
+<span id="cb35-6"><a></a>)</span>
+<span id="cb35-7"><a></a>parcelas</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>  parcela    especie altura
+1      P1     Encina    8.2
+2      P2       Pino   12.5
+3      P3     Encina    6.9
+4      P4 Alcornoque   10.1
+5      P5       Pino   14.3</code></pre>
 </div>
+</div></div>
 </section>
-<section id="extrayendo-información-de-un-data-frame" class="slide level2">
-<h2>Extrayendo información de un <em>data frame</em></h2>
-<ul>
-<li>Extracción de columnas
-<ul>
-<li><code>Data$columnname</code></li>
-<li><code>Data[, "columnname"]</code></li>
-<li><code>Data[, 3]</code></li>
-</ul></li>
-<li>Extracción de filas que cumplen una condición
-<ul>
-<li><code>Data[Data$age &gt; 23, ]</code></li>
-</ul></li>
-<li>Nombre de filas y de columnas
-<ul>
-<li><code>rownames(Data)</code>, <code>colnames(Data)</code></li>
-</ul></li>
-</ul>
+<section id="extrayendo-columnas-de-un-data-frame" class="slide level2 smaller">
+<h2>Extrayendo columnas de un <em>data frame</em></h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a></a><span class="co"># Una columna, como vector</span></span>
+<span id="cb37-2"><a></a>parcelas<span class="sc">$</span>altura</span>
+<span id="cb37-3"><a></a>parcelas[, <span class="st">"altura"</span>]</span>
+<span id="cb37-4"><a></a></span>
+<span id="cb37-5"><a></a><span class="co"># Varias columnas, como data frame</span></span>
+<span id="cb37-6"><a></a>parcelas[, <span class="fu">c</span>(<span class="st">"parcela"</span>, <span class="st">"altura"</span>)]</span>
+<span id="cb37-7"><a></a></span>
+<span id="cb37-8"><a></a><span class="co"># Nombres y dimensiones</span></span>
+<span id="cb37-9"><a></a><span class="fu">names</span>(parcelas)</span>
+<span id="cb37-10"><a></a><span class="fu">dim</span>(parcelas)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  8.2 12.5  6.9 10.1 14.3
+[1]  8.2 12.5  6.9 10.1 14.3
+  parcela altura
+1      P1    8.2
+2      P2   12.5
+3      P3    6.9
+4      P4   10.1
+5      P5   14.3
+[1] "parcela" "especie" "altura" 
+[1] 5 3</code></pre>
+</div>
+</div></div>
+</section>
+<section id="filtrar-filas-que-cumplen-una-condición" class="slide level2 smaller">
+<h2>Filtrar filas que cumplen una condición</h2>
+<p><code>datos[condición, ]</code>: la condición va <strong>antes de la coma</strong> (filas) y se escribe con el nombre de la tabla delante de cada columna</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a></a>parcelas[parcelas<span class="sc">$</span>altura <span class="sc">&gt;</span> <span class="dv">10</span>, ]</span>
+<span id="cb39-2"><a></a></span>
+<span id="cb39-3"><a></a><span class="co"># Varias condiciones: &amp; (y), | (o)</span></span>
+<span id="cb39-4"><a></a>parcelas[parcelas<span class="sc">$</span>especie <span class="sc">==</span> <span class="st">"Pino"</span> <span class="sc">&amp;</span></span>
+<span id="cb39-5"><a></a>         parcelas<span class="sc">$</span>altura <span class="sc">&gt;</span> <span class="dv">13</span>, ]</span>
+<span id="cb39-6"><a></a></span>
+<span id="cb39-7"><a></a><span class="co"># Varios valores posibles: %in%</span></span>
+<span id="cb39-8"><a></a>parcelas[parcelas<span class="sc">$</span>especie <span class="sc">%in%</span></span>
+<span id="cb39-9"><a></a>         <span class="fu">c</span>(<span class="st">"Encina"</span>, <span class="st">"Alcornoque"</span>), ]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>  parcela    especie altura
+2      P2       Pino   12.5
+4      P4 Alcornoque   10.1
+5      P5       Pino   14.3
+  parcela especie altura
+5      P5    Pino   14.3
+  parcela    especie altura
+1      P1     Encina    8.2
+3      P3     Encina    6.9
+4      P4 Alcornoque   10.1</code></pre>
+</div>
+</div></div>
 </section>
 <section id="vamos-a-practicar-1" class="slide level2 practica" data-background-color="#F2B705">
 <h2>Vamos a practicar</h2>
@@ -994,8 +1012,8 @@ Diego Nieto Lugilde
 <li>Para eliminar objetos de la sesión de R: <code>rm()</code></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a></a><span class="fu">ls</span>()</span>
-<span id="cb38-2"><a></a><span class="fu">rm</span>(numeric_object, character_object)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a></a><span class="fu">ls</span>()</span>
+<span id="cb41-2"><a></a><span class="fu">rm</span>(numeric_object, character_object)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="callout callout-tip callout-style-simple">
 <div class="callout-body">
@@ -1060,25 +1078,46 @@ Diego Nieto Lugilde
 <li>Los cambios en el objeto están restringidos al objeto, no afectan a los datos del disco duro</li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a></a>myData <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"some data.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a></a>myData <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"some data.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="csv-guardados-con-excel-en-español" class="slide level2 smaller">
+<h2>CSV guardados con Excel en español</h2>
+<p>Excel en español guarda los CSV con <strong><code>;</code> entre columnas</strong> y <strong>coma decimal</strong>. Con <code>read.csv()</code> sin más, todo acaba en una sola columna o los números se leen como texto.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a></a><span class="co"># Separador ; y coma decimal</span></span>
+<span id="cb43-2"><a></a>datos <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"mis datos.csv"</span>, <span class="at">sep =</span> <span class="st">";"</span>, <span class="at">dec =</span> <span class="st">","</span>)</span>
+<span id="cb43-3"><a></a></span>
+<span id="cb43-4"><a></a><span class="co"># Comprueba SIEMPRE cómo se ha leído</span></span>
+<span id="cb43-5"><a></a><span class="fu">str</span>(datos)   <span class="co"># ¿números como num o int, no como chr?</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Si al abrir el CSV con el Bloc de notas ves <code>12,5;8,3;...</code>, necesitas <code>sep = ";"</code> y <code>dec = ","</code>.</p>
+</div>
+</div>
 </div>
 </section>
 <section id="escribir-un-archivo-de-datos" class="slide level2">
 <h2>Escribir un archivo de datos</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a></a><span class="fu">write.csv</span>(myData, <span class="st">"updated data.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a></a><span class="fu">write.csv</span>(myData, <span class="st">"updated data.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="explorar-un-data-frame-recién-leído" class="slide level2">
 <h2>Explorar un <em>data frame</em> recién leído</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a></a>abundancia <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 1/Abundance.csv"</span>)</span>
-<span id="cb41-2"><a></a></span>
-<span id="cb41-3"><a></a><span class="fu">dim</span>(abundancia)    <span class="co"># filas y columnas</span></span>
-<span id="cb41-4"><a></a><span class="fu">names</span>(abundancia)  <span class="co"># nombres de las columnas</span></span>
-<span id="cb41-5"><a></a><span class="fu">head</span>(abundancia, <span class="dv">3</span>)  <span class="co"># primeras filas</span></span>
-<span id="cb41-6"><a></a><span class="fu">str</span>(abundancia)    <span class="co"># tipo de cada columna</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a></a>abundancia <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 1/Abundance.csv"</span>)</span>
+<span id="cb45-2"><a></a></span>
+<span id="cb45-3"><a></a><span class="fu">dim</span>(abundancia)    <span class="co"># filas y columnas</span></span>
+<span id="cb45-4"><a></a><span class="fu">names</span>(abundancia)  <span class="co"># nombres de las columnas</span></span>
+<span id="cb45-5"><a></a><span class="fu">head</span>(abundancia, <span class="dv">3</span>)  <span class="co"># primeras filas</span></span>
+<span id="cb45-6"><a></a><span class="fu">str</span>(abundancia)    <span class="co"># tipo de cada columna</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 22 11
@@ -1112,14 +1151,14 @@ Diego Nieto Lugilde
 <p><code>apply(X, MARGIN, FUN)</code>: <code>MARGIN = 1</code> para filas y <code>MARGIN = 2</code> para columnas</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a></a><span class="co"># Solo las columnas numéricas (quitamos Species)</span></span>
-<span id="cb43-2"><a></a>datos <span class="ot">&lt;-</span> abundancia[, <span class="sc">-</span><span class="dv">1</span>]</span>
-<span id="cb43-3"><a></a></span>
-<span id="cb43-4"><a></a><span class="co"># Total de individuos en cada sitio (columnas)</span></span>
-<span id="cb43-5"><a></a><span class="fu">apply</span>(datos, <span class="dv">2</span>, sum)</span>
-<span id="cb43-6"><a></a></span>
-<span id="cb43-7"><a></a><span class="co"># Abundancia máxima de cada especie (filas)</span></span>
-<span id="cb43-8"><a></a><span class="fu">apply</span>(datos, <span class="dv">1</span>, max)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a></a><span class="co"># Solo las columnas numéricas (quitamos Species)</span></span>
+<span id="cb47-2"><a></a>datos <span class="ot">&lt;-</span> abundancia[, <span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb47-3"><a></a></span>
+<span id="cb47-4"><a></a><span class="co"># Total de individuos en cada sitio (columnas)</span></span>
+<span id="cb47-5"><a></a><span class="fu">apply</span>(datos, <span class="dv">2</span>, sum)</span>
+<span id="cb47-6"><a></a></span>
+<span id="cb47-7"><a></a><span class="co"># Abundancia máxima de cada especie (filas)</span></span>
+<span id="cb47-8"><a></a><span class="fu">apply</span>(datos, <span class="dv">1</span>, max)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code> Site1  Site2  Site3  Site4  Site5  Site6  Site7  Site8  Site9 Site10 
@@ -1133,13 +1172,13 @@ Diego Nieto Lugilde
 <p><code>ifelse(condición, valor si se cumple, valor si no se cumple)</code>: comprueba la condición en <strong>cada elemento</strong> y devuelve un resultado del mismo tamaño</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a></a>peso <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">85</span>, <span class="dv">72</span>, <span class="dv">95</span>)</span>
-<span id="cb45-2"><a></a><span class="fu">ifelse</span>(peso <span class="sc">&gt;</span> <span class="dv">80</span>, <span class="st">"pesado"</span>, <span class="st">"ligero"</span>)</span>
-<span id="cb45-3"><a></a></span>
-<span id="cb45-4"><a></a><span class="co"># Con una columna (primeras 6 especies)</span></span>
-<span id="cb45-5"><a></a>sitio1 <span class="ot">&lt;-</span> <span class="fu">head</span>(abundancia<span class="sc">$</span>Site1)</span>
-<span id="cb45-6"><a></a>sitio1</span>
-<span id="cb45-7"><a></a><span class="fu">ifelse</span>(sitio1 <span class="sc">&gt;</span> <span class="dv">20</span>, <span class="st">"abundante"</span>, <span class="st">"escasa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a></a>peso <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">85</span>, <span class="dv">72</span>, <span class="dv">95</span>)</span>
+<span id="cb49-2"><a></a><span class="fu">ifelse</span>(peso <span class="sc">&gt;</span> <span class="dv">80</span>, <span class="st">"pesado"</span>, <span class="st">"ligero"</span>)</span>
+<span id="cb49-3"><a></a></span>
+<span id="cb49-4"><a></a><span class="co"># Con una columna (primeras 6 especies)</span></span>
+<span id="cb49-5"><a></a>sitio1 <span class="ot">&lt;-</span> <span class="fu">head</span>(abundancia<span class="sc">$</span>Site1)</span>
+<span id="cb49-6"><a></a>sitio1</span>
+<span id="cb49-7"><a></a><span class="fu">ifelse</span>(sitio1 <span class="sc">&gt;</span> <span class="dv">20</span>, <span class="st">"abundante"</span>, <span class="st">"escasa"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "ligero" "pesado" "ligero" "pesado"
@@ -1179,10 +1218,14 @@ Diego Nieto Lugilde
 <td><code>cannot open file 'datos.csv'</code></td>
 <td>El fichero no está en esa ruta: revisa el proyecto y la carpeta</td>
 </tr>
+<tr class="odd">
+<td>Sin error, pero <code>str()</code> muestra una sola columna o números como <code>chr</code></td>
+<td>El CSV usa <code>;</code> y coma decimal: <code>sep = ";"</code>, <code>dec = ","</code></td>
+</tr>
 </tbody>
 </table>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a></a><span class="fu">Mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a></a><span class="fu">Mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error in Mean(c(1, 2, 3)): could not find function "Mean"</code></pre>
 </div>

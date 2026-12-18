@@ -229,24 +229,27 @@ Diego Nieto Lugilde
 <p><strong>Tema 2: Paquetes, gráficos y estadística descriptiva</strong></p>
 <ul>
 <li>Instalar y usar paquetes de CRAN (leer Excel)</li>
-<li>Gráficos con R base: histogramas, barras, cajas y puntos</li>
+<li>Estadística descriptiva: resumir, por grupos y ordenar</li>
+<li>Gráficos con R base: histogramas, barras y cajas</li>
 <li>Personalizar, añadir texto y leyendas, y guardar</li>
-<li>Estadística descriptiva por grupos y correlación</li>
+<li>Correlación entre dos variables</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <p><strong>Tema 3: Contraste de hipótesis</strong></p>
 <ul>
 <li>¿Qué es un contraste? Hipótesis nula, valor p y α</li>
 <li>t de Student: una muestra, dos muestras y pareada</li>
+<li>Factores y el sentido de la hipótesis</li>
 <li>Paramétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)</li>
-<li>ANOVA y test de Tukey</li>
+<li>ANOVA y test de Tukey; chi-cuadrado para recuentos</li>
 <li>Cómo informar de un resultado (también de una correlación)</li>
 </ul>
-<p><strong>Tema 4: Tidyverse</strong></p>
+<p><strong>Tema 4: Del fichero al resultado</strong></p>
 <ul>
-<li>Datos ordenados (<code>tibble</code>, <code>tidyr</code>)</li>
-<li>Manipular datos (<code>dplyr</code>)</li>
-<li>Gráficos con <code>ggplot2</code></li>
+<li>Importar y comprobar datos reales (<code>sep</code>, <code>dec</code>, <code>NA</code>)</li>
+<li>Limpiar: factores, nombres de columnas y <code>separate()</code></li>
+<li>Combinar tablas con <code>merge()</code></li>
+<li>Leer el código de <em>tidyverse</em> que te da la IA</li>
 </ul>
 </div></div>
 </section>
@@ -414,14 +417,12 @@ mean of x
 </div>
 </div></div>
 </section>
-<section id="t-de-student-hipótesis-nula" class="slide level2">
-<h2>T de Student: Hipótesis nula</h2>
-<p>Se puede especificar para realizar un análisis de una cola.</p>
+<section id="una-o-dos-colas-el-argumento-alternative" class="slide level2 smaller">
+<h2>Una o dos colas: el argumento <code>alternative</code></h2>
+<div class="columns">
+<div class="column" style="width:45%;">
 <p><a href="img/Tema3/Test_una_dos_colas.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="img/Tema3/Test_una_dos_colas.jpg"></a></p>
-</section>
-<section id="t-de-student-hipótesis-nula-1" class="slide level2">
-<h2>T de Student: Hipótesis nula</h2>
-<p>Se especifica con el argumento <code>alternative</code></p>
+</div><div class="column" style="width:55%;">
 <div class="cell columns column-output-location">
 <div class="column">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
@@ -458,6 +459,7 @@ sample estimates:
 mean of x mean of y 
  5.232830  6.008562 </code></pre>
 </div>
+</div></div>
 </div></div>
 </section>
 <section id="t-de-student-pruebas-pareadas" class="slide level2">
@@ -506,21 +508,46 @@ attr(,"conf.level")
 </div>
 </div></div>
 </section>
+<section id="factores-los-grupos-y-el-orden-de-sus-niveles" class="slide level2 smaller">
+<h2>Factores: los grupos y el orden de sus niveles</h2>
+<p>Una variable de grupos (especie, tratamiento, tipo de suelo) se guarda como <strong>factor</strong>. Sus <strong>niveles</strong> están por defecto en orden alfabético, y ese orden decide qué grupo va primero en un test y en un gráfico.</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a>suelo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"silíceo"</span>, <span class="st">"calizo"</span>, <span class="st">"calizo"</span>,</span>
+<span id="cb15-2"><a></a>           <span class="st">"silíceo"</span>, <span class="st">"arcilloso"</span>)</span>
+<span id="cb15-3"><a></a>suelo <span class="ot">&lt;-</span> <span class="fu">factor</span>(suelo)</span>
+<span id="cb15-4"><a></a><span class="fu">levels</span>(suelo)</span>
+<span id="cb15-5"><a></a></span>
+<span id="cb15-6"><a></a><span class="co"># Elegir el orden de los niveles</span></span>
+<span id="cb15-7"><a></a>suelo <span class="ot">&lt;-</span> <span class="fu">factor</span>(suelo, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"calizo"</span>,</span>
+<span id="cb15-8"><a></a>                <span class="st">"arcilloso"</span>, <span class="st">"silíceo"</span>))</span>
+<span id="cb15-9"><a></a><span class="fu">levels</span>(suelo)</span>
+<span id="cb15-10"><a></a></span>
+<span id="cb15-11"><a></a><span class="co"># Números leídos como texto: a número</span></span>
+<span id="cb15-12"><a></a><span class="fu">as.numeric</span>(<span class="fu">c</span>(<span class="st">"12.5"</span>, <span class="st">"8.3"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "arcilloso"      "calizo"         "sil&lt;U+00ED&gt;ceo"
+[1] "calizo"         "arcilloso"      "sil&lt;U+00ED&gt;ceo"
+[1] 12.5  8.3</code></pre>
+</div>
+</div></div>
+</section>
 <section id="cuidado-con-el-sentido-de-la-hipótesis" class="slide level2 smaller">
 <h2>Cuidado con el sentido de la hipótesis</h2>
 <p>Con dos vectores, <code>alternative = "greater"</code> pregunta si el <strong>primero</strong> es mayor que el <strong>segundo</strong>.</p>
 <p>Con una fórmula (<code>medida ~ grupo</code>), el “primero” es el <strong>primer nivel del factor</strong> (por defecto, por orden alfabético):</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a>peso <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="dv">10</span>), <span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="dv">12</span>))</span>
-<span id="cb15-2"><a></a>grupo <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"tratado"</span>), <span class="at">each =</span> <span class="dv">20</span>))</span>
-<span id="cb15-3"><a></a><span class="fu">levels</span>(grupo)</span>
-<span id="cb15-4"><a></a></span>
-<span id="cb15-5"><a></a><span class="co"># ¿control es MAYOR que tratado?</span></span>
-<span id="cb15-6"><a></a><span class="fu">t.test</span>(peso <span class="sc">~</span> grupo, <span class="at">alternative =</span> <span class="st">"greater"</span>)<span class="sc">$</span>p.value</span>
-<span id="cb15-7"><a></a></span>
-<span id="cb15-8"><a></a><span class="co"># ¿control es MENOR que tratado?</span></span>
-<span id="cb15-9"><a></a><span class="fu">t.test</span>(peso <span class="sc">~</span> grupo, <span class="at">alternative =</span> <span class="st">"less"</span>)<span class="sc">$</span>p.value</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a></a>peso <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="dv">10</span>), <span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="dv">12</span>))</span>
+<span id="cb17-2"><a></a>grupo <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"tratado"</span>), <span class="at">each =</span> <span class="dv">20</span>))</span>
+<span id="cb17-3"><a></a><span class="fu">levels</span>(grupo)</span>
+<span id="cb17-4"><a></a></span>
+<span id="cb17-5"><a></a><span class="co"># ¿control es MAYOR que tratado?</span></span>
+<span id="cb17-6"><a></a><span class="fu">t.test</span>(peso <span class="sc">~</span> grupo, <span class="at">alternative =</span> <span class="st">"greater"</span>)<span class="sc">$</span>p.value</span>
+<span id="cb17-7"><a></a></span>
+<span id="cb17-8"><a></a><span class="co"># ¿control es MENOR que tratado?</span></span>
+<span id="cb17-9"><a></a><span class="fu">t.test</span>(peso <span class="sc">~</span> grupo, <span class="at">alternative =</span> <span class="st">"less"</span>)<span class="sc">$</span>p.value</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "control" "tratado"
@@ -534,7 +561,7 @@ attr(,"conf.level")
 <i class="callout-icon"></i>
 </div>
 <div class="callout-content">
-<p>Escribe siempre en un comentario qué hipótesis estás comprobando y revisa con <code>levels()</code> el orden de los grupos.</p>
+<p>Escribe siempre en un comentario qué hipótesis estás comprobando y revisa con <code>levels()</code> el orden de los grupos. Para cambiarlo: <code>factor(grupo, levels = c("tratado", "control"))</code>.</p>
 </div>
 </div>
 </div>
@@ -610,6 +637,11 @@ attr(,"conf.level")
 <td>Pearson</td>
 <td>Spearman</td>
 </tr>
+<tr class="even">
+<td>Dos variables cualitativas (recuentos)</td>
+<td>—</td>
+<td>Chi-cuadrado (al final del tema)</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -641,17 +673,17 @@ attr(,"conf.level")
 <p>Con miles de datos, cualquier desviación mínima de la normal da p &lt; 0,05. Mira <strong>también</strong> el histograma y el gráfico cuantil-cuantil (<code>qqnorm()</code>): si los puntos siguen la recta, la aproximación normal es razonable.</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rt</span>(<span class="dv">4500</span>, <span class="at">df =</span> <span class="dv">10</span>)  <span class="co"># casi normal</span></span>
-<span id="cb17-2"><a></a><span class="fu">shapiro.test</span>(x)<span class="sc">$</span>p.value</span>
-<span id="cb17-3"><a></a></span>
-<span id="cb17-4"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
-<span id="cb17-5"><a></a><span class="fu">hist</span>(x)</span>
-<span id="cb17-6"><a></a><span class="fu">qqnorm</span>(x); <span class="fu">qqline</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rt</span>(<span class="dv">4500</span>, <span class="at">df =</span> <span class="dv">10</span>)  <span class="co"># casi normal</span></span>
+<span id="cb19-2"><a></a><span class="fu">shapiro.test</span>(x)<span class="sc">$</span>p.value</span>
+<span id="cb19-3"><a></a></span>
+<span id="cb19-4"><a></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb19-5"><a></a><span class="fu">hist</span>(x)</span>
+<span id="cb19-6"><a></a><span class="fu">qqnorm</span>(x); <span class="fu">qqline</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="ADR-3-Descriptive_hypothesis_files/figure-revealjs/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="ADR-3-Descriptive_hypothesis_files/figure-revealjs/unnamed-chunk-9-1.png" width="576"></a></p>
+<p><a href="ADR-3-Descriptive_hypothesis_files/figure-revealjs/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="ADR-3-Descriptive_hypothesis_files/figure-revealjs/unnamed-chunk-10-1.png" width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -675,13 +707,13 @@ attr(,"conf.level")
 <p>Lo que debe ser normal son las <strong>diferencias</strong> entre las dos medidas de cada individuo, no cada variable por separado.</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a></a>antes <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">250</span>, <span class="dv">5</span>)</span>
-<span id="cb19-2"><a></a>despues <span class="ot">&lt;-</span> antes <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">20</span>, <span class="dv">3</span>)</span>
-<span id="cb19-3"><a></a></span>
-<span id="cb19-4"><a></a>diferencias <span class="ot">&lt;-</span> despues <span class="sc">-</span> antes</span>
-<span id="cb19-5"><a></a><span class="fu">shapiro.test</span>(diferencias)</span>
-<span id="cb19-6"><a></a></span>
-<span id="cb19-7"><a></a><span class="fu">t.test</span>(despues, antes, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a></a>antes <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">250</span>, <span class="dv">5</span>)</span>
+<span id="cb21-2"><a></a>despues <span class="ot">&lt;-</span> antes <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">20</span>, <span class="dv">3</span>)</span>
+<span id="cb21-3"><a></a></span>
+<span id="cb21-4"><a></a>diferencias <span class="ot">&lt;-</span> despues <span class="sc">-</span> antes</span>
+<span id="cb21-5"><a></a><span class="fu">shapiro.test</span>(diferencias)</span>
+<span id="cb21-6"><a></a></span>
+<span id="cb21-7"><a></a><span class="fu">t.test</span>(despues, antes, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -708,15 +740,15 @@ mean difference
 <h2>¿Cómo realizo el test no paramétrico?</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
-<span id="cb21-2"><a></a><span class="fu">wilcox.test</span>(x)</span>
-<span id="cb21-3"><a></a></span>
-<span id="cb21-4"><a></a><span class="co"># Más de dos grupos: Kruskal-Wallis</span></span>
-<span id="cb21-5"><a></a>medida <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rexp</span>(<span class="dv">10</span>), <span class="fu">rexp</span>(<span class="dv">10</span>) <span class="sc">+</span> <span class="dv">1</span>,</span>
-<span id="cb21-6"><a></a>            <span class="fu">rexp</span>(<span class="dv">10</span>) <span class="sc">+</span> <span class="dv">2</span>)</span>
-<span id="cb21-7"><a></a>grupo <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>),</span>
-<span id="cb21-8"><a></a>             <span class="at">each =</span> <span class="dv">10</span>)</span>
-<span id="cb21-9"><a></a><span class="fu">kruskal.test</span>(medida <span class="sc">~</span> grupo)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
+<span id="cb23-2"><a></a><span class="fu">wilcox.test</span>(x)</span>
+<span id="cb23-3"><a></a></span>
+<span id="cb23-4"><a></a><span class="co"># Más de dos grupos: Kruskal-Wallis</span></span>
+<span id="cb23-5"><a></a>medida <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rexp</span>(<span class="dv">10</span>), <span class="fu">rexp</span>(<span class="dv">10</span>) <span class="sc">+</span> <span class="dv">1</span>,</span>
+<span id="cb23-6"><a></a>            <span class="fu">rexp</span>(<span class="dv">10</span>) <span class="sc">+</span> <span class="dv">2</span>)</span>
+<span id="cb23-7"><a></a>grupo <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>),</span>
+<span id="cb23-8"><a></a>             <span class="at">each =</span> <span class="dv">10</span>)</span>
+<span id="cb23-9"><a></a><span class="fu">kruskal.test</span>(medida <span class="sc">~</span> grupo)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -733,27 +765,16 @@ data:  medida by grupo
 Kruskal-Wallis chi-squared = 18.126, df = 2, p-value = 0.0001158</code></pre>
 </div>
 </div></div>
-</section>
-<section id="acepta-todos-los-argumentos-de-la-t-de-student" class="slide level2">
-<h2>Acepta todos los argumentos de la T de Student</h2>
-<div class="cell columns column-output-location">
-<div class="column">
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
-<span id="cb23-2"><a></a>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">6</span>, <span class="dv">1</span>)</span>
-<span id="cb23-3"><a></a></span>
-<span id="cb23-4"><a></a><span class="fu">wilcox.test</span>(x, y, </span>
-<span id="cb23-5"><a></a>            <span class="at">alternative =</span> <span class="st">"greater"</span>,</span>
-<span id="cb23-6"><a></a>            <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div><div class="column">
-<div class="cell-output cell-output-stdout">
-<pre><code>
-    Wilcoxon signed rank exact test
-
-data:  x and y
-V = 71, p-value = 0.9998
-alternative hypothesis: true location shift is greater than 0</code></pre>
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-</div></div>
+<div class="callout-content">
+<p><code>wilcox.test()</code> acepta los mismos argumentos que <code>t.test()</code>: <code>alternative</code>, <code>paired</code>, <code>mu</code> y fórmulas (<code>medida ~ grupo</code>).</p>
+</div>
+</div>
+</div>
 </section>
 <section id="vamos-a-practicar-1" class="slide level2 practica" data-background-color="#F2B705">
 <h2>Vamos a practicar</h2>
@@ -784,11 +805,11 @@ alternative hypothesis: true location shift is greater than 0</code></pre>
    aov(formula = medidas ~ grupos, data = data)
 
 Terms:
-                  grupos Residuals
-Sum of Squares  110.4589  103.3280
-Deg. of Freedom        2        27
+                   grupos Residuals
+Sum of Squares   91.49306 109.67431
+Deg. of Freedom         2        27
 
-Residual standard error: 1.956262
+Residual standard error: 2.015443
 Estimated effects may be unbalanced</code></pre>
 </div>
 </div></div>
@@ -814,8 +835,8 @@ Estimated effects may be unbalanced</code></pre>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
-grupos       2  110.5   55.23   14.43 5.46e-05 ***
-Residuals   27  103.3    3.83                     
+grupos       2  91.49   45.75   11.26 0.000278 ***
+Residuals   27 109.67    4.06                     
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -848,9 +869,9 @@ Fit: aov(formula = medidas ~ grupos, data = data)
 
 $grupos
                   diff        lwr        upr     p adj
-second-first -4.631098 -6.8002583 -2.4619369 0.0000402
-third-first  -3.010919 -5.1800799 -0.8417585 0.0052191
-third-second  1.620178 -0.5489823  3.7893391 0.1722576</code></pre>
+second-first -4.270288 -6.5050701 -2.0355051 0.0001772
+third-first  -2.352956 -4.5877387 -0.1181738 0.0375574
+third-second  1.917331 -0.3174511  4.1521138 0.1031094</code></pre>
 </div>
 </div></div>
 <div class="callout callout-warning callout-style-simple">
@@ -864,13 +885,60 @@ third-second  1.620178 -0.5489823  3.7893391 0.1722576</code></pre>
 </div>
 </div>
 </section>
-<section id="anova-leed-la-documentación-aov" class="slide level2">
-<h2>ANOVA: leed la documentación <code>?aov</code></h2>
-<ul>
-<li>Con las pruebas estadísticas, es particularmente importante leer y comprender la documentación de cada función que se utiliza</li>
-<li>Es posible que hagan algunas cosas complicadas con las opciones, y deberíais estar seguros de que hacen lo que queréis</li>
-<li>Los comportamientos predeterminados pueden cambiar (con, por ejemplo, el tamaño de la muestra)</li>
-</ul>
+<section id="variables-cualitativas-tabla-de-contingencia" class="slide level2 smaller">
+<h2>Variables cualitativas: tabla de contingencia</h2>
+<p>Cuando las dos variables son <strong>categorías</strong> (presencia/ausencia, tipo de suelo, sexo), no hay medias que comparar: se comparan <strong>recuentos</strong>. Primero, la tabla con <code>table()</code>:</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a><span class="co"># Presencia de una especie en 80 parcelas</span></span>
+<span id="cb31-2"><a></a>suelo <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"calizo"</span>, <span class="st">"silíceo"</span>),</span>
+<span id="cb31-3"><a></a>             <span class="at">each =</span> <span class="dv">40</span>)</span>
+<span id="cb31-4"><a></a>presencia <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"sí"</span>, <span class="st">"no"</span>), <span class="fu">c</span>(<span class="dv">28</span>, <span class="dv">12</span>)),</span>
+<span id="cb31-5"><a></a>               <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"sí"</span>, <span class="st">"no"</span>), <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">25</span>)))</span>
+<span id="cb31-6"><a></a></span>
+<span id="cb31-7"><a></a>tabla <span class="ot">&lt;-</span> <span class="fu">table</span>(suelo, presencia)</span>
+<span id="cb31-8"><a></a>tabla</span>
+<span id="cb31-9"><a></a></span>
+<span id="cb31-10"><a></a><span class="co"># En proporción dentro de cada suelo</span></span>
+<span id="cb31-11"><a></a><span class="fu">prop.table</span>(tabla, <span class="at">margin =</span> <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>                presencia
+suelo            no s&lt;U+00ED&gt;
+  calizo         12        28
+  sil&lt;U+00ED&gt;ceo 25        15
+                presencia
+suelo               no s&lt;U+00ED&gt;
+  calizo         0.300     0.700
+  sil&lt;U+00ED&gt;ceo 0.625     0.375</code></pre>
+</div>
+</div></div>
+</section>
+<section id="test-de-chi-cuadrado-chisq.test" class="slide level2 smaller">
+<h2>Test de chi-cuadrado: <code>chisq.test()</code></h2>
+<p>H<sub>0</sub>: la proporción de presencias es la <strong>misma</strong> en los dos tipos de suelo (las dos variables son independientes)</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a></a><span class="fu">chisq.test</span>(tabla)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pearson's Chi-squared test with Yates' continuity correction
+
+data:  tabla
+X-squared = 7.2407, df = 1, p-value = 0.007127</code></pre>
+</div>
+</div></div>
+<div class="callout callout-warning callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Si R avisa de que <em>“Chi-squared approximation may be incorrect”</em>, hay grupos con muy pocos datos esperados (menos de 5): interpreta el resultado con cautela.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="cómo-se-informa-de-un-resultado" class="slide level2 smaller">
 <h2>¿Cómo se informa de un resultado?</h2>
@@ -895,24 +963,24 @@ third-second  1.620178 -0.5489823  3.7893391 0.1722576</code></pre>
 <h2>Plantilla para interpretar un contraste</h2>
 <p>Un bloque de comentarios debajo de cada test (también en el <a href="./normas.html#plantilla" target="_blank">homework</a>):</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a><span class="co"># Pregunta: ¿difiere la altura de los pinos entre laderas norte y sur?</span></span>
-<span id="cb31-2"><a></a><span class="co"># Test: t de Student (datos normales en ambos grupos)</span></span>
-<span id="cb31-3"><a></a><span class="co"># Resultado: t = 3,2; gl = 38; p = 0,003</span></span>
-<span id="cb31-4"><a></a><span class="co"># Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur (2,3 m más)</span></span>
-<span id="cb31-5"><a></a><span class="co"># Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a></a><span class="co"># Pregunta: ¿difiere la altura de los pinos entre laderas norte y sur?</span></span>
+<span id="cb35-2"><a></a><span class="co"># Test: t de Student (datos normales en ambos grupos)</span></span>
+<span id="cb35-3"><a></a><span class="co"># Resultado: t = 3,2; gl = 38; p = 0,003</span></span>
+<span id="cb35-4"><a></a><span class="co"># Sentido y magnitud: media de 14,1 m en la ladera norte frente a 11,8 m en la sur (2,3 m más)</span></span>
+<span id="cb35-5"><a></a><span class="co"># Conclusión: los pinos son más altos en la ladera norte, más húmeda. Coincide con el boxplot.</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="vamos-a-practicar-2" class="slide level2 practica" data-background-color="#F2B705">
 <h2>Vamos a practicar</h2>
-<p>Ejercicios de clase: <a href="./ADR-3-Ejercicios.html#parte-3" target="_blank">Parte 3. ANOVA y correlación</a></p>
-<p><span class="tiempo">⏱ 15 minutos</span></p>
+<p>Ejercicios de clase: <a href="./ADR-3-Ejercicios.html#parte-3" target="_blank">Parte 3. ANOVA, chi-cuadrado y correlación</a></p>
+<p><span class="tiempo">⏱ 20 minutos</span></p>
 </section>
 <section id="ejercicios-de-casa-homeworks" class="slide level2">
 <h2>Ejercicios de casa (Homeworks)</h2>
 <ul>
 <li>En la web de la asignatura (enlace en Moodle)</li>
 <li>Entregar antes de la siguiente clase</li>
-<li><strong>Antes de la clase 4</strong>: instala <em>tidyverse</em> desde la consola con <code>install.packages("tidyverse")</code> (tarda varios minutos)</li>
+<li><strong>Antes de la clase 4</strong>: instala <em>tidyverse</em> desde la consola con <code>install.packages("tidyverse")</code> (tarda varios minutos) y descarga los datos del <a href="data/Tema 4.zip">tema 4</a></li>
 </ul>
 
 
