@@ -220,6 +220,7 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#parcelas_clima.csv" id="toc-parcelas_clima.csv" class="nav-link" data-scroll-target="#parcelas_clima.csv"><code>Parcelas_clima.csv</code></a></li>
   <li><a href="#parcelas_suelo.csv" id="toc-parcelas_suelo.csv" class="nav-link" data-scroll-target="#parcelas_suelo.csv"><code>Parcelas_suelo.csv</code></a></li>
+  <li><a href="#arboles.csv-y-parcelas_inventario.csv" id="toc-arboles.csv-y-parcelas_inventario.csv" class="nav-link" data-scroll-target="#arboles.csv-y-parcelas_inventario.csv"><code>Arboles.csv</code> y <code>Parcelas_inventario.csv</code></a></li>
   </ul></li>
   <li><a href="#datos-incluidos-en-paquetes-de-r" id="toc-datos-incluidos-en-paquetes-de-r" class="nav-link" data-scroll-target="#datos-incluidos-en-paquetes-de-r">Datos incluidos en paquetes de R</a></li>
   </ul>
@@ -264,7 +265,7 @@ Cómo descargar y organizar los datos
 <li><a href="data/Tema 1.zip" class="btn-descarga">Tema 1.zip</a> → <code>data/Tema 1/Abundance.csv</code>, <code>data/Tema 1/Traits.csv</code>…</li>
 <li><a href="data/Tema 2.zip" class="btn-descarga">Tema 2.zip</a> → <code>data/Tema 2/Mammal data.csv</code></li>
 <li><a href="data/Tema 3.zip" class="btn-descarga">Tema 3.zip</a> → <code>data/Tema 3/Maple data.csv</code>, <code>data/Tema 3/beetles.xlsx</code>…</li>
-<li><a href="data/Tema 4.zip" class="btn-descarga">Tema 4.zip</a> → <code>data/Tema 4/Parcelas_clima.csv</code>, <code>data/Tema 4/Parcelas_suelo.csv</code></li>
+<li><a href="data/Tema 4.zip" class="btn-descarga">Tema 4.zip</a> → <code>data/Tema 4/Parcelas_clima.csv</code>, <code>data/Tema 4/Parcelas_suelo.csv</code>, <code>data/Tema 4/Arboles.csv</code>…</li>
 </ul>
 <p>Así podrás leerlos con rutas relativas, por ejemplo <code>read.csv("data/Tema 1/Abundance.csv")</code>, sin usar <code>setwd()</code>.</p>
 </div>
@@ -798,7 +799,76 @@ Rasgos de las plantas (Tema 1): escala logarítmica
 </tr>
 </tbody>
 </table>
-<p>Para leerlo bien: <code>read.csv("data/Tema 4/Parcelas_suelo.csv", sep = ";", dec = ",", na.strings = "-")</code>.</p>
+</section>
+<section id="arboles.csv-y-parcelas_inventario.csv" class="level2">
+<h2 class="anchored" data-anchor-id="arboles.csv-y-parcelas_inventario.csv"><code>Arboles.csv</code> y <code>Parcelas_inventario.csv</code></h2>
+<p>Inventario forestal <strong>simulado</strong> que se usa en las diapositivas del tema 4: 150 árboles medidos en 12 parcelas. <code>Arboles.csv</code> está guardado con un Excel en español (separador <code>;</code>, decimal <code>,</code> y datos ausentes escritos como <code>s/d</code>); <code>Parcelas_inventario.csv</code> es un CSV estándar.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Fichero</th>
+<th>Significado</th>
+<th>Unidades / valores</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Parcela</code> / <code>Plot</code></td>
+<td>Los dos</td>
+<td>Código de la parcela (se llama distinto en cada fichero)</td>
+<td>Texto, <code>P01</code> a <code>P12</code></td>
+</tr>
+<tr class="even">
+<td><code>Especie</code></td>
+<td><code>Arboles.csv</code></td>
+<td>Nombre científico del árbol</td>
+<td>Texto</td>
+</tr>
+<tr class="odd">
+<td><code>Diametro</code></td>
+<td><code>Arboles.csv</code></td>
+<td>Diámetro del tronco a 1,30 m</td>
+<td>cm</td>
+</tr>
+<tr class="even">
+<td><code>Altura</code></td>
+<td><code>Arboles.csv</code></td>
+<td>Altura del árbol</td>
+<td>m</td>
+</tr>
+<tr class="odd">
+<td><code>Estado</code></td>
+<td><code>Arboles.csv</code></td>
+<td>Estado del árbol</td>
+<td>0 = vivo, 1 = seco</td>
+</tr>
+<tr class="even">
+<td><code>Orientacion</code></td>
+<td><code>Parcelas_inventario.csv</code></td>
+<td>Orientación de la ladera</td>
+<td><code>Norte</code> o <code>Sur</code></td>
+</tr>
+<tr class="odd">
+<td><code>Pendiente</code></td>
+<td><code>Parcelas_inventario.csv</code></td>
+<td>Pendiente del terreno</td>
+<td>%</td>
+</tr>
+<tr class="even">
+<td><code>Altitud</code></td>
+<td><code>Parcelas_inventario.csv</code></td>
+<td>Altitud de la parcela</td>
+<td>m</td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
 <section id="datos-incluidos-en-paquetes-de-r" class="level1">

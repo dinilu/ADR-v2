@@ -287,7 +287,7 @@ Nota
 </div>
 </div>
 </div>
-<p>En este tema vas a trabajar con las parcelas de <em>Acer campestre</em> del tema 3, pero repartidas en dos ficheros, como suele pasar con datos reales: <code>Parcelas_clima.csv</code> y <code>Parcelas_suelo.csv</code>. Descarga <a href="data/Tema 4.zip" class="btn-descarga">Tema 4.zip</a> y descomprímelo dentro de la carpeta <code>data</code> de tu proyecto, como los anteriores. Para la parte 2 también necesitas los datos del tema 1.</p>
+<p>En este tema vas a trabajar con las parcelas de <em>Acer campestre</em> del tema 3, pero repartidas en dos ficheros, como suele pasar con datos reales: <code>Parcelas_clima.csv</code> y <code>Parcelas_suelo.csv</code>. Descarga <a href="data/Tema 4.zip" class="btn-descarga">Tema 4.zip</a> y descomprímelo dentro de la carpeta <code>data</code> de tu proyecto, como los anteriores. Para la parte 2 también necesitas los datos del tema 1. El zip incluye además el inventario forestal de las diapositivas (<code>Arboles.csv</code> y <code>Parcelas_inventario.csv</code>), por si quieres reproducirlas.</p>
 <p>Para la parte 2 y la parte 4 necesitas el paquete <em>tidyverse</em>. <strong>Instálalo antes de venir a clase</strong>, una sola vez y desde la consola, con <code>install.packages("tidyverse")</code>: tarda varios minutos y en clase no hay tiempo.</p>
 <section id="parte-1" class="level1">
 <h1>Parte 1: Importar y comprobar</h1>
@@ -309,7 +309,7 @@ Pista
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>read.csv("ruta", sep = ";", dec = ",", na.strings = "-")</code>. Si una columna de números sale como <code>chr</code>, suele haber algo en ella que R no entiende como número: una coma decimal o un código de dato ausente.</p>
+<p>Cada uno de los tres argumentos corresponde a una de tus respuestas del ejercicio 1. Si una columna de números sale como <code>chr</code>, suele haber algo en ella que R no entiende como número: una coma decimal o un código de dato ausente.</p>
 </div>
 </div>
 </div>
@@ -338,7 +338,7 @@ Pista
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>factor(x, levels = c(0, 1), labels = c("Ausente", "Presente"))</code> convierte los códigos en grupos con nombre. <code>levels()</code> te dice el orden de los niveles.</p>
+<p><code>factor(x, levels = c(...), labels = c(...))</code> convierte códigos en grupos con nombre: en <code>levels</code> van los códigos tal como aparecen en los datos y en <code>labels</code>, en el mismo orden, los nombres que quieres ver. Para añadirla como columna nueva, asígnala con <code>tabla$nueva &lt;- ...</code>.</p>
 </div>
 </div>
 </div>

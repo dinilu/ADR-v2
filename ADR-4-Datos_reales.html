@@ -260,12 +260,12 @@ Diego Nieto Lugilde
 </section>
 <section id="el-flujo-de-cualquier-análisis" class="slide level2 smaller">
 <h2>El flujo de cualquier análisis</h2>
-<div class="cell" data-layout-align="default">
+<div class="cell" data-fig-height="1.6" data-layout-align="default">
 <div class="cell-output-display">
 <div>
 <p></p><figure class=""><p></p>
 <div>
-<svg width="960" height="480" viewbox="0.00 0.00 511.53 66.40" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<svg width="960" height="154" viewbox="0.00 0.00 511.53 66.40" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 62.4)">
 <polygon fill="white" stroke="transparent" points="-4,4 -4,-62.4 507.53,-62.4 507.53,4 -4,4"></polygon>
 <!-- Importar -->
@@ -334,7 +334,8 @@ Diego Nieto Lugilde
 <ul>
 <li>Ya sabéis <strong>resumir, dibujar y contrastar</strong> (temas 1 a 3)</li>
 <li>Hoy, los pasos anteriores, que son los que más tiempo llevan con datos propios</li>
-<li>Usaremos las parcelas de <em>Acer campestre</em> del tema 3, pero repartidas en <strong>dos ficheros</strong>, como suele pasar en la realidad: uno de clima y otro de suelo</li>
+<li>En las diapositivas, un <strong>inventario forestal</strong> repartido en dos ficheros, como suele pasar en la realidad: uno con los árboles y otro con las parcelas</li>
+<li>En los ejercicios haréis lo mismo con las parcelas de <em>Acer campestre</em> del tema 3, separadas en un fichero de clima y otro de suelo</li>
 </ul>
 </section></section>
 <section>
@@ -344,62 +345,56 @@ Diego Nieto Lugilde
 </section>
 <section id="primero-mira-el-fichero-por-dentro" class="slide level2 smaller">
 <h2>Primero, mira el fichero por dentro</h2>
-<p>Abre el CSV con el Bloc de notas (o en RStudio: <em>File &gt; Open File</em>) antes de leerlo</p>
-<pre><code>Parcela;pH;C_N
-Ren066;4,5;15
-Gap072;7,5;9
-PLL135;3,8;25</code></pre>
+<p>Abre el CSV con el Bloc de notas (o en RStudio: <em>File &gt; Open File</em>) antes de leerlo. Así empieza <code>Arboles.csv</code>:</p>
+<pre><code>Parcela;Especie;Diametro;Altura;Estado
+P01;Quercus suber;27,3;8,9;0
+P01;Quercus ilex;33,4;8,1;0
+P01;Quercus ilex;35;12;0</code></pre>
 <ul>
 <li>¿Qué separa las columnas? Aquí, <code>;</code></li>
 <li>¿Cómo se escriben los decimales? Aquí, con coma</li>
-<li>¿Cómo se marcan los datos que faltan? Aquí, con <code>-</code></li>
+<li>¿Cómo se marcan los datos que faltan? Hay que buscarlos: en este fichero, con <code>s/d</code> (sin dato)</li>
 </ul>
 </section>
-<section id="si-lo-lees-sin-más-sale-mal-y-sin-error" class="slide level2 smaller">
-<h2>Si lo lees sin más, sale mal (y sin error)</h2>
-<div class="cell columns column-output-location">
-<div class="column">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a>suelo <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 4/Parcelas_suelo.csv"</span>)</span>
-<span id="cb2-2"><a></a><span class="fu">str</span>(suelo)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div><div class="column">
-<div class="cell-output cell-output-stdout">
-<pre><code>'data.frame':   4523 obs. of  1 variable:
- $ Parcela.pH.C_N: chr  "5;15" "5;9" "8;25" "7;18" ...</code></pre>
-</div>
-</div></div>
-<div class="callout callout-warning callout-style-simple">
-<div class="callout-body">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-content">
-<p>R no da ningún error: lo ves solo si <strong>compruebas</strong> con <code>str()</code>. Una sola columna con <code>;</code> dentro es la señal de que falta <code>sep = ";"</code>.</p>
+<section id="si-lo-lees-sin-más-sale-mal" class="slide level2 smaller">
+<h2>Si lo lees sin más, sale mal</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a>arboles <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 4/Arboles.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in read.table(file = file, header = header, sep = sep, quote = quote, : more columns than column names</code></pre>
 </div>
 </div>
-</div>
+<ul>
+<li><code>read.csv()</code> espera comas entre columnas, y aquí las comas son los decimales: le salen más columnas en los datos que nombres en la cabecera</li>
+<li>Otras veces es peor: <strong>no hay error</strong>, pero todo queda en una sola columna con <code>;</code> dentro. Solo lo ves si <strong>compruebas</strong> con <code>str()</code></li>
+</ul>
 </section>
 <section id="sep-dec-y-na.strings" class="slide level2 smaller">
 <h2><code>sep</code>, <code>dec</code> y <code>na.strings</code></h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a>suelo <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 4/Parcelas_suelo.csv"</span>,</span>
-<span id="cb4-2"><a></a>                  <span class="at">sep =</span> <span class="st">";"</span>, <span class="at">dec =</span> <span class="st">","</span>)</span>
-<span id="cb4-3"><a></a><span class="fu">str</span>(suelo)   <span class="co"># pH sigue siendo texto: por los "-"</span></span>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a>arboles <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 4/Arboles.csv"</span>,</span>
+<span id="cb4-2"><a></a>                    <span class="at">sep =</span> <span class="st">";"</span>, <span class="at">dec =</span> <span class="st">","</span>)</span>
+<span id="cb4-3"><a></a><span class="fu">str</span>(arboles)   <span class="co"># Altura sigue siendo texto: por los "s/d"</span></span>
 <span id="cb4-4"><a></a></span>
-<span id="cb4-5"><a></a>suelo <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 4/Parcelas_suelo.csv"</span>,</span>
-<span id="cb4-6"><a></a>                  <span class="at">sep =</span> <span class="st">";"</span>, <span class="at">dec =</span> <span class="st">","</span>,</span>
-<span id="cb4-7"><a></a>                  <span class="at">na.strings =</span> <span class="st">"-"</span>)</span>
-<span id="cb4-8"><a></a><span class="fu">str</span>(suelo)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-5"><a></a>arboles <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 4/Arboles.csv"</span>,</span>
+<span id="cb4-6"><a></a>                    <span class="at">sep =</span> <span class="st">";"</span>, <span class="at">dec =</span> <span class="st">","</span>,</span>
+<span id="cb4-7"><a></a>                    <span class="at">na.strings =</span> <span class="st">"s/d"</span>)</span>
+<span id="cb4-8"><a></a><span class="fu">str</span>(arboles)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>'data.frame':   4523 obs. of  3 variables:
- $ Parcela: chr  "Ren066" "Gap072" "PLL135" "VDG26" ...
- $ pH     : chr  "4,5" "7,5" "3,8" "3,7" ...
- $ C_N    : chr  "15" "9" "25" "18" ...
-'data.frame':   4523 obs. of  3 variables:
- $ Parcela: chr  "Ren066" "Gap072" "PLL135" "VDG26" ...
- $ pH     : num  4.5 7.5 3.8 3.7 5 4.4 4 7.6 6.5 6.7 ...
- $ C_N    : int  15 9 25 18 12 17 19 10 12 8 ...</code></pre>
+<pre><code>'data.frame':   150 obs. of  5 variables:
+ $ Parcela : chr  "P01" "P01" "P01" "P01" ...
+ $ Especie : chr  "Quercus suber" "Quercus ilex" "Quercus ilex" "Pinus pinaster" ...
+ $ Diametro: num  27.3 33.4 35 34.7 15.8 35.5 48.5 36 46.6 36.1 ...
+ $ Altura  : chr  "8,9" "8,1" "12" "11,8" ...
+ $ Estado  : int  0 0 0 0 0 0 0 0 0 0 ...
+'data.frame':   150 obs. of  5 variables:
+ $ Parcela : chr  "P01" "P01" "P01" "P01" ...
+ $ Especie : chr  "Quercus suber" "Quercus ilex" "Quercus ilex" "Pinus pinaster" ...
+ $ Diametro: num  27.3 33.4 35 34.7 15.8 35.5 48.5 36 46.6 36.1 ...
+ $ Altura  : num  8.9 8.1 12 11.8 4.4 10.2 17.2 13.9 11.5 11.6 ...
+ $ Estado  : int  0 0 0 0 0 0 0 0 0 0 ...</code></pre>
 </div>
 </div></div>
 </section>
@@ -407,24 +402,24 @@ PLL135;3,8;25</code></pre>
 <h2>Comprueba siempre: dimensiones, tipos y <code>NA</code></h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>clima <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 4/Parcelas_clima.csv"</span>)</span>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>info <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 4/Parcelas_inventario.csv"</span>)</span>
 <span id="cb6-2"><a></a></span>
-<span id="cb6-3"><a></a><span class="fu">dim</span>(clima)</span>
-<span id="cb6-4"><a></a><span class="fu">dim</span>(suelo)</span>
+<span id="cb6-3"><a></a><span class="fu">dim</span>(arboles)</span>
+<span id="cb6-4"><a></a><span class="fu">dim</span>(info)</span>
 <span id="cb6-5"><a></a></span>
 <span id="cb6-6"><a></a><span class="co"># ¿Cuántos datos faltan en cada columna?</span></span>
-<span id="cb6-7"><a></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(suelo))</span>
+<span id="cb6-7"><a></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(arboles))</span>
 <span id="cb6-8"><a></a></span>
 <span id="cb6-9"><a></a><span class="co"># ¿Valores imposibles?</span></span>
-<span id="cb6-10"><a></a><span class="fu">summary</span>(suelo<span class="sc">$</span>pH)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-10"><a></a><span class="fu">summary</span>(arboles<span class="sc">$</span>Diametro)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 4523    9
-[1] 4523    3
-Parcela      pH     C_N 
-      0       2     340 
-   Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-  3.000   4.200   4.800   5.259   6.200   9.000       2 </code></pre>
+<pre><code>[1] 150   5
+[1] 12  4
+ Parcela  Especie Diametro   Altura   Estado 
+       0        0        0        9        0 
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   9.60   20.88   26.35   27.72   32.33   72.70 </code></pre>
 </div>
 </div></div>
 <div class="callout callout-tip callout-style-simple">
@@ -450,19 +445,18 @@ Parcela      pH     C_N
 </section>
 <section id="códigos-que-en-realidad-son-grupos" class="slide level2 smaller">
 <h2>Códigos que en realidad son grupos</h2>
-<p><code>Acer.campestre</code> vale 0 o 1. Para tablas, gráficos y tests es mejor un <strong>factor</strong> con nombres claros</p>
+<p><code>Estado</code> vale 0 (vivo) o 1 (seco). Para tablas, gráficos y tests es mejor un <strong>factor</strong> con nombres claros</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a>clima<span class="sc">$</span>Acer <span class="ot">&lt;-</span> <span class="fu">factor</span>(clima<span class="sc">$</span>Acer.campestre,</span>
-<span id="cb8-2"><a></a>                     <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
-<span id="cb8-3"><a></a>                     <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Ausente"</span>,</span>
-<span id="cb8-4"><a></a>                                <span class="st">"Presente"</span>))</span>
-<span id="cb8-5"><a></a><span class="fu">table</span>(clima<span class="sc">$</span>Acer)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a>arboles<span class="sc">$</span>Estado <span class="ot">&lt;-</span> <span class="fu">factor</span>(arboles<span class="sc">$</span>Estado,</span>
+<span id="cb8-2"><a></a>                         <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb8-3"><a></a>                         <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Vivo"</span>, <span class="st">"Seco"</span>))</span>
+<span id="cb8-4"><a></a><span class="fu">table</span>(arboles<span class="sc">$</span>Estado)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>
- Ausente Presente 
-    3628      895 </code></pre>
+Vivo Seco 
+ 130   20 </code></pre>
 </div>
 </div></div>
 </section>
@@ -471,14 +465,14 @@ Parcela      pH     C_N
 <p>En un fichero la columna se llama <code>Parcela</code> y en el otro <code>Plot</code>. Para unirlas, mejor que se llamen igual</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a><span class="fu">names</span>(suelo)</span>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a><span class="fu">names</span>(info)</span>
 <span id="cb10-2"><a></a></span>
-<span id="cb10-3"><a></a><span class="fu">names</span>(suelo)[<span class="fu">names</span>(suelo) <span class="sc">==</span> <span class="st">"Parcela"</span>] <span class="ot">&lt;-</span> <span class="st">"Plot"</span></span>
-<span id="cb10-4"><a></a><span class="fu">names</span>(suelo)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-3"><a></a><span class="fu">names</span>(info)[<span class="fu">names</span>(info) <span class="sc">==</span> <span class="st">"Plot"</span>] <span class="ot">&lt;-</span> <span class="st">"Parcela"</span></span>
+<span id="cb10-4"><a></a><span class="fu">names</span>(info)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "Parcela" "pH"      "C_N"    
-[1] "Plot" "pH"   "C_N" </code></pre>
+<pre><code>[1] "Plot"        "Orientacion" "Pendiente"   "Altitud"    
+[1] "Parcela"     "Orientacion" "Pendiente"   "Altitud"    </code></pre>
 </div>
 </div></div>
 </section>
@@ -488,28 +482,23 @@ Parcela      pH     C_N
 <div class="cell columns column-output-location">
 <div class="column">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb12-2"><a></a>abundancia <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/Tema 1/Abundance.csv"</span>)</span>
-<span id="cb12-3"><a></a></span>
-<span id="cb12-4"><a></a>abundancia <span class="ot">&lt;-</span> <span class="fu">separate</span>(abundancia, Species,</span>
-<span id="cb12-5"><a></a>                       <span class="at">into =</span> <span class="fu">c</span>(<span class="st">"Genus"</span>, <span class="st">"Epithet"</span>),</span>
-<span id="cb12-6"><a></a>                       <span class="at">sep =</span> <span class="st">" "</span>, <span class="at">remove =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb12-7"><a></a><span class="fu">head</span>(abundancia[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="dv">4</span>)</span>
-<span id="cb12-8"><a></a></span>
-<span id="cb12-9"><a></a><span class="fu">table</span>(abundancia<span class="sc">$</span>Genus)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-2"><a></a></span>
+<span id="cb12-3"><a></a>arboles <span class="ot">&lt;-</span> <span class="fu">separate</span>(arboles, Especie,</span>
+<span id="cb12-4"><a></a>                    <span class="at">into =</span> <span class="fu">c</span>(<span class="st">"Genero"</span>, <span class="st">"Epiteto"</span>),</span>
+<span id="cb12-5"><a></a>                    <span class="at">sep =</span> <span class="st">" "</span>, <span class="at">remove =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-6"><a></a><span class="fu">head</span>(arboles[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="dv">4</span>)</span>
+<span id="cb12-7"><a></a></span>
+<span id="cb12-8"><a></a><span class="fu">table</span>(arboles<span class="sc">$</span>Genero)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>              Species     Genus      Epithet Site1
-1   Aira caryophyllea      Aira caryophyllea    18
-2  Anagallis arvensis Anagallis     arvensis    13
-3 Baccharis pilularis Baccharis    pilularis     0
-4    Bromus carinatus    Bromus    carinatus    13
+<pre><code>  Parcela        Especie  Genero  Epiteto
+1     P01  Quercus suber Quercus    suber
+2     P01   Quercus ilex Quercus     ilex
+3     P01   Quercus ilex Quercus     ilex
+4     P01 Pinus pinaster   Pinus pinaster
 
-        Aira    Anagallis    Baccharis       Bromus    Danthonia       Daucus 
-           1            1            1            3            1            1 
-      Holcus  Hypochaeris        Linum       Lolium      Lupinus       Oxalis 
-           1            2            1            1            2            1 
-       Rumex Sisyrinchium      Sonchus    Trifolium        Vicia       Vulpia 
-           1            1            1            1            1            1 </code></pre>
+   Olea   Pinus Quercus 
+      9      50      91 </code></pre>
 </div>
 </div></div>
 </section>
@@ -518,19 +507,20 @@ Parcela      pH     C_N
 <p><code>complete.cases()</code> dice qué filas no tienen ningún <code>NA</code>. Úsalo <strong>solo con las columnas que vas a analizar</strong>: si no, pierdes filas sin motivo</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a><span class="fu">nrow</span>(suelo)</span>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a><span class="fu">nrow</span>(arboles)</span>
 <span id="cb14-2"><a></a></span>
-<span id="cb14-3"><a></a><span class="co"># Solo filas con pH</span></span>
-<span id="cb14-4"><a></a>suelo_ph <span class="ot">&lt;-</span> suelo[<span class="fu">complete.cases</span>(suelo<span class="sc">$</span>pH), ]</span>
-<span id="cb14-5"><a></a><span class="fu">nrow</span>(suelo_ph)</span>
+<span id="cb14-3"><a></a><span class="co"># Solo árboles con altura</span></span>
+<span id="cb14-4"><a></a>arboles_h <span class="ot">&lt;-</span> arboles[<span class="fu">complete.cases</span>(arboles<span class="sc">$</span>Altura), ]</span>
+<span id="cb14-5"><a></a><span class="fu">nrow</span>(arboles_h)</span>
 <span id="cb14-6"><a></a></span>
-<span id="cb14-7"><a></a><span class="co"># Filas sin ningún NA</span></span>
-<span id="cb14-8"><a></a><span class="fu">nrow</span>(suelo[<span class="fu">complete.cases</span>(suelo), ])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-7"><a></a><span class="co"># Si analizas el diámetro, no hace falta</span></span>
+<span id="cb14-8"><a></a><span class="co"># quitar nada: no tiene NA</span></span>
+<span id="cb14-9"><a></a><span class="fu">sum</span>(<span class="fu">is.na</span>(arboles<span class="sc">$</span>Diametro))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 4523
-[1] 4521
-[1] 4182</code></pre>
+<pre><code>[1] 150
+[1] 141
+[1] 0</code></pre>
 </div>
 </div></div>
 </section>
@@ -546,24 +536,20 @@ Parcela      pH     C_N
 </section>
 <section id="unir-dos-tablas-merge" class="slide level2 smaller">
 <h2>Unir dos tablas: <code>merge()</code></h2>
-<p>Las filas de los dos ficheros <strong>no están en el mismo orden</strong>: pegarlas una al lado de la otra sería un error. <code>merge()</code> las une por una columna común</p>
+<p>Cada árbol tiene el código de su parcela, pero la orientación está en el otro fichero. <code>merge()</code> une las tablas por la columna común y copia los datos de la parcela en cada uno de sus árboles</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a><span class="fu">head</span>(clima<span class="sc">$</span>Plot, <span class="dv">3</span>)</span>
-<span id="cb16-2"><a></a><span class="fu">head</span>(suelo<span class="sc">$</span>Plot, <span class="dv">3</span>)</span>
-<span id="cb16-3"><a></a></span>
-<span id="cb16-4"><a></a>parcelas <span class="ot">&lt;-</span> <span class="fu">merge</span>(clima, suelo, <span class="at">by =</span> <span class="st">"Plot"</span>)</span>
-<span id="cb16-5"><a></a><span class="fu">dim</span>(parcelas)</span>
-<span id="cb16-6"><a></a><span class="fu">head</span>(parcelas[, <span class="fu">c</span>(<span class="st">"Plot"</span>, <span class="st">"Acer"</span>, <span class="st">"pH"</span>)], <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a>datos <span class="ot">&lt;-</span> <span class="fu">merge</span>(arboles, info, <span class="at">by =</span> <span class="st">"Parcela"</span>)</span>
+<span id="cb16-2"><a></a><span class="fu">dim</span>(datos)</span>
+<span id="cb16-3"><a></a><span class="fu">head</span>(datos[, <span class="fu">c</span>(<span class="st">"Parcela"</span>, <span class="st">"Especie"</span>,</span>
+<span id="cb16-4"><a></a>               <span class="st">"Diametro"</span>, <span class="st">"Orientacion"</span>)], <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "Agt01" "Agt02" "Agt04"
-[1] "Ren066" "Gap072" "PLL135"
-[1] 4523   12
-   Plot    Acer  pH
-1 AMJ01 Ausente 3.9
-2 AMJ02 Ausente 4.1
-3 AMJ03 Ausente 3.9</code></pre>
+<pre><code>[1] 150  10
+  Parcela       Especie Diametro Orientacion
+1     P01 Quercus suber     27.3       Norte
+2     P01  Quercus ilex     33.4       Norte
+3     P01  Quercus ilex     35.0       Norte</code></pre>
 </div>
 </div></div>
 </section>
@@ -572,18 +558,17 @@ Parcela      pH     C_N
 <p><code>merge()</code> solo guarda las filas que están <strong>en las dos tablas</strong>. Si los nombres no coinciden exactamente (mayúsculas, espacios), se pierden sin aviso</p>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a><span class="fu">nrow</span>(clima); <span class="fu">nrow</span>(suelo); <span class="fu">nrow</span>(parcelas)</span>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a><span class="fu">nrow</span>(arboles); <span class="fu">nrow</span>(datos)</span>
 <span id="cb18-2"><a></a></span>
 <span id="cb18-3"><a></a><span class="co"># ¿Qué filas de una tabla no están en la otra?</span></span>
-<span id="cb18-4"><a></a><span class="fu">sum</span>(<span class="sc">!</span>clima<span class="sc">$</span>Plot <span class="sc">%in%</span> suelo<span class="sc">$</span>Plot)</span>
+<span id="cb18-4"><a></a><span class="fu">sum</span>(<span class="sc">!</span>arboles<span class="sc">$</span>Parcela <span class="sc">%in%</span> info<span class="sc">$</span>Parcela)</span>
 <span id="cb18-5"><a></a></span>
 <span id="cb18-6"><a></a><span class="co"># Para conservarlas todas (con NA donde falte)</span></span>
-<span id="cb18-7"><a></a><span class="co"># merge(clima, suelo, by = "Plot", all = TRUE)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-7"><a></a><span class="co"># merge(arboles, info, by = "Parcela", all = TRUE)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 4523
-[1] 4523
-[1] 4523
+<pre><code>[1] 150
+[1] 150
 [1] 0</code></pre>
 </div>
 </div></div>
@@ -592,12 +577,12 @@ Parcela      pH     C_N
 <h2>Y ahora, lo que ya sabéis hacer</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a><span class="fu">tapply</span>(parcelas<span class="sc">$</span>pH, parcelas<span class="sc">$</span>Acer,</span>
-<span id="cb20-2"><a></a>       median, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a><span class="fu">tapply</span>(datos<span class="sc">$</span>Diametro, datos<span class="sc">$</span>Orientacion,</span>
+<span id="cb20-2"><a></a>       median)</span>
 <span id="cb20-3"><a></a></span>
-<span id="cb20-4"><a></a><span class="fu">boxplot</span>(pH <span class="sc">~</span> Acer, <span class="at">data =</span> parcelas,</span>
-<span id="cb20-5"><a></a>        <span class="at">xlab =</span> <span class="st">"Acer campestre"</span>,</span>
-<span id="cb20-6"><a></a>        <span class="at">ylab =</span> <span class="st">"pH del suelo"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb20-4"><a></a><span class="fu">boxplot</span>(Diametro <span class="sc">~</span> Orientacion, <span class="at">data =</span> datos,</span>
+<span id="cb20-5"><a></a>        <span class="at">xlab =</span> <span class="st">"Orientación de la parcela"</span>,</span>
+<span id="cb20-6"><a></a>        <span class="at">ylab =</span> <span class="st">"Diámetro del tronco (cm)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
@@ -607,8 +592,8 @@ Parcela      pH     C_N
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code> Ausente Presente 
-     4.5      7.6 </code></pre>
+<pre><code>Norte   Sur 
+ 27.8  24.0 </code></pre>
 </div>
 </div></div>
 </section>
@@ -616,17 +601,17 @@ Parcela      pH     C_N
 <h2>… y el contraste</h2>
 <p>Dos grupos y una variable que no es normal: test de Wilcoxon (tema 3).</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a><span class="fu">wilcox.test</span>(pH <span class="sc">~</span> Acer, <span class="at">data =</span> parcelas)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a><span class="fu">wilcox.test</span>(Diametro <span class="sc">~</span> Orientacion, <span class="at">data =</span> datos)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Wilcoxon rank sum test with continuity correction
 
-data:  pH by Acer
-W = 11920, p-value &lt; 2.2e-16
+data:  Diametro by Orientacion
+W = 3773.5, p-value = 0.0002955
 alternative hypothesis: true location shift is not equal to 0</code></pre>
 </div>
 </div>
-<p>El pH es más alto en las parcelas con <em>Acer campestre</em> (mediana 7,6 frente a 4,5).</p>
+<p>Los árboles de las parcelas orientadas al sur tienen troncos más delgados (mediana 24,0 cm frente a 27,8 cm).</p>
 </section>
 <section id="vamos-a-practicar-2" class="slide level2 practica" data-background-color="#F2B705">
 <h2>Vamos a practicar</h2>
@@ -658,15 +643,15 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb25-2"><a></a></span>
 <span id="cb25-3"><a></a><span class="co"># R base</span></span>
-<span id="cb25-4"><a></a><span class="fu">round</span>(<span class="fu">mean</span>(parcelas<span class="sc">$</span>pH, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>)</span>
+<span id="cb25-4"><a></a><span class="fu">round</span>(<span class="fu">mean</span>(datos<span class="sc">$</span>Altura, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>)</span>
 <span id="cb25-5"><a></a></span>
-<span id="cb25-6"><a></a><span class="co"># Con tubería: se lee "toma el pH,</span></span>
+<span id="cb25-6"><a></a><span class="co"># Con tubería: se lee "toma la altura,</span></span>
 <span id="cb25-7"><a></a><span class="co"># y después la media, y después redondea"</span></span>
-<span id="cb25-8"><a></a>parcelas<span class="sc">$</span>pH <span class="sc">|&gt;</span> <span class="fu">mean</span>(<span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb25-8"><a></a>datos<span class="sc">$</span>Altura <span class="sc">|&gt;</span> <span class="fu">mean</span>(<span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 5.3
-[1] 5.3</code></pre>
+<pre><code>[1] 8.9
+[1] 8.9</code></pre>
 </div>
 </div></div>
 </section>
@@ -687,14 +672,14 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>filter(datos, pH &gt; 7)</code></td>
+<td><code>filter(datos, Altura &gt; 10)</code></td>
 <td>Filas que cumplen una condición</td>
-<td><code>datos[datos$pH &gt; 7, ]</code></td>
+<td><code>datos[datos$Altura &gt; 10, ]</code></td>
 </tr>
 <tr class="even">
-<td><code>select(datos, Plot, pH)</code></td>
+<td><code>select(datos, Parcela, Altura)</code></td>
 <td>Elegir columnas</td>
-<td><code>datos[, c("Plot", "pH")]</code></td>
+<td><code>datos[, c("Parcela", "Altura")]</code></td>
 </tr>
 <tr class="odd">
 <td><code>mutate(datos, nuevo = a - b)</code></td>
@@ -702,24 +687,24 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <td><code>datos$nuevo &lt;- datos$a - datos$b</code></td>
 </tr>
 <tr class="even">
-<td><code>arrange(datos, desc(pH))</code></td>
+<td><code>arrange(datos, desc(Altura))</code></td>
 <td>Ordenar filas</td>
-<td><code>datos[order(datos$pH, decreasing = TRUE), ]</code></td>
+<td><code>datos[order(datos$Altura, decreasing = TRUE), ]</code></td>
 </tr>
 <tr class="odd">
-<td><code>group_by(datos, Acer)</code> + <code>summarize(m = mean(pH))</code></td>
+<td><code>group_by(datos, Estado)</code> + <code>summarize(m = mean(Diametro))</code></td>
 <td>Resumir por grupos</td>
-<td><code>tapply(datos$pH, datos$Acer, mean)</code></td>
+<td><code>tapply(datos$Diametro, datos$Estado, mean)</code></td>
 </tr>
 <tr class="even">
-<td><code>count(datos, Acer)</code></td>
+<td><code>count(datos, Estado)</code></td>
 <td>Contar por grupos</td>
-<td><code>table(datos$Acer)</code></td>
+<td><code>table(datos$Estado)</code></td>
 </tr>
 <tr class="odd">
-<td><code>left_join(a, b, by = "Plot")</code></td>
+<td><code>left_join(a, b, by = "Parcela")</code></td>
 <td>Unir tablas</td>
-<td><code>merge(a, b, by = "Plot", all.x = TRUE)</code></td>
+<td><code>merge(a, b, by = "Parcela", all.x = TRUE)</code></td>
 </tr>
 </tbody>
 </table>
@@ -728,22 +713,22 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <h2>Un ejemplo típico de la IA, línea a línea</h2>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a></a>parcelas <span class="sc">|&gt;</span></span>
-<span id="cb27-2"><a></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(pH)) <span class="sc">|&gt;</span>        <span class="co"># quita filas sin pH</span></span>
-<span id="cb27-3"><a></a>  <span class="fu">group_by</span>(Acer) <span class="sc">|&gt;</span>            <span class="co"># un grupo por Acer</span></span>
-<span id="cb27-4"><a></a>  <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>(),           <span class="co"># nº de parcelas</span></span>
-<span id="cb27-5"><a></a>            <span class="at">ph =</span> <span class="fu">median</span>(pH))   <span class="co"># mediana de pH</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a></a>datos <span class="sc">|&gt;</span></span>
+<span id="cb27-2"><a></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Altura)) <span class="sc">|&gt;</span>   <span class="co"># quita filas sin altura</span></span>
+<span id="cb27-3"><a></a>  <span class="fu">group_by</span>(Estado) <span class="sc">|&gt;</span>         <span class="co"># un grupo por estado</span></span>
+<span id="cb27-4"><a></a>  <span class="fu">summarize</span>(<span class="at">n =</span> <span class="fu">n</span>(),          <span class="co"># nº de árboles</span></span>
+<span id="cb27-5"><a></a>            <span class="at">altura =</span> <span class="fu">median</span>(Altura))  <span class="co"># mediana</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 x 3
-  Acer         n    ph
-  &lt;fct&gt;    &lt;int&gt; &lt;dbl&gt;
-1 Ausente   3626   4.5
-2 Presente   895   7.6</code></pre>
+<pre><code># A tibble: 2 × 3
+  Estado     n altura
+  &lt;fct&gt;  &lt;int&gt;  &lt;dbl&gt;
+1 Vivo     123   8.5 
+2 Seco      18   7.15</code></pre>
 </div>
 </div></div>
 <blockquote>
-<p>Lo mismo en R base: <code>table()</code> y <code>tapply()</code> sobre las filas con pH. Comprueba siempre que las dos versiones dan el mismo resultado.</p>
+<p>Lo mismo en R base: <code>table()</code> y <code>tapply()</code> sobre las filas con altura. Comprueba siempre que las dos versiones dan el mismo resultado.</p>
 </blockquote>
 </section>
 <section id="y-un-gráfico-con-ggplot2" class="slide level2 smaller">
@@ -753,10 +738,11 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <div class="column">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb29-2"><a></a></span>
-<span id="cb29-3"><a></a><span class="fu">ggplot</span>(parcelas, <span class="fu">aes</span>(<span class="at">x =</span> Acer, <span class="at">y =</span> pH)) <span class="sc">+</span></span>
-<span id="cb29-4"><a></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb29-5"><a></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Acer campestre"</span>,</span>
-<span id="cb29-6"><a></a>       <span class="at">y =</span> <span class="st">"pH del suelo"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb29-3"><a></a><span class="fu">ggplot</span>(datos, <span class="fu">aes</span>(<span class="at">x =</span> Orientacion,</span>
+<span id="cb29-4"><a></a>                  <span class="at">y =</span> Diametro)) <span class="sc">+</span></span>
+<span id="cb29-5"><a></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb29-6"><a></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Orientación de la parcela"</span>,</span>
+<span id="cb29-7"><a></a>       <span class="at">y =</span> <span class="st">"Diámetro del tronco (cm)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
@@ -767,7 +753,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </div>
 </div></div>
 <blockquote>
-<p>Es el mismo gráfico que <code>boxplot(pH ~ Acer, data = parcelas, ...)</code>.</p>
+<p>Es el mismo gráfico que el <code>boxplot()</code> de antes.</p>
 </blockquote>
 </section>
 <section id="vamos-a-practicar-3" class="slide level2 practica" data-background-color="#F2B705">

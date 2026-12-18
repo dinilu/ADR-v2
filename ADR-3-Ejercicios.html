@@ -360,22 +360,6 @@ Pista
 <ol start="4" type="a">
 <li><span class="badge-ampliacion">Ampliación</span> Repite el análisis con <code>bill_depth_mm</code> y <code>flipper_length_mm</code>.</li>
 </ol>
-</div>
-<div class="ejercicio">
-<p><strong>2. ¿Es igual la proporción de machos y hembras en las tres especies de pingüinos?</strong></p>
-<ol type="a">
-<li>Usa <code>table()</code> para hacer la tabla de contingencia de especie (<code>species</code>) y sexo (<code>sex</code>), y <code>prop.table()</code> para verla en proporciones dentro de cada especie.</li>
-<li>Usa <code>chisq.test()</code> para contrastar si la proporción de sexos es la misma en las tres especies. Escribe la hipótesis nula y tu conclusión.</li>
-<li><span class="badge-ampliacion">Ampliación</span> Haz lo mismo con especie e isla (<code>island</code>). ¿Qué te dice el aviso que da R, si aparece?</li>
-</ol>
-</div>
-<div class="ejercicio ampliacion">
-<p><strong>3. <span class="badge-ampliacion">Ampliación</span> Usando el conjunto de datos de los pingüinos:</strong></p>
-<ol type="a">
-<li>Usa la función <code>cor()</code> para medir la correlación entre las cuatro variables (v.gr. <code>bill_length_mm</code>, <code>bill_depth_mm</code>, <code>flipper_length_mm</code> y <code>body_mass_g</code>).</li>
-<li>Para la pareja de variables con la correlación más alta, usa <code>cor.test()</code> para comprobar si es significativa, dibuja su gráfico de dispersión y añade un texto con el coeficiente de correlación.</li>
-<li><span class="badge-ampliacion">Ampliación</span> Haz lo mismo con el resto de parejas de variables.</li>
-</ol>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -387,6 +371,54 @@ Pista
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Haz un <code>aov()</code> para cada variable, con el mismo tipo de fórmula que usabas en <code>boxplot()</code>: <code>variable ~ grupo</code>. Guarda el resultado en un objeto, porque tanto <code>summary()</code> como <code>TukeyHSD()</code> se aplican sobre ese objeto.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="ejercicio">
+<p><strong>2. ¿Es igual la proporción de machos y hembras en las tres especies de pingüinos?</strong></p>
+<ol type="a">
+<li>Usa <code>table()</code> para hacer la tabla de contingencia de especie (<code>species</code>) y sexo (<code>sex</code>), y <code>prop.table()</code> para verla en proporciones dentro de cada especie.</li>
+<li>Usa <code>chisq.test()</code> para contrastar si la proporción de sexos es la misma en las tres especies. Escribe la hipótesis nula y tu conclusión.</li>
+<li><span class="badge-ampliacion">Ampliación</span> Haz lo mismo con especie e isla (<code>island</code>). ¿Qué te dice el aviso que da R, si aparece?</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>table(x, y)</code> cruza dos variables: la primera va en las filas y la segunda en las columnas. En <code>prop.table()</code>, el argumento <code>margin</code> decide si las proporciones suman 1 por filas (<code>margin = 1</code>) o por columnas (<code>margin = 2</code>); sin él, se calculan sobre el total. Piensa cuál necesitas para comparar especies. <code>chisq.test()</code> se aplica sobre la tabla de recuentos, no sobre la de proporciones.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="ejercicio ampliacion">
+<p><strong>3. <span class="badge-ampliacion">Ampliación</span> Usando el conjunto de datos de los pingüinos:</strong></p>
+<ol type="a">
+<li>Usa la función <code>cor()</code> para medir la correlación entre las cuatro variables (v.gr. <code>bill_length_mm</code>, <code>bill_depth_mm</code>, <code>flipper_length_mm</code> y <code>body_mass_g</code>).</li>
+<li>Para la pareja de variables con la correlación más alta, usa <code>cor.test()</code> para comprobar si es significativa, dibuja su gráfico de dispersión y añade un texto con el coeficiente de correlación.</li>
+<li><span class="badge-ampliacion">Ampliación</span> Haz lo mismo con el resto de parejas de variables.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Hay datos ausentes (<code>NA</code>) en <code>penguins</code>. Mira la ayuda de <code>cor()</code> (argumento <code>use</code>) para calcular las correlaciones sin ellos. Para añadir texto a un gráfico existente usa <code>text(x, y, labels)</code> o <code>legend()</code>.</p>
 </div>

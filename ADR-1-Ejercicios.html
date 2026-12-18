@@ -356,7 +356,11 @@ Pista
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Aquí tendrás que combinar el uso de varias funciones. Por un lado los operadores condicionales (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>…) permiten realizar una comprobación sobre todos los valores de un vector. El resultado es un vector de valores lógicos (<code>TRUE</code> o <code>FALSE</code>) dependiendo de si cada elemento cumple la condición, o no. Posteriormente, podrás usar la función <code>which()</code>, que al pasarle un vector de valores lógicos, nos dice que posiciones de dicho vector son <code>TRUE</code>. Esto nos permite generar un índice, al que solemos llamar <code>i</code>, con las posiciones de los valores que nos interesan. Una vez que tengas ese índice, sólo necesitas usarlo dentro de un corchete (<code>[]</code>) para extraer los valores de las posiciones de interés.</p>
+<ul>
+<li>Para que <code>país</code> sea categórico, crea el vector de texto y conviértelo con <code>factor()</code>.</li>
+<li>Las operaciones con vectores se hacen elemento a elemento: si <code>peso</code> y <code>altura</code> tienen 15 valores, una sola fórmula calcula los 15 IMC a la vez.</li>
+<li>Una condición (<code>&gt;</code>, <code>&lt;</code>, <code>==</code>…) sobre un vector devuelve <code>TRUE</code> o <code>FALSE</code> para cada elemento. <code>which()</code> te dice en qué posiciones hay <code>TRUE</code>, y esas posiciones se usan dentro de <code>[]</code> para extraer los valores de otro vector.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -401,7 +405,7 @@ Pista
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Aquí deberás usar la función <code>data.frame()</code>. Esta función acepta como argumentos vectores con un nombre. La forma de especificarlos es la siguiente: <code>data.frame(nombre = vector)</code>. Puedes especificar tantos argumentos como necesites: <code>data.frame(nombre1 = vector1, nombre2 = vector2, nombre3 = vector3)</code>. Recuerda que para extraer la información de las columnas de un <em>data frame</em>, puedes usar tanto corchetes (<code>[]</code>), como <code>$</code>.</p>
+<p>Aquí deberás usar la función <code>data.frame()</code>. Esta función acepta como argumentos vectores con un nombre. La forma de especificarlos es la siguiente: <code>data.frame(nombre = vector)</code>. Puedes especificar tantos argumentos como necesites: <code>data.frame(nombre1 = vector1, nombre2 = vector2, nombre3 = vector3)</code>. Recuerda que para extraer la información de las columnas de un <em>data frame</em>, puedes usar tanto corchetes (<code>[]</code>), como <code>$</code>. Si asignas un valor a una columna que no existe (<code>tabla$nueva &lt;- ...</code>), R la crea.</p>
 </div>
 </div>
 </div>
@@ -420,7 +424,7 @@ Pista
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Para filtrar filas, la condición va antes de la coma: <code>datos[datos$IMC &gt; 25, ]</code>. Para elegir columnas, sus nombres van después de la coma: <code>datos[filas, c("nombres", "IMC")]</code>. <code>x %in% c("A", "B")</code> devuelve <code>TRUE</code> para los elementos de <code>x</code> que son <code>"A"</code> o <code>"B"</code>.</p>
+<p>Dentro de los corchetes de un <em>data frame</em>, lo que va <strong>antes de la coma</strong> elige filas y lo que va <strong>después</strong> elige columnas: <code>tabla[condición, ]</code> se queda con las filas que cumplen la condición, y <code>tabla[filas, c("columna1", "columna2")]</code> con esas columnas. <code>x %in% c("A", "B")</code> devuelve <code>TRUE</code> para los elementos de <code>x</code> que son <code>"A"</code> o <code>"B"</code>.</p>
 </div>
 </div>
 </div>
@@ -443,7 +447,7 @@ Pista
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Usa la función <code>read.csv(path)</code>, donde <code>path</code> indica la ubicación del archivo en el disco duro y este argumento se introduce como una cadena de texto (entre comillas). Ten en cuenta que los datos se leen en la memoria RAM del ordenador para que R trabaje con ellos. Los cambios que realices en los datos se almacenan solo en la memoria (NO alteran el archivo de datos original). Esta función devuelve un <em>data frame</em>. Desde la versión 4.0 de R, las columnas de texto se leen como <code>character</code> y ya no se convierten en <code>factor</code>, así que no necesitas la opción <code>as.is = T</code> que verás en código antiguo. Usa rutas relativas a la carpeta de tu proyecto (por ejemplo, <code>"data/Tema 1/Abundance.csv"</code>), nunca rutas absolutas del tipo <code>"C:/Users/..."</code>.</p>
+<p><code>read.csv("ruta")</code> lee el fichero y devuelve un <em>data frame</em>; guárdalo en un objeto con <code>&lt;-</code>. Escribe la ruta entre comillas y relativa a la carpeta de tu proyecto (empieza por <code>"data/..."</code>), nunca del tipo <code>"C:/Users/..."</code>. Lo que cambies después en R no modifica el fichero original.</p>
 </div>
 </div>
 </div>
@@ -490,7 +494,11 @@ Pista
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La función <code>which(x)</code> devuelve los índices de los elementos de <code>x</code> que son <code>TRUE</code>. Nota que <code>x</code> debe ser un vector o matriz de tipo <em>logic</em> (i.e.&nbsp;todos los valores son <code>TRUE</code> o <code>FALSE</code>).</p>
+<p>La función <code>which(x)</code> devuelve las posiciones de los elementos de <code>x</code> que son <code>TRUE</code> (<code>x</code> tiene que ser lógico, es decir, <code>TRUE</code> o <code>FALSE</code>).</p>
+<ul>
+<li><em>Lupinus bicolor</em> es una <strong>fila</strong> de la tabla: localízala con una condición sobre la columna <code>Species</code> y deja fuera esa misma columna, que no es numérica.</li>
+<li><code>which()</code> devuelve posiciones, no nombres. Para ver qué sitios o qué especies son, usa esas posiciones dentro de <code>[]</code> sobre los nombres de las columnas o sobre la columna <code>Species</code>.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -509,7 +517,7 @@ Pista
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La función <code>ifelse(test, yes, no)</code> comprueba una condición (<code>test</code>) y si se cumple devuelve el valor especificado en el argumento <code>yes</code>. Si la condición no se cumple, devuelve el valor especificado en el argumento <code>no</code>. Las condiciones se especifican con los operadores lógicos (v.gr. <code>&gt;</code>) de la siguiente manera: <code>vector &gt; 25</code> lo que comparará cada valor del objeto <code>vector</code> y lo compara con 25, devolviendo <code>TRUE</code> o <code>FALSE</code> en cada caso dependiendo del resultado de la comparación. Por tanto, el resultado de la función es otro vector de la misma longitud pero de tipo lógico.</p>
+<p>Igual que en el ejercicio 2, deja fuera la columna <code>Species</code>. La función <code>ifelse(test, yes, no)</code> comprueba una condición (<code>test</code>) y si se cumple devuelve el valor especificado en el argumento <code>yes</code>. Si la condición no se cumple, devuelve el valor especificado en el argumento <code>no</code>. Las condiciones se especifican con los operadores lógicos (v.gr. <code>&gt;</code>) de la siguiente manera: <code>vector &gt; 25</code> lo que comparará cada valor del objeto <code>vector</code> y lo compara con 25, devolviendo <code>TRUE</code> o <code>FALSE</code> en cada caso dependiendo del resultado de la comparación. Por tanto, el resultado de la función es otro vector de la misma longitud pero de tipo lógico.</p>
 </div>
 </div>
 </div>
@@ -537,7 +545,7 @@ Pista
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La función <code>write.csv(x, file)</code> te permitirá guardar el objeto <code>x</code> con el nombre especificado en <code>file</code>. Al tratarse de un nombre de fichero se especifica entre comillas <code>file = "fichero.csv"</code>.</p>
+<p>La función <code>write.csv(x, file)</code> te permitirá guardar el objeto <code>x</code> con el nombre especificado en <code>file</code>. Al tratarse de un nombre de fichero se especifica entre comillas <code>file = "fichero.csv"</code>. Añade <code>row.names = FALSE</code>: si no, R guarda también una primera columna con los números de fila, y al volver a leer el fichero todas las columnas quedan desplazadas.</p>
 </div>
 </div>
 </div>

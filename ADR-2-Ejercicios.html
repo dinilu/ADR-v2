@@ -21,40 +21,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -332,7 +298,7 @@ Pista
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>tapply(variable, grupo, función)</code> aplica la función a la variable por separado en cada grupo. Hay pingüinos sin dato de masa corporal (<code>NA</code>): añade <code>na.rm = TRUE</code> al final, <code>tapply(penguins$body_mass_g, penguins$species, mean, na.rm = TRUE)</code>.</p>
+<p><code>tapply(variable, grupo, función)</code> aplica la función a la variable por separado en cada grupo. Hay pingüinos sin dato de masa corporal (<code>NA</code>): si el resultado sale <code>NA</code>, añade <code>na.rm = TRUE</code> como último argumento.</p>
 </div>
 </div>
 </div>
@@ -351,7 +317,7 @@ Pista
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>sort(table(x), decreasing = TRUE)</code> ordena los recuentos. <code>order()</code> devuelve las <strong>posiciones</strong> de las filas en el orden pedido, así que se usa dentro de los corchetes, antes de la coma: <code>penguins[order(penguins$body_mass_g, decreasing = TRUE), c("species", "sex", "body_mass_g")]</code>. Con <code>head(..., 3)</code> te quedas con las tres primeras filas.</p>
+<p><code>sort()</code> ordena los valores, y con <code>decreasing = TRUE</code> lo hace de mayor a menor. <code>order()</code> no devuelve los valores, sino las <strong>posiciones</strong> de las filas en el orden pedido; por eso se usa dentro de los corchetes, antes de la coma: <code>tabla[order(tabla$columna), ]</code>. Después de la coma puedes elegir las columnas que quieres ver, y con <code>head(..., 3)</code> te quedas con las tres primeras filas.</p>
 </div>
 </div>
 </div>
@@ -492,7 +458,7 @@ Pista
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Hay varias funciones (<code>points(x, y)</code>, <code>segments(x0, y0, x1, y1)</code>, <code>arrows(x0, y0, x1, y1)</code>, <code>polygon(x, y)</code>), que en lugar de generar gráficos nuevos, dibuja puntos, segmentos de línea, flechas o polígonos en el último gráfico que se haya generado. <code>legend()</code> añade la leyenda, como en las diapositivas.</p>
+<p>Hay funciones que, en lugar de generar un gráfico nuevo, añaden elementos al último que se haya dibujado: <code>points(x, y)</code> añade puntos, <code>abline()</code> líneas y <code>legend()</code> la leyenda, como en las diapositivas. Elige un color distinto (<code>col</code>) para cada serie y usa los mismos en la leyenda.</p>
 </div>
 </div>
 </div>
@@ -511,26 +477,13 @@ Pista
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Los cambios que haces con <code>par()</code> se quedan activos para todos los gráficos siguientes hasta que los deshagas. Puedes volver a un solo gráfico con <code>par(mfrow = c(1, 1))</code>, o guardar la configuración original antes de cambiarla y restaurarla al final:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))  <span class="co"># op guarda la configuración anterior</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(y)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(w)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)                     <span class="co"># vuelve a la configuración anterior</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
+<p>Piensa en qué hace <code>par()</code> con los gráficos que vienen <strong>después</strong>. Repasa la diapositiva <em>Cuidado: los cambios de <code>par()</code> se quedan activos</em>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="ejercicio ampliacion">
 <p><strong>6. <span class="badge-ampliacion">Ampliación</span> Con los datos de mamíferos, dibuja las coordenadas geográficas de los puntos (<code>Longitud</code> y <code>Latitud</code>) con cuadrados cuyo tamaño dependa del número de especies de mamíferos: más pequeños donde hay menos especies y más grandes donde hay más.</strong></p>
-</div>
-</section>
-<section id="parte-5" class="level1">
-<h1>Parte 5: Guardar gráficos</h1>
-<div class="badge-tiempo"><i class="bi bi-clock"></i>5 minutos en clase</div>
-<div class="ejercicio">
-<p><strong>1. Guarda el gráfico resultante del ejercicio 4 de la parte 4 en un archivo de tipo <code>.png</code> dentro de una carpeta <code>figuras/</code> de tu proyecto.</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -542,6 +495,29 @@ Pista
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>cex</code> no tiene por qué ser un único número: si le das un vector, cada punto tendrá su propio tamaño. Pero la riqueza tiene valores demasiado grandes para usarlos tal cual como <code>cex</code>: transfórmala antes a un rango razonable (por ejemplo, entre 0 y 3). Para los cuadrados, busca el <code>pch</code> adecuado.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="parte-5" class="level1">
+<h1>Parte 5: Guardar gráficos</h1>
+<div class="badge-tiempo"><i class="bi bi-clock"></i>5 minutos en clase</div>
+<div class="ejercicio">
+<p><strong>1. Guarda el gráfico resultante del ejercicio 4 de la parte 4 en un archivo de tipo <code>.png</code> dentro de una carpeta <code>figuras/</code> de tu proyecto.</strong></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Funciona igual que <code>pdf()</code>, que viste en clase: abre el fichero con <code>png("figuras/mi_figura.png")</code>, dibuja el gráfico (todas las líneas, incluidos <code>points()</code>, <code>abline()</code> y <code>legend()</code>) y ciérralo con <code>dev.off()</code>. Si la carpeta <code>figuras/</code> no existe, créala antes desde el panel <em>Files</em> de RStudio.</p>
 </div>
@@ -558,7 +534,7 @@ Pista
 <div class="ejercicio">
 <p><strong>2. Con los datos <code>penguins</code>, calcula la correlación entre la longitud del pico (<code>bill_length_mm</code>) y la masa corporal (<code>body_mass_g</code>), y dibuja su gráfico de dispersión con los ejes en castellano y con unidades. ¿Qué pasa si no tienes en cuenta los <code>NA</code>?</strong></p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -567,9 +543,9 @@ Pista
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Con datos ausentes, <code>cor()</code> devuelve <code>NA</code>. Usa <code>cor(x, y, use = "complete.obs")</code> para calcularla solo con las filas que tienen los dos valores.</p>
+<p>Si el resultado te sorprende, piensa en los datos ausentes de <code>penguins</code> y busca en la ayuda de <code>cor()</code> (<code>?cor</code>) el argumento <code>use</code>.</p>
 </div>
 </div>
 </div>
