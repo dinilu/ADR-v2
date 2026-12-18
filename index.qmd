@@ -21,7 +21,7 @@ Cuatro clases de dos horas para aprender a leer datos, hacer gráficos y contras
 3. Descarga [Tema 1.zip](data/Tema 1.zip) y descomprímelo dentro de `data`. Debe quedar la carpeta `data/Tema 1/` con los ficheros dentro.
 4. Comprueba que todo está bien: abre el proyecto y ejecuta en la consola `read.csv("data/Tema 1/Traits.csv")`. Si ves una tabla, está listo. Si da error, revisa los nombres de las carpetas.
 
-Haz lo mismo con [Tema 2.zip](data/Tema 2.zip) antes de la clase 2 y con [Tema 3.zip](data/Tema 3.zip) antes de la clase 3.
+Haz lo mismo con [Tema 2.zip](data/Tema 2.zip) antes de la clase 2, con [Tema 3.zip](data/Tema 3.zip) antes de la clase 3 y con [Tema 4.zip](data/Tema 4.zip) antes de la clase 4.
 :::
 
 Antes de empezar, lee [cómo trabajar y entregar](normas.qmd){target="_blank"} (evaluación, lista "antes de entregar", uso de IA y cómo interpretar un test). Las variables y unidades de todos los ficheros están en el [diccionario de datos](datos.qmd){target="_blank"}.
@@ -80,12 +80,12 @@ Hipótesis nula y valor p, t de Student, tests no paramétricos, ANOVA y cómo i
 [`<i class="bi bi-4-circle-fill"></i>`{=html}CLASE 4]{.sesion-num}
 :::
 ::: {.sesion-body}
-### Introducción a Tidyverse {.unlisted}
+### Del fichero al resultado {.unlisted}
 
-Datos ordenados con `tidyr`, manipular tablas con `dplyr` y gráficos con `ggplot2`. Usa los datos de los temas 1 y 3.
+Importar y comprobar datos reales, limpiarlos, combinar tablas y leer el código de *tidyverse* que te da la IA.
 
 ::: {.sesion-botones}
-[Presentación](ADR-4-Tidyverse.qmd){.btn .btn-sm .btn-uco target="_blank"} [Ejercicios](ADR-4-Ejercicios.qmd){.btn .btn-sm .btn-uco-outline target="_blank"} [Homeworks](ADR-4-Homeworks.qmd){.btn .btn-sm .btn-uco-outline target="_blank"}
+[Presentación](ADR-4-Datos_reales.qmd){.btn .btn-sm .btn-uco target="_blank"} [Ejercicios](ADR-4-Ejercicios.qmd){.btn .btn-sm .btn-uco-outline target="_blank"} [Homeworks](ADR-4-Homeworks.qmd){.btn .btn-sm .btn-uco-outline target="_blank"} [Datos](data/Tema 4.zip)
 :::
 :::
 :::

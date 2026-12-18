@@ -33,9 +33,10 @@ editor: source
 **Tema 2: Paquetes, gráficos y estadística descriptiva**
 
 * Instalar y usar paquetes de CRAN (leer Excel)
-* Gráficos con R base: histogramas, barras, cajas y puntos
+* Estadística descriptiva: resumir, por grupos y ordenar
+* Gráficos con R base: histogramas, barras y cajas
 * Personalizar, añadir texto y leyendas, y guardar
-* Estadística descriptiva por grupos y correlación
+* Correlación entre dos variables
 :::
 
 ::: {.column width="50%"}
@@ -43,15 +44,17 @@ editor: source
 
 * ¿Qué es un contraste? Hipótesis nula, valor p y α
 * t de Student: una muestra, dos muestras y pareada
+* Factores y el sentido de la hipótesis
 * Paramétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)
-* ANOVA y test de Tukey
+* ANOVA y test de Tukey; chi-cuadrado para recuentos
 * Cómo informar de un resultado (también de una correlación)
 
-**Tema 4: Tidyverse**
+**Tema 4: Del fichero al resultado**
 
-* Datos ordenados (`tibble`, `tidyr`)
-* Manipular datos (`dplyr`)
-* Gráficos con `ggplot2`
+* Importar y comprobar datos reales (`sep`, `dec`, `NA`)
+* Limpiar: factores, nombres de columnas y `separate()`
+* Combinar tablas con `merge()`
+* Leer el código de *tidyverse* que te da la IA
 :::
 ::::
 
@@ -121,13 +124,6 @@ datos <- read.xlsx("data/mis_datos.xlsx", sheet = 1)
 ```
 
 
-## ¿Puedo encontrar paquetes en algún otro sitio? {.smaller}
-
-Sí. Hay paquetes fuera de CRAN, en sitios como GitHub o GitLab (se instalan con `devtools::install_github()`). En este curso **solo usaremos paquetes de CRAN**.
-
-![](img/Tema2/GitHub.png)
-
-
 ## Vamos a practicar {.practica background-color="#F2B705"}
 
 Ejercicios de clase: [Parte 1. Paquetes](ADR-2-Ejercicios.qmd#parte-1){target="_blank"}
@@ -135,7 +131,80 @@ Ejercicios de clase: [Parte 1. Paquetes](ADR-2-Ejercicios.qmd#parte-1){target="_
 [⏱ 5 minutos]{.tiempo}
 
 
-# Graficado {background-color="#1B1449"}
+# Estadística descriptiva {background-color="#1B1449"}
+
+## Resumir una variable numérica {.smaller}
+
+Antes de cualquier gráfico o test, mira los números: centro, dispersión y extremos
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+library(palmerpenguins)
+masa <- penguins$body_mass_g
+
+mean(masa, na.rm = TRUE)
+median(masa, na.rm = TRUE)
+sd(masa, na.rm = TRUE)
+min(masa, na.rm = TRUE); max(masa, na.rm = TRUE)
+quantile(masa, na.rm = TRUE)
+
+# Todo a la vez (y cuántos NA hay)
+summary(masa)
+```
+
+
+## Resumir por grupos: `table()` y `tapply()` {.smaller}
+
+Para informar del **sentido y la magnitud** de una diferencia necesitamos los valores de cada grupo
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+# ¿Cuántos datos hay en cada grupo?
+table(penguins$species)
+
+# Media de cada grupo
+tapply(penguins$body_mass_g,
+       penguins$species,
+       mean, na.rm = TRUE)
+```
+
+
+## Ordenar: `sort()` y `order()` {.smaller}
+
+* `sort()` ordena los **valores** de un vector o de una tabla de recuentos
+* `order()` devuelve las **posiciones** en orden: sirve para ordenar las filas de un *data frame*
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+# ¿Dónde hay más pingüinos?
+sort(table(penguins$island),
+     decreasing = TRUE)
+
+# Los tres pingüinos más pesados
+orden <- order(penguins$body_mass_g,
+               decreasing = TRUE)
+head(penguins[orden,
+              c("species", "body_mass_g")], 3)
+```
+
+
+## Vamos a practicar {.practica background-color="#F2B705"}
+
+Ejercicios de clase: [Parte 2. Estadística descriptiva](ADR-2-Ejercicios.qmd#parte-2){target="_blank"}
+
+[⏱ 10 minutos]{.tiempo}
+
+
+# Gráficos descriptivos {background-color="#1B1449"}
 
 ## Generación de gráficos nuevos {.smaller}
 
@@ -149,16 +218,12 @@ plot(5, 1)
 ```
 
 
-# También con funciones específicas para gráficos concretos... {background-color="#1B1449"}
-
-## Histogramas 
+## Histogramas: ¿cómo se distribuye una variable?
 
 ```{r}
 #| echo: true
 
-x <- rnorm(10, 5, 3)
-
-hist(x)
+hist(penguins$body_mass_g)
 ```
 
 
@@ -186,37 +251,34 @@ par(op)
 ```
 
 
-## Gráficas de barras 
+
+
+## Gráficas de barras: recuentos por grupo
 
 ```{r}
 #| echo: true
 
-x <- rnorm(10, 5, 3)
-names(x) <- paste0("tr_", 1:10)
-
-barplot(x)
+barplot(table(penguins$species))
 ```
 
 
-## Boxplots
+## Boxplots: comparar grupos
 
 ```{r}
 #| echo: true
 
-x <- rnorm(30, 5, 3)
-y <- rep(c("high", "med", "low"), 10)
-dat <- data.frame(size = x, group = y)
-
-boxplot(size ~ group, dat)
+boxplot(body_mass_g ~ species, data = penguins)
 ```
 
 
 ## Vamos a practicar {.practica background-color="#F2B705"}
 
-Ejercicios de clase: [Parte 2. Gráficos básicos](ADR-2-Ejercicios.qmd#parte-2){target="_blank"}
+Ejercicios de clase: [Parte 3. Gráficos básicos](ADR-2-Ejercicios.qmd#parte-3){target="_blank"}
 
 [⏱ 10 minutos]{.tiempo}
 
+
+# Personalizar los gráficos {background-color="#1B1449"}
 
 ## Puedo pasarle múltiples valores y opciones
 
@@ -231,49 +293,6 @@ plot(x, y, main = "A plot", xlab = "Temperature",
 ```
 
 
-## Puedo cambiar la conexión entre puntos...
-
-```{r}
-#| output-location: column
-#| results: hold
-#| echo: true
-#| fig-width: 6
-#| fig-height: 5
-
-x <- 1:10
-y <- 10:1
-
-par(mfrow = c(2, 3))
-plot(x, y)
-plot(x, y, type = "l")
-plot(x, y, type = "b")
-plot(x, y, type = "h")
-plot(x, y, type = "o")
-plot(x, y, type = "s")
-```
-
-
-## ... pero cuidado con el orden de los datos
-
-```{r}
-#| output-location: column
-#| results: hold
-#| echo: true
-#| fig-width: 6
-#| fig-height: 5
-
-x <- sample(1:10, 10)
-y <- sample(1:10, 10)
-
-par(mfrow = c(2, 3))
-plot(x, y)
-plot(x, y, type = "l")
-plot(x, y, type = "b")
-plot(x, y, type = "h")
-plot(x, y, type = "o")
-plot(x, y, type = "s")
-```
-
 
 ## Puedo cambiar el tipo de puntos
 
@@ -282,7 +301,7 @@ plot(x, y, type = "s")
 #| results: hold
 #| echo: true
 #| fig-width: 4
-#| fig-height: 6
+#| fig-height: 5
 
 x <- 1:10
 
@@ -293,6 +312,7 @@ plot(x, rep(1, 10), pch = 1:10)
 ```
 
 
+
 ## Puedo cambiar el tamaño de puntos
 
 ```{r}
@@ -300,7 +320,7 @@ plot(x, rep(1, 10), pch = 1:10)
 #| results: hold
 #| echo: true
 #| fig-width: 4
-#| fig-height: 6
+#| fig-height: 5
 
 x <- 1:10
 y <- 1:10
@@ -314,17 +334,18 @@ plot(x, y,
 ```
 
 
+
 ## Puedo cambiar los colores {.smaller}
 
-* Usando el nombre
-* Usando funciones para generar colores
+* Usando el nombre o un código de color
+* Con `rgb()`, cuyo cuarto argumento es la opacidad: muy útil cuando hay miles de puntos que se tapan (`rgb(0, 0, 0, 0.1)`)
 
 ```{r}
 #| output-location: column
 #| results: hold
 #| echo: true
 #| fig-width: 5
-#| fig-height: 6
+#| fig-height: 4.6
 
 x <- rep(1:10, 10)
 y <- rep(1:10, each = 10)
@@ -340,6 +361,7 @@ plot(x, y, pch = 15,
 ```
 
 
+
 ## Muchas más opciones en la función `par()`
 
 70 opciones diferentes para controlar los gráficos!
@@ -352,16 +374,16 @@ plot(x, y, pch = 15,
 ```
 
 
+
 ## Cuidado: los cambios de `par()` se quedan activos {.smaller}
 
 Todo lo que cambias con `par()` afecta a **todos los gráficos siguientes** hasta que lo deshagas. Guarda la configuración original y restáurala al terminar:
 
+:::: {.columns}
+::: {.column width="50%"}
 ```{r}
 #| echo: true
-#| output-location: column
-#| results: hold
-#| fig-width: 5
-#| fig-height: 4
+#| eval: false
 
 op <- par(mfrow = c(1, 2),
           mar = c(4, 4, 1, 1))
@@ -369,18 +391,32 @@ hist(rnorm(100))
 hist(runif(100))
 par(op)  # vuelve a la configuración anterior
 
-# Ahora vuelve a haber un solo gráfico
-plot(1:10)
+# El siguiente gráfico ya ocupará
+# toda la ventana
 ```
+:::
+::: {.column width="50%"}
+```{r}
+#| fig-width: 5
+#| fig-height: 3.5
 
-## Añadiendo información a gráficos existentes
+op <- par(mfrow = c(1, 2),
+          mar = c(4, 4, 1, 1))
+hist(rnorm(100))
+hist(runif(100))
+par(op)
+```
+:::
+::::
+
+
+## Añadiendo información a gráficos existentes {.smaller}
 
 * `points(x, y)` añade puntos a gráficos (opciones similares a `plot()`)
- 
 * `segments(x0, y0, x1, y1)` añade líneas, desde un punto a otro
-
 * `polygon(x, y)` añade polígonos
-* `abline(modelo)` añade la recta de un modelo `lm(y ~ x)`: primero la variable del eje y, luego la del eje x
+* `abline(h = valor)` o `abline(v = valor)` añade una línea horizontal o vertical
+* `abline(lm(y ~ x))` añade una recta de tendencia: primero la variable del eje y, luego la del eje x (los modelos lineales los veréis en otra parte de la asignatura)
 * `text(x, y, labels)` añade texto y `legend()` añade una leyenda
 
 
@@ -409,9 +445,10 @@ legend("bottomright",
 ```
 
 
+
 ## Vamos a practicar {.practica background-color="#F2B705"}
 
-Ejercicios de clase: [Parte 3. Personalizar y añadir elementos](ADR-2-Ejercicios.qmd#parte-3){target="_blank"}
+Ejercicios de clase: [Parte 4. Personalizar y añadir elementos](ADR-2-Ejercicios.qmd#parte-4){target="_blank"}
 
 [⏱ 20 minutos]{.tiempo}
 
@@ -433,89 +470,15 @@ dev.off()
 ```
 
 
+
 ## Vamos a practicar {.practica background-color="#F2B705"}
 
-Ejercicios de clase: [Parte 4. Guardar gráficos](ADR-2-Ejercicios.qmd#parte-4){target="_blank"}
+Ejercicios de clase: [Parte 5. Guardar gráficos](ADR-2-Ejercicios.qmd#parte-5){target="_blank"}
 
 [⏱ 5 minutos]{.tiempo}
 
 
-## Algunos ejemplos de figuras
-
-![](img/Tema2/Example_figures.png)
-
-
-## ¿Cómo visualizo grandes cantidades de datos?
-
-Con miles de puntos, usa colores **semitransparentes**: el cuarto argumento de `rgb()` es la opacidad (0 a 1)
-
-```{r}
-#| output-location: column
-#| results: hold
-#| echo: true
-
-x <- rnorm(20000)
-y <- rnorm(20000)
-
-plot(x, y, pch = 16,
-     col = rgb(0, 0, 0, 0.05))
-```
-
-
-# Estadística descriptiva {background-color="#1B1449"}
-
-## Ya hemos visto algunas funciones en los ejercicios de la clase anterior
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-x <- rnorm(50, 0, 1)
-
-min(x); mean(x); median(x); max(x)
-quantile(x)
-sd(x)
-```
-
-
-## Algunas de ellas para hacerlo de forma gráfica
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-#| fig-width: 3
-#| fig-height: 5
-
-par(mfrow = c(2, 1))
-hist(x)
-boxplot(x, x + rnorm(50))
-```
-
-
-## Resumir por grupos: `table()` y `tapply()` {.smaller}
-
-Para informar del **sentido y la magnitud** de una diferencia necesitamos los valores de cada grupo
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-peso <- c(rnorm(15, 10), rnorm(15, 12))
-grupo <- rep(c("control", "tratado"), each = 15)
-
-# ¿Cuántos datos hay en cada grupo?
-table(grupo)
-
-# Media y mediana de cada grupo
-tapply(peso, grupo, mean)
-tapply(peso, grupo, median)
-
-# Si hay NA: tapply(peso, grupo, mean, na.rm = TRUE)
-```
-
+# Relación entre dos variables {background-color="#1B1449"}
 
 ## Correlación entre dos variables {.smaller}
 
@@ -540,11 +503,12 @@ Un r negativo indica una relación **negativa**, no la ausencia de relación. Va
 :::
 
 
+
 ## Vamos a practicar {.practica background-color="#F2B705"}
 
-Ejercicios de clase: [Parte 5. Estadística descriptiva y correlación](ADR-2-Ejercicios.qmd#parte-5){target="_blank"}
+Ejercicios de clase: [Parte 6. Correlación](ADR-2-Ejercicios.qmd#parte-6){target="_blank"}
 
-[⏱ 15 minutos]{.tiempo}
+[⏱ 10 minutos]{.tiempo}
 
 
 

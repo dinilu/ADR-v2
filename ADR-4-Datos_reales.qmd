@@ -1,0 +1,427 @@
+---
+title: "Del fichero al resultado"
+subtitle: "Análisis de datos con R"
+author: "Diego Nieto Lugilde"
+institute: "Máster Universitario en Gestión Ambiental y Biodiversidad. Universidad de Córdoba (España)"
+slide-number: true
+title-slide-attributes:
+  data-background-image: img/portadas/t4.png
+  data-background-size: cover
+format:
+  revealjs:
+    theme: [default, estilos/uco-slides.scss]
+    logo: img/R-logo.png
+    footer: "[Análisis de datos con R](https://dnietolugilde.com/ADR-v2)"
+    scrollable: true
+    chalkboard: true
+lightbox: auto
+editor: source
+---
+
+## Qué veremos en cada tema {.indice}
+
+:::: {.columns}
+::: {.column width="50%"}
+**Tema 1: Introducción a R**
+
+* Funciones, objetos y tipos de datos (también `NA`)
+* Vectores, matrices y *data frames*: crear, extraer y filtrar
+* Proyectos, sesión y directorio de trabajo
+* Leer, explorar y escribir ficheros de datos
+* Entender los mensajes de error
+
+**Tema 2: Paquetes, gráficos y estadística descriptiva**
+
+* Instalar y usar paquetes de CRAN (leer Excel)
+* Estadística descriptiva: resumir, por grupos y ordenar
+* Gráficos con R base: histogramas, barras y cajas
+* Personalizar, añadir texto y leyendas, y guardar
+* Correlación entre dos variables
+:::
+
+::: {.column width="50%"}
+**Tema 3: Contraste de hipótesis**
+
+* ¿Qué es un contraste? Hipótesis nula, valor p y α
+* t de Student: una muestra, dos muestras y pareada
+* Factores y el sentido de la hipótesis
+* Paramétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)
+* ANOVA y test de Tukey; chi-cuadrado para recuentos
+* Cómo informar de un resultado (también de una correlación)
+
+**Tema 4: Del fichero al resultado**
+
+* Importar y comprobar datos reales (`sep`, `dec`, `NA`)
+* Limpiar: factores, nombres de columnas y `separate()`
+* Combinar tablas con `merge()`
+* Leer el código de *tidyverse* que te da la IA
+:::
+::::
+
+# Datos reales {background-color="#1B1449"}
+
+## El flujo de cualquier análisis {.smaller}
+
+```{dot}
+digraph {
+  rankdir="LR";
+  node [shape=box, style="rounded"];
+  Importar -> Comprobar -> Limpiar -> Combinar -> "Resumir,\ndibujar\ny contrastar";
+}
+```
+
+* Ya sabéis **resumir, dibujar y contrastar** (temas 1 a 3)
+* Hoy, los pasos anteriores, que son los que más tiempo llevan con datos propios
+* Usaremos las parcelas de *Acer campestre* del tema 3, pero repartidas en **dos ficheros**, como suele pasar en la realidad: uno de clima y otro de suelo
+
+
+# Importar y comprobar {background-color="#1B1449"}
+
+## Primero, mira el fichero por dentro {.smaller}
+
+Abre el CSV con el Bloc de notas (o en RStudio: *File > Open File*) antes de leerlo
+
+```
+Parcela;pH;C_N
+Ren066;4,5;15
+Gap072;7,5;9
+PLL135;3,8;25
+```
+
+* ¿Qué separa las columnas? Aquí, `;`
+* ¿Cómo se escriben los decimales? Aquí, con coma
+* ¿Cómo se marcan los datos que faltan? Aquí, con `-`
+
+
+## Si lo lees sin más, sale mal (y sin error) {.smaller}
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+suelo <- read.csv("data/Tema 4/Parcelas_suelo.csv")
+str(suelo)
+```
+
+::: {.callout-warning appearance="simple"}
+R no da ningún error: lo ves solo si **compruebas** con `str()`. Una sola columna con `;` dentro es la señal de que falta `sep = ";"`.
+:::
+
+
+## `sep`, `dec` y `na.strings` {.smaller}
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+suelo <- read.csv("data/Tema 4/Parcelas_suelo.csv",
+                  sep = ";", dec = ",")
+str(suelo)   # pH sigue siendo texto: por los "-"
+
+suelo <- read.csv("data/Tema 4/Parcelas_suelo.csv",
+                  sep = ";", dec = ",",
+                  na.strings = "-")
+str(suelo)
+```
+
+
+## Comprueba siempre: dimensiones, tipos y `NA` {.smaller}
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+clima <- read.csv("data/Tema 4/Parcelas_clima.csv")
+
+dim(clima)
+dim(suelo)
+
+# ¿Cuántos datos faltan en cada columna?
+colSums(is.na(suelo))
+
+# ¿Valores imposibles?
+summary(suelo$pH)
+```
+
+::: {.callout-tip appearance="simple"}
+Lista mínima tras importar: ¿filas y columnas esperadas? ¿números como `num`/`int`? ¿cuántos `NA`? ¿mínimos y máximos con sentido?
+:::
+
+
+## Vamos a practicar {.practica background-color="#F2B705"}
+
+Ejercicios de clase: [Parte 1. Importar y comprobar](ADR-4-Ejercicios.qmd#parte-1){target="_blank"}
+
+[⏱ 15 minutos]{.tiempo}
+
+
+# Limpiar {background-color="#1B1449"}
+
+## Códigos que en realidad son grupos {.smaller}
+
+`Acer.campestre` vale 0 o 1. Para tablas, gráficos y tests es mejor un **factor** con nombres claros
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+clima$Acer <- factor(clima$Acer.campestre,
+                     levels = c(0, 1),
+                     labels = c("Ausente",
+                                "Presente"))
+table(clima$Acer)
+```
+
+
+## Cambiar el nombre de una columna {.smaller}
+
+En un fichero la columna se llama `Parcela` y en el otro `Plot`. Para unirlas, mejor que se llamen igual
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+names(suelo)
+
+names(suelo)[names(suelo) == "Parcela"] <- "Plot"
+names(suelo)
+```
+
+
+## Separar una columna en dos: `separate()` {.smaller}
+
+El paquete `tidyr` (parte de *tidyverse*) separa el contenido de una columna. Por ejemplo, el nombre científico en género y epíteto:
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+library(tidyr)
+abundancia <- read.csv("data/Tema 1/Abundance.csv")
+
+abundancia <- separate(abundancia, Species,
+                       into = c("Genus", "Epithet"),
+                       sep = " ", remove = FALSE)
+head(abundancia[, 1:4], 4)
+
+table(abundancia$Genus)
+```
+
+
+## Quitar las filas con datos ausentes {.smaller}
+
+`complete.cases()` dice qué filas no tienen ningún `NA`. Úsalo **solo con las columnas que vas a analizar**: si no, pierdes filas sin motivo
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+nrow(suelo)
+
+# Solo filas con pH
+suelo_ph <- suelo[complete.cases(suelo$pH), ]
+nrow(suelo_ph)
+
+# Filas sin ningún NA
+nrow(suelo[complete.cases(suelo), ])
+```
+
+
+## Vamos a practicar {.practica background-color="#F2B705"}
+
+Ejercicios de clase: [Parte 2. Limpiar](ADR-4-Ejercicios.qmd#parte-2){target="_blank"}
+
+[⏱ 15 minutos]{.tiempo}
+
+
+# Combinar {background-color="#1B1449"}
+
+## Unir dos tablas: `merge()` {.smaller}
+
+Las filas de los dos ficheros **no están en el mismo orden**: pegarlas una al lado de la otra sería un error. `merge()` las une por una columna común
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+head(clima$Plot, 3)
+head(suelo$Plot, 3)
+
+parcelas <- merge(clima, suelo, by = "Plot")
+dim(parcelas)
+head(parcelas[, c("Plot", "Acer", "pH")], 3)
+```
+
+
+## Comprueba que no has perdido filas {.smaller}
+
+`merge()` solo guarda las filas que están **en las dos tablas**. Si los nombres no coinciden exactamente (mayúsculas, espacios), se pierden sin aviso
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+nrow(clima); nrow(suelo); nrow(parcelas)
+
+# ¿Qué filas de una tabla no están en la otra?
+sum(!clima$Plot %in% suelo$Plot)
+
+# Para conservarlas todas (con NA donde falte)
+# merge(clima, suelo, by = "Plot", all = TRUE)
+```
+
+
+## Y ahora, lo que ya sabéis hacer {.smaller}
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+#| fig-width: 4
+#| fig-height: 4
+
+tapply(parcelas$pH, parcelas$Acer,
+       median, na.rm = TRUE)
+
+boxplot(pH ~ Acer, data = parcelas,
+        xlab = "Acer campestre",
+        ylab = "pH del suelo")
+```
+
+
+## ... y el contraste
+
+Dos grupos y una variable que no es normal: test de Wilcoxon (tema 3).
+
+```{r}
+#| echo: true
+
+wilcox.test(pH ~ Acer, data = parcelas)
+```
+
+El pH es más alto en las parcelas con *Acer campestre* (mediana 7,6 frente a 4,5).
+
+
+## Vamos a practicar {.practica background-color="#F2B705"}
+
+Ejercicios de clase: [Parte 3. Combinar y analizar](ADR-4-Ejercicios.qmd#parte-3){target="_blank"}
+
+[⏱ 15 minutos]{.tiempo}
+
+
+# Leer el código que te da la IA {background-color="#1B1449"}
+
+## *Tidyverse*: otra forma de escribir lo mismo {.smaller}
+
+* Si pedís ayuda a una IA o buscáis en internet, muchas veces el código vendrá escrito con **tidyverse**: un conjunto de paquetes (`dplyr`, `ggplot2`, `tidyr`...) con su propio estilo
+* No hace falta que lo escribáis vosotros, pero sí que **sepáis leerlo** para comprobar qué hace
+* Se instala una vez desde la consola: `install.packages("tidyverse")`
+
+```{r}
+#| echo: true
+#| eval: false
+
+library(dplyr)
+library(ggplot2)
+```
+
+
+## La tubería `|>`: "y después" {.smaller}
+
+`x |> f()` es lo mismo que `f(x)`. Permite encadenar pasos de arriba a abajo. También verás `%>%`, que hace lo mismo
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+#| message: false
+
+library(dplyr)
+
+# R base
+round(mean(parcelas$pH, na.rm = TRUE), 1)
+
+# Con tubería: se lee "toma el pH,
+# y después la media, y después redondea"
+parcelas$pH |> mean(na.rm = TRUE) |> round(1)
+```
+
+
+## Las funciones de `dplyr` y su equivalente {.smaller}
+
+| `dplyr` | Qué hace | En R base |
+|---|---|---|
+| `filter(datos, pH > 7)` | Filas que cumplen una condición | `datos[datos$pH > 7, ]` |
+| `select(datos, Plot, pH)` | Elegir columnas | `datos[, c("Plot", "pH")]` |
+| `mutate(datos, nuevo = a - b)` | Crear o cambiar columnas | `datos$nuevo <- datos$a - datos$b` |
+| `arrange(datos, desc(pH))` | Ordenar filas | `datos[order(datos$pH, decreasing = TRUE), ]` |
+| `group_by(datos, Acer)` + `summarize(m = mean(pH))` | Resumir por grupos | `tapply(datos$pH, datos$Acer, mean)` |
+| `count(datos, Acer)` | Contar por grupos | `table(datos$Acer)` |
+| `left_join(a, b, by = "Plot")` | Unir tablas | `merge(a, b, by = "Plot", all.x = TRUE)` |
+
+
+## Un ejemplo típico de la IA, línea a línea {.smaller}
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+parcelas |>
+  filter(!is.na(pH)) |>        # quita filas sin pH
+  group_by(Acer) |>            # un grupo por Acer
+  summarize(n = n(),           # nº de parcelas
+            ph = median(pH))   # mediana de pH
+```
+
+> Lo mismo en R base: `table()` y `tapply()` sobre las filas con pH. Comprueba siempre que las dos versiones dan el mismo resultado.
+
+
+## Y un gráfico con `ggplot2` {.smaller}
+
+Se construye por capas unidas con `+`: los datos y qué va en cada eje (`aes()`), el tipo de gráfico (`geom_...`) y los títulos (`labs()`)
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+#| fig-width: 5
+#| fig-height: 4
+
+library(ggplot2)
+
+ggplot(parcelas, aes(x = Acer, y = pH)) +
+  geom_boxplot() +
+  labs(x = "Acer campestre",
+       y = "pH del suelo")
+```
+
+> Es el mismo gráfico que `boxplot(pH ~ Acer, data = parcelas, ...)`.
+
+
+## Vamos a practicar {.practica background-color="#F2B705"}
+
+Ejercicios de clase: [Parte 4. Leer código de la IA](ADR-4-Ejercicios.qmd#parte-4){target="_blank"}
+
+[⏱ 10 minutos]{.tiempo}
+
+
+## Para seguir aprendiendo
+
+* Chuletas (*cheatsheets*) de `dplyr`, `ggplot2` y RStudio: [https://posit.co/resources/cheatsheets/](https://posit.co/resources/cheatsheets/)
+* Documentación de `dplyr`: [https://dplyr.tidyverse.org/](https://dplyr.tidyverse.org/)
+
+
+## Ejercicios de casa (Homeworks)
+
+* En la web de la asignatura (enlace en Moodle)
+* Entregar antes de la siguiente clase

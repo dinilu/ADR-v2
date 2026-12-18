@@ -33,9 +33,10 @@ editor: source
 **Tema 2: Paquetes, gráficos y estadística descriptiva**
 
 * Instalar y usar paquetes de CRAN (leer Excel)
-* Gráficos con R base: histogramas, barras, cajas y puntos
+* Estadística descriptiva: resumir, por grupos y ordenar
+* Gráficos con R base: histogramas, barras y cajas
 * Personalizar, añadir texto y leyendas, y guardar
-* Estadística descriptiva por grupos y correlación
+* Correlación entre dos variables
 :::
 
 ::: {.column width="50%"}
@@ -43,15 +44,17 @@ editor: source
 
 * ¿Qué es un contraste? Hipótesis nula, valor p y α
 * t de Student: una muestra, dos muestras y pareada
+* Factores y el sentido de la hipótesis
 * Paramétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)
-* ANOVA y test de Tukey
+* ANOVA y test de Tukey; chi-cuadrado para recuentos
 * Cómo informar de un resultado (también de una correlación)
 
-**Tema 4: Tidyverse**
+**Tema 4: Del fichero al resultado**
 
-* Datos ordenados (`tibble`, `tidyr`)
-* Manipular datos (`dplyr`)
-* Gráficos con `ggplot2`
+* Importar y comprobar datos reales (`sep`, `dec`, `NA`)
+* Limpiar: factores, nombres de columnas y `separate()`
+* Combinar tablas con `merge()`
+* Leer el código de *tidyverse* que te da la IA
 :::
 ::::
 
@@ -169,17 +172,14 @@ t.test(x, mu = 5)
 ```
 
 
-## T de Student: Hipótesis nula
+## Una o dos colas: el argumento `alternative` {.smaller}
 
-Se puede especificar para realizar un análisis de una cola.
-
+:::: {.columns}
+::: {.column width="45%"}
 ![](img/Tema3/Test_una_dos_colas.jpg)
+:::
 
-
-## T de Student: Hipótesis nula
-
-Se especifica con el argumento `alternative`
-
+::: {.column width="55%"}
 ```{r}
 #| echo: true
 #| output-location: column
@@ -194,6 +194,8 @@ t.test(x, y, alternative = "greater")
 # ¿x es más pequeño que y?
 t.test(x, y, alternative = "less")
 ```
+:::
+::::
   
 
 ## T de Student: Pruebas pareadas
@@ -230,6 +232,30 @@ test$conf.int
 ```
 
 
+## Factores: los grupos y el orden de sus niveles {.smaller}
+
+Una variable de grupos (especie, tratamiento, tipo de suelo) se guarda como **factor**. Sus **niveles** están por defecto en orden alfabético, y ese orden decide qué grupo va primero en un test y en un gráfico.
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+suelo <- c("silíceo", "calizo", "calizo",
+           "silíceo", "arcilloso")
+suelo <- factor(suelo)
+levels(suelo)
+
+# Elegir el orden de los niveles
+suelo <- factor(suelo, levels = c("calizo",
+                "arcilloso", "silíceo"))
+levels(suelo)
+
+# Números leídos como texto: a número
+as.numeric(c("12.5", "8.3"))
+```
+
+
 ## Cuidado con el sentido de la hipótesis {.smaller}
 
 Con dos vectores, `alternative = "greater"` pregunta si el **primero** es mayor que el **segundo**.
@@ -253,7 +279,7 @@ t.test(peso ~ grupo, alternative = "less")$p.value
 ```
 
 ::: {.callout-warning appearance="simple"}
-Escribe siempre en un comentario qué hipótesis estás comprobando y revisa con `levels()` el orden de los grupos.
+Escribe siempre en un comentario qué hipótesis estás comprobando y revisa con `levels()` el orden de los grupos. Para cambiarlo: `factor(grupo, levels = c("tratado", "control"))`.
 :::
 
 
@@ -293,6 +319,7 @@ Ejercicios de clase: [Parte 1. t de Student](ADR-3-Ejercicios.qmd#parte-1){targe
 | 2 muestras independientes |	t Student (no pareado) | U Mann-Whitney |
 | > 2 muestras independientes | ANOVA de una vía | Kruskal-Wallis          |
 | Correlación entre dos variables | Pearson      | Spearman                |
+| Dos variables cualitativas (recuentos) | — | Chi-cuadrado (al final del tema) |
 
 
 ## ¿Cómo se si puedo usar un test paramétrico?
@@ -368,21 +395,9 @@ grupo <- rep(c("A", "B", "C"),
 kruskal.test(medida ~ grupo)
 ```
 
-
-## Acepta todos los argumentos de la T de Student
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-x <- rnorm(30, 5, 1)
-y <- rnorm(30, 6, 1)
-
-wilcox.test(x, y, 
-            alternative = "greater",
-            paired = TRUE)
-```
+::: {.callout-tip appearance="simple"}
+`wilcox.test()` acepta los mismos argumentos que `t.test()`: `alternative`, `paired`, `mu` y fórmulas (`medida ~ grupo`).
+:::
 
 
 ## Vamos a practicar {.practica background-color="#F2B705"}
@@ -459,11 +474,44 @@ Fíjate en `diff` (diferencia de medias entre cada pareja de grupos) y en `p adj
 :::
 
 
-## ANOVA: leed la documentación `?aov`
+## Variables cualitativas: tabla de contingencia {.smaller}
 
-* Con las pruebas estadísticas, es particularmente importante leer y comprender la documentación de cada función que se utiliza
-* Es posible que hagan algunas cosas complicadas con las opciones, y deberíais estar seguros de que hacen lo que queréis
-* Los comportamientos predeterminados pueden cambiar (con, por ejemplo, el tamaño de la muestra)
+Cuando las dos variables son **categorías** (presencia/ausencia, tipo de suelo, sexo), no hay medias que comparar: se comparan **recuentos**. Primero, la tabla con `table()`:
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+# Presencia de una especie en 80 parcelas
+suelo <- rep(c("calizo", "silíceo"),
+             each = 40)
+presencia <- c(rep(c("sí", "no"), c(28, 12)),
+               rep(c("sí", "no"), c(15, 25)))
+
+tabla <- table(suelo, presencia)
+tabla
+
+# En proporción dentro de cada suelo
+prop.table(tabla, margin = 1)
+```
+
+
+## Test de chi-cuadrado: `chisq.test()` {.smaller}
+
+H~0~: la proporción de presencias es la **misma** en los dos tipos de suelo (las dos variables son independientes)
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+chisq.test(tabla)
+```
+
+::: {.callout-warning appearance="simple"}
+Si R avisa de que *"Chi-squared approximation may be incorrect"*, hay grupos con muy pocos datos esperados (menos de 5): interpreta el resultado con cautela.
+:::
 
 
 ## ¿Cómo se informa de un resultado? {.smaller}
@@ -496,9 +544,9 @@ Un bloque de comentarios debajo de cada test (también en el [homework](normas.q
 
 ## Vamos a practicar {.practica background-color="#F2B705"}
 
-Ejercicios de clase: [Parte 3. ANOVA y correlación](ADR-3-Ejercicios.qmd#parte-3){target="_blank"}
+Ejercicios de clase: [Parte 3. ANOVA, chi-cuadrado y correlación](ADR-3-Ejercicios.qmd#parte-3){target="_blank"}
 
-[⏱ 15 minutos]{.tiempo}
+[⏱ 20 minutos]{.tiempo}
 
 
 
@@ -506,4 +554,4 @@ Ejercicios de clase: [Parte 3. ANOVA y correlación](ADR-3-Ejercicios.qmd#parte-
 
 * En la web de la asignatura (enlace en Moodle)
 * Entregar antes de la siguiente clase
-* **Antes de la clase 4**: instala *tidyverse* desde la consola con `install.packages("tidyverse")` (tarda varios minutos)
+* **Antes de la clase 4**: instala *tidyverse* desde la consola con `install.packages("tidyverse")` (tarda varios minutos) y descarga los datos del [tema 4](data/Tema 4.zip)

@@ -131,8 +131,8 @@
 # comentario en el código indicando si aprecias diferencias significativas
 # entre los valores de la variable en los sitios donde está la especie y los
 # que no.
-# Haz el test para todas las variables, pero no hace falta interpretarlas
-# todas con el mismo detalle:
+# Haz el test para todas las variables **salvo Temp_july**, que revisarás en
+# la parte 3. No hace falta interpretarlas todas con el mismo detalle:
 # - Para todas las variables, resume los resultados en una tabla como
 # comentario, con una fila por variable y estas columnas: test usado,
 # estadístico (W o t), p, y mediana (o media) con y sin Acer campestre.
@@ -208,8 +208,9 @@
 # Escribe la conclusión correcta usando la plantilla de interpretación. ¿Es
 # cierto que Acer campestre vive en parcelas con veranos más cálidos?
 # Antes de la clase 4: instala el paquete tidyverse desde la consola con
-# install.packages("tidyverse"). Tarda varios minutos y en clase no hay
-# tiempo para hacerlo.
+# install.packages("tidyverse") (tarda varios minutos y en clase no hay
+# tiempo para hacerlo) y descomprime Tema 4.zip en la carpeta data de tu
+# proyecto.
 
 
 # Respuesta: 

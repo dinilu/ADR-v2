@@ -84,13 +84,11 @@
 
 
 
-# Parte 3 - ANOVA y correlación ------------------------------------------------
+# Parte 3 - ANOVA, chi-cuadrado y correlación ----------------------------------
 
 # Ejercicio 1
-# En R hay paquetes que proporcionan conjuntos de datos ya disponibles. Si
-# no lo hiciste en el tema 2, instala el paquete palmerpenguins desde la
-# consola (no desde el script) con install.packages("palmerpenguins"). En tu
-# script solo tienes que cargarlo:
+# Vuelve a usar los datos de pingüinos del tema 2. En tu script solo tienes
+# que cargar el paquete:
 # a. Usa la función aov() para ajustar una ANOVA y comprobar si la media de
 # bill_length_mm y de body_mass_g es significativamente diferente en las
 # tres especies de pingüinos (v.gr. Adelie, Chinstrap y Gentoo).
@@ -108,7 +106,23 @@
 
 
 
-# Ejercicio 2 (Ampliación)
+# Ejercicio 2
+# ¿Es igual la proporción de machos y hembras en las tres especies de
+# pingüinos?
+# a. Usa table() para hacer la tabla de contingencia de especie (species) y
+# sexo (sex), y prop.table() para verla en proporciones dentro de cada
+# especie.
+# b. Usa chisq.test() para contrastar si la proporción de sexos es la misma
+# en las tres especies. Escribe la hipótesis nula y tu conclusión.
+# c. (Ampliación) Haz lo mismo con especie e isla (island). ¿Qué te dice el
+# aviso que da R, si aparece?
+
+
+# Respuesta: 
+
+
+
+# Ejercicio 3 (Ampliación)
 # Usando el conjunto de datos de los pingüinos:
 # a. Usa la función cor() para medir la correlación entre las cuatro
 # variables (v.gr. bill_length_mm, bill_depth_mm, flipper_length_mm y

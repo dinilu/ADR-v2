@@ -60,7 +60,7 @@ La función `is.na()` os será de gran ayuda.
 
 **2. Utiliza una función de contraste de hipótesis (i.e. t.test o wilcox.test, dependiendo de la normalidad de las variables) para comprobar si alguna de las variables analizadas podría explicar la presencia/ausencia de *Acer campestre*. Para ello deberéis indicarle al test los valores de la variable en las parcelas con *Acer campestre* y sin *Acer campestre*. Escribe un comentario en el código indicando si aprecias diferencias significativas entre los valores de la variable en los sitios donde está la especie y los que no.**
 
-> Haz el test para todas las variables, pero no hace falta interpretarlas todas con el mismo detalle:
+> Haz el test para todas las variables **salvo `Temp_july`**, que revisarás en la parte 3. No hace falta interpretarlas todas con el mismo detalle:
 >
 > - **Para todas las variables**, resume los resultados en una tabla como comentario, con una fila por variable y estas columnas: test usado, estadístico (W o t), p, y mediana (o media) con y sin *Acer campestre*.
 > - **Elige las dos variables que te parezcan más interesantes** y, para ellas, escribe la interpretación completa con la [plantilla de interpretación](normas.qmd#plantilla): no basta con decir que hay diferencias, indica en qué grupo es mayor la variable y cuánto (medias o medianas de cada grupo, con `tapply()`). Explica también por qué las has elegido.
@@ -126,8 +126,8 @@ Con una fórmula (`variable ~ grupo`), `alternative = "greater"` compara el **pr
 :::
 
 
-> **Antes de la clase 4**: instala el paquete *tidyverse* desde la consola con `install.packages("tidyverse")`. Tarda varios minutos y en clase no hay tiempo para hacerlo.
+> **Antes de la clase 4**: instala el paquete *tidyverse* desde la consola con `install.packages("tidyverse")` (tarda varios minutos y en clase no hay tiempo para hacerlo) y descomprime [Tema 4.zip](data/Tema 4.zip) en la carpeta `data` de tu proyecto.
 
 ::: {.nav-paginas}
-[← Ejercicios del tema 3](ADR-3-Ejercicios.qmd) [Presentación del tema 4 →](ADR-4-Tidyverse.qmd){target="_blank"}
+[← Ejercicios del tema 3](ADR-3-Ejercicios.qmd) [Presentación del tema 4 →](ADR-4-Datos_reales.qmd){target="_blank"}
 :::

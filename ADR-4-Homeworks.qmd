@@ -1,6 +1,6 @@
 ---
 title: 'Análisis de datos con R'
-subtitle: 'Homeworks de tidyverse'
+subtitle: 'Homeworks del tema 4: del fichero al resultado'
 author: 'Diego Nieto Lugilde'
 format: html
 toc: true
@@ -22,54 +22,60 @@ Los homeworks suponen el 80 % de la nota del curso y se entregan en Moodle **ant
 Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA). Cuando interpretes un test o una figura, sigue la [plantilla de interpretación](normas.qmd#plantilla).
 :::
 
-En este homework vas a rehacer con *tidyverse* un análisis que ya hiciste en R base en el homework del tema 3. Así podrás comparar las dos formas de trabajar y comprobar que llegas a los mismos resultados.
+En este homework vas a hacer un análisis completo, del fichero al resultado, con datos que ya conoces del tema 1: las presencias de especies en 176 sitios (`Test Presences.csv`) y los rasgos de esas especies (`Test Traits.csv`). La pregunta es: **¿ocupan más sitios las especies más altas?**
 
 
-## Parte 1 - Los escarabajos, otra vez
+## Parte 1 - Preparar los datos
 
-**1. Lee el fichero `beetles.xlsx` con la función `read_excel()` del paquete `readxl` (se instala con *tidyverse*, pero hay que cargarlo aparte con `library(readxl)`).**
+**1. Lee los dos ficheros y comprueba con `str()`, `dim()` y `colSums(is.na())` cómo se han leído.**
 
-**2. Usa `count()` y `slice_max()` para obtener las tres especies con más observaciones. Después, usa `filter()` y el operador `%in%` para quedarte solo con las observaciones de esas tres especies.**
-
-::: {.callout-tip collapse="true"}
-## Pista
-
-`count(Species)` devuelve una tabla con una fila por especie y una columna `n` con el número de observaciones. `slice_max(n, n = 3)` se queda con las tres filas con el valor de `n` más alto. Con `filter(Species %in% top3$Species)` te quedas con las filas cuya especie está en ese vector.
-:::
-
-**3. Con `group_by()` y `summarize()`, calcula para cada una de las tres especies el número de observaciones y la media y la desviación típica de `bio_1`. Fíjate en los `NA` (consulta el argumento `na.rm`).**
-
-> ¿Coinciden las tres especies y sus medias con las que obtuviste en el homework del tema 3? Si no coinciden, busca el motivo y explícalo.
-
-**4. Dibuja con `ggplot2` un diagrama de cajas (`geom_boxplot()`) de `bio_1` para las tres especies. Usa `labs()` para que los ejes tengan nombres en castellano y con unidades (consulta el [diccionario de datos](datos.qmd)). La figura debe ser aceptable para un documento formal.**
-
-**5. Ajusta de nuevo la ANOVA de `bio_1` entre las tres especies (puedes usar `aov()` con la tabla filtrada) y escribe la interpretación con la [plantilla](normas.qmd#plantilla): F, grados de libertad, p, qué especie vive en sitios más cálidos y cuánto más.**
-
-**6. Escribe un párrafo de resultados (de 5 a 10 líneas, como comentario al final de esta parte) tal y como lo pondrías en la sección de resultados de un artículo o de tu TFM. Incluye qué encontraste, el sentido y la magnitud de las diferencias (medias de cada especie) y el resultado del test entre paréntesis, y termina con qué puede significar para estas especies.**
+**2. A partir de `Test Presences.csv`, crea un *data frame* llamado `ocupacion` con dos columnas: `Species` y `n_sitios`, el número de sitios en los que está presente cada especie.**
 
 ::: {.callout-tip collapse="true"}
 ## Pista
 
-Un ejemplo de cómo se escribe, con otros datos: *"Los pinos de la ladera norte fueron más altos (14,1 m de media) que los de la ladera sur (11,8 m; t de Student, t = 3,2, gl = 38, p = 0,003), probablemente por la mayor disponibilidad de agua en las laderas de umbría."* Escribe frases completas, sin copiar la salida de R, y no pongas `p = 0`: si es muy pequeña, escribe `p < 0,001`.
+Cada fila es una especie y cada columna, a partir de la segunda, un sitio con 1 (presente) o 0 (ausente). Puedes sumar las filas con `apply(tabla[, -1], 1, sum)`, como en el tema 1, o con `rowSums(tabla[, -1])`.
+:::
+
+**3. Une `ocupacion` y los rasgos con `merge()` por la columna `Species`. ¿Cuántas especies hay en cada tabla y cuántas en la tabla combinada?**
+
+**4. Usa `%in%` para averiguar qué especies de una tabla no están en la otra. Entre ellas hay una que en realidad sí está, pero con el nombre mal escrito en uno de los ficheros: encuéntrala, corrige el nombre en R (no en el fichero original) y vuelve a unir las tablas.**
+
+> ¿Por qué es peligroso que `merge()` pierda filas sin avisar? ¿Cómo lo comprobarías siempre en tus propios datos?
+
+
+## Parte 2 - Figura y contraste
+
+**1. Dibuja un gráfico de dispersión de la altura (`Height`, eje x) frente al número de sitios ocupados (`n_sitios`, eje y), aceptable para un documento formal: ejes en castellano, con unidades o escala (la altura está en escala logarítmica, mira el [diccionario de datos](datos.qmd)). Guárdalo en la carpeta `figuras/` de tu proyecto.**
+
+**2. Elige el test adecuado para comprobar si hay relación entre las dos variables y justifica la elección en un comentario (tipo de variables, normalidad).**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+Para la relación entre dos variables numéricas, `cor.test()` hace la correlación de Pearson por defecto y la de Spearman con `method = "spearman"`. Comprueba antes la normalidad de las dos variables. Si R avisa de que no puede calcular la p exacta por empates (*ties*), añade `exact = FALSE`.
+:::
+
+**3. *(Ampliación)* Repite la figura y el test con `SLA` y con `Leaf.Mass`.**
+
+
+## Parte 3 - El párrafo de resultados
+
+**1. Escribe un párrafo de resultados (de 5 a 10 líneas, como comentario al final del script) tal y como lo pondrías en la sección de resultados de un artículo o de tu TFM. Incluye cuántas especies analizaste (y por qué no todas), el coeficiente de correlación y la p entre paréntesis, el sentido y la fuerza de la relación, y qué puede significar para estas especies.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+Un ejemplo de cómo se escribe, con otros datos: *"Los pinos de la ladera norte fueron más altos (14,1 m de media) que los de la ladera sur (11,8 m; t de Student, t = 3,2, gl = 38, p = 0,003), probablemente por la mayor disponibilidad de agua en las laderas de umbría."* Escribe frases completas, sin copiar la salida de R. Un resultado no significativo también es un resultado: explica qué significa, sin decir que "no sale nada".
 :::
 
 
-## Parte 2 - Una figura con varios paneles
+## Parte 4 - Revisa el código de la IA
 
-**1. Usa `select()` y `pivot_longer()` para pasar `bio_1`, `bio_7` y `bio_12` a formato largo (una columna `variable` y otra `valor`).**
+**1. Pide a una IA que haga la parte 1 (calcular la ocupación y unir las tablas) con *tidyverse*. Pega el código en tu script marcado con `# IA:`, junto con la petición que le hiciste.**
 
-**2. Con esa tabla, dibuja los diagramas de cajas de las tres variables para las tres especies en una sola figura, con un panel por variable. Usa `facet_wrap()` con el argumento `scales = "free_y"`.**
+**2. Escribe encima de cada línea qué hace, ejecútalo y comprueba si obtiene el mismo número de especies que tú. ¿Ha detectado la IA el nombre mal escrito? Si no da el mismo resultado, explica por qué.**
 
-> ¿Por qué hace falta `scales = "free_y"`? ¿Qué especie destaca en cada variable? Relaciónalo con lo que sabes del clima de la Península Ibérica.
-
-
-## Parte 3 - La IA como traductora
-
-**1. Elige un bloque de código en R base de alguno de tus homeworks anteriores (por ejemplo, el cálculo de medias por grupo o una de tus figuras). Pide a una IA que lo traduzca a *tidyverse*. Pega el resultado en tu script marcado con `# IA:` y la petición que le hiciste.**
-
-**2. Debajo, explica con tus palabras qué hace cada línea del código traducido. Ejecuta las dos versiones y comprueba que dan el mismo resultado; si no es así, explica por qué.**
-
-> ¿Qué versión te resulta más fácil de leer? ¿Cuál preferirías usar en tu TFM? Razona tu respuesta.
 
 ::: {.nav-paginas}
 [← Ejercicios del tema 4](ADR-4-Ejercicios.qmd) [Inicio →](index.qmd)

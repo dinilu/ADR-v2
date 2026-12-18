@@ -36,8 +36,8 @@ website:
           - href: ADR-3-Homeworks.qmd
             text: "Homeworks"
           - text: "---"
-          - text: "Tema 4 · Tidyverse"
-          - href: ADR-4-Tidyverse.qmd
+          - text: "Tema 4 · Del fichero al resultado"
+          - href: ADR-4-Datos_reales.qmd
             text: "Presentación"
           - href: ADR-4-Ejercicios.qmd
             text: "Ejercicios de clase"

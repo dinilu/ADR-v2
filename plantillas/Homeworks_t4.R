@@ -1,6 +1,6 @@
 ################################################################################
 # Análisis de datos con R - Máster en Gestión Ambiental y Biodiversidad (UCO)
-# Homeworks del tema 4: Tidyverse
+# Homeworks del tema 4: Del fichero al resultado
 #
 # Fecha de entrega:   
 #
@@ -25,12 +25,11 @@
 
 
 
-# Parte 1 - Los escarabajos, otra vez ------------------------------------------
+# Parte 1 - Preparar los datos -------------------------------------------------
 
 # Ejercicio 1
-# Lee el fichero beetles.xlsx con la función read_excel() del paquete readxl
-# (se instala con tidyverse, pero hay que cargarlo aparte con
-# library(readxl)).
+# Lee los dos ficheros y comprueba con str(), dim() y colSums(is.na()) cómo
+# se han leído.
 
 
 # Respuesta: 
@@ -38,9 +37,9 @@
 
 
 # Ejercicio 2
-# Usa count() y slice_max() para obtener las tres especies con más
-# observaciones. Después, usa filter() y el operador %in% para quedarte solo
-# con las observaciones de esas tres especies.
+# A partir de Test Presences.csv, crea un data frame llamado ocupacion con
+# dos columnas: Species y n_sitios, el número de sitios en los que está
+# presente cada especie.
 
 
 # Respuesta: 
@@ -48,11 +47,8 @@
 
 
 # Ejercicio 3
-# Con group_by() y summarize(), calcula para cada una de las tres especies
-# el número de observaciones y la media y la desviación típica de bio_1.
-# Fíjate en los NA (consulta el argumento na.rm).
-# ¿Coinciden las tres especies y sus medias con las que obtuviste en el
-# homework del tema 3? Si no coinciden, busca el motivo y explícalo.
+# Une ocupacion y los rasgos con merge() por la columna Species. ¿Cuántas
+# especies hay en cada tabla y cuántas en la tabla combinada?
 
 
 # Respuesta: 
@@ -60,33 +56,60 @@
 
 
 # Ejercicio 4
-# Dibuja con ggplot2 un diagrama de cajas (geom_boxplot()) de bio_1 para las
-# tres especies. Usa labs() para que los ejes tengan nombres en castellano y
-# con unidades (consulta el diccionario de datos). La figura debe ser
-# aceptable para un documento formal.
+# Usa %in% para averiguar qué especies de una tabla no están en la otra.
+# Entre ellas hay una que en realidad sí está, pero con el nombre mal
+# escrito en uno de los ficheros: encuéntrala, corrige el nombre en R (no en
+# el fichero original) y vuelve a unir las tablas.
+# ¿Por qué es peligroso que merge() pierda filas sin avisar? ¿Cómo lo
+# comprobarías siempre en tus propios datos?
 
 
 # Respuesta: 
 
 
 
-# Ejercicio 5
-# Ajusta de nuevo la ANOVA de bio_1 entre las tres especies (puedes usar
-# aov() con la tabla filtrada) y escribe la interpretación con la plantilla:
-# F, grados de libertad, p, qué especie vive en sitios más cálidos y cuánto
-# más.
+
+# Parte 2 - Figura y contraste -------------------------------------------------
+
+# Ejercicio 1
+# Dibuja un gráfico de dispersión de la altura (Height, eje x) frente al
+# número de sitios ocupados (n_sitios, eje y), aceptable para un documento
+# formal: ejes en castellano, con unidades o escala (la altura está en
+# escala logarítmica, mira el diccionario de datos). Guárdalo en la carpeta
+# figuras/ de tu proyecto.
 
 
 # Respuesta: 
 
 
 
-# Ejercicio 6
+# Ejercicio 2
+# Elige el test adecuado para comprobar si hay relación entre las dos
+# variables y justifica la elección en un comentario (tipo de variables,
+# normalidad).
+
+
+# Respuesta: 
+
+
+
+# Ejercicio 3 (Ampliación)
+# Repite la figura y el test con SLA y con Leaf.Mass.
+
+
+# Respuesta: 
+
+
+
+
+# Parte 3 - El párrafo de resultados -------------------------------------------
+
+# Ejercicio 1
 # Escribe un párrafo de resultados (de 5 a 10 líneas, como comentario al
-# final de esta parte) tal y como lo pondrías en la sección de resultados de
-# un artículo o de tu TFM. Incluye qué encontraste, el sentido y la magnitud
-# de las diferencias (medias de cada especie) y el resultado del test entre
-# paréntesis, y termina con qué puede significar para estas especies.
+# final del script) tal y como lo pondrías en la sección de resultados de un
+# artículo o de tu TFM. Incluye cuántas especies analizaste (y por qué no
+# todas), el coeficiente de correlación y la p entre paréntesis, el sentido
+# y la fuerza de la relación, y qué puede significar para estas especies.
 
 
 # Respuesta: 
@@ -94,11 +117,12 @@
 
 
 
-# Parte 2 - Una figura con varios paneles --------------------------------------
+# Parte 4 - Revisa el código de la IA ------------------------------------------
 
 # Ejercicio 1
-# Usa select() y pivot_longer() para pasar bio_1, bio_7 y bio_12 a formato
-# largo (una columna variable y otra valor).
+# Pide a una IA que haga la parte 1 (calcular la ocupación y unir las
+# tablas) con tidyverse. Pega el código en tu script marcado con # IA:,
+# junto con la petición que le hiciste.
 
 
 # Respuesta: 
@@ -106,37 +130,9 @@
 
 
 # Ejercicio 2
-# Con esa tabla, dibuja los diagramas de cajas de las tres variables para
-# las tres especies en una sola figura, con un panel por variable. Usa
-# facet_wrap() con el argumento scales = "free_y".
-# ¿Por qué hace falta scales = "free_y"? ¿Qué especie destaca en cada
-# variable? Relaciónalo con lo que sabes del clima de la Península Ibérica.
-
-
-# Respuesta: 
-
-
-
-
-# Parte 3 - La IA como traductora ----------------------------------------------
-
-# Ejercicio 1
-# Elige un bloque de código en R base de alguno de tus homeworks anteriores
-# (por ejemplo, el cálculo de medias por grupo o una de tus figuras). Pide a
-# una IA que lo traduzca a tidyverse. Pega el resultado en tu script marcado
-# con # IA: y la petición que le hiciste.
-
-
-# Respuesta: 
-
-
-
-# Ejercicio 2
-# Debajo, explica con tus palabras qué hace cada línea del código traducido.
-# Ejecuta las dos versiones y comprueba que dan el mismo resultado; si no es
-# así, explica por qué.
-# ¿Qué versión te resulta más fácil de leer? ¿Cuál preferirías usar en tu
-# TFM? Razona tu respuesta.
+# Escribe encima de cada línea qué hace, ejecútalo y comprueba si obtiene el
+# mismo número de especies que tú. ¿Ha detectado la IA el nombre mal
+# escrito? Si no da el mismo resultado, explica por qué.
 
 
 # Respuesta: 

@@ -46,11 +46,66 @@
 
 
 
-# Parte 2 - Gráficos básicos ---------------------------------------------------
+# Parte 2 - Estadística descriptiva --------------------------------------------
 
 # Ejercicio 1
-# Dibuja un histograma del vector a que creaste en los Ejercicios de la
-# Clase anterior.
+# Con los datos penguins de la parte 1, usa summary() para resumir la masa
+# corporal (body_mass_g). Después, usa table() para contar cuántos pingüinos
+# hay de cada especie (species) y tapply() para calcular la masa corporal
+# media de cada especie. ¿Qué especie es la más pesada y cuánto más pesa, en
+# promedio, que la más ligera?
+
+
+# Respuesta: 
+
+
+
+# Ejercicio 2
+# Usa sort() sobre la tabla de pingüinos por isla (island) para ordenarla de
+# mayor a menor. ¿En qué isla hay más pingüinos? Después, usa order() para
+# ordenar las filas de penguins de mayor a menor masa corporal y muestra la
+# especie, el sexo y la masa de los tres pingüinos más pesados.
+
+
+# Respuesta: 
+
+
+
+# Ejercicio 3
+# Carga en R el fichero de datos Mammal data.csv (está en Tema 2.zip). En
+# ese fichero tenemos un tabla con las coordenadas geográficas de ciertos
+# puntos (Longitud y Latitud), los datos de riqueza de especies de mamíferos
+# que hay en cada uno de esos puntos, así como los valores de 19 variables
+# bioclimáticas (bio_1 a bio_19) y la elevación media y su desviación
+# estandar.
+# a. Calcula el valor medio, la mediana, la desviación típica, el mínimo y
+# el máximo de la variable bio_1. ¿En qué unidades está? (consulta el
+# diccionario de datos)
+# b. Ejecuta summary() sobre la variable bio_1 y después sobre el data frame
+# completo, sin especificar ninguna columna.
+# ¿Concuerdan los valores de summary() con los que calculaste en el apartado
+# a? ¿Tiene sentido el resultado de summary() sobre el data frame completo?
+
+
+# Respuesta: 
+
+
+
+# Ejercicio 4 (Ampliación)
+# Usa la función apply() combinada con las funciones min, max y mean para
+# calcular los valores mínimos, maximos y medios de las 19 variables
+# bioclimáticas (bio_1 a bio_19).
+
+
+# Respuesta: 
+
+
+
+
+# Parte 3 - Gráficos básicos ---------------------------------------------------
+
+# Ejercicio 1
+# Dibuja un histograma de la masa corporal de los pingüinos (body_mass_g).
 
 
 # Respuesta: 
@@ -67,11 +122,20 @@
 
 
 # Ejercicio 3
-# Con los datos penguins de la parte 1, dibuja un diagrama de cajas
-# (boxplot()) de la masa corporal (body_mass_g) de cada especie y un gráfico
-# de barras (barplot()) con el número de pingüinos de cada especie. Pon
-# nombres en castellano y con unidades a los ejes. ¿Qué especie es la más
-# pesada? ¿Cuál tiene más individuos?
+# Dibuja un diagrama de cajas (boxplot()) de la masa corporal de cada
+# especie y un gráfico de barras (barplot()) con el número de pingüinos de
+# cada especie. Pon nombres en castellano y con unidades a los ejes.
+# ¿Coincide lo que ves con lo que calculaste en la parte 2?
+
+
+# Respuesta: 
+
+
+
+# Ejercicio 4
+# Con los datos de mamíferos de la parte 2, dibuja el histograma y el
+# diagrama de cajas de la riqueza de mamíferos (Mammal). ¿Cómo es la
+# distribución: simétrica o con muchos sitios pobres y pocos muy ricos?
 
 
 # Respuesta: 
@@ -79,12 +143,12 @@
 
 
 
-# Parte 3 - Personalizar y añadir elementos a un gráfico -----------------------
+# Parte 4 - Personalizar y añadir elementos a un gráfico -----------------------
 
 # Ejercicio 1
-# Vuelve a dibujar el histograma del vector a de la parte 2 y usa abline()
-# para representar el valor de la media de la distribución como una línea
-# vertical punteada.
+# Vuelve a dibujar el histograma de la masa corporal de los pingüinos y usa
+# abline() para representar el valor de la media como una línea vertical
+# punteada.
 
 
 # Respuesta: 
@@ -92,8 +156,8 @@
 
 
 # Ejercicio 2
-# Crea dos variables correlacionadas x e y, usando x <- rnorm (200) e y <- x
-# + rnorm (200) y dibuja x vs. y y juega con los parámetros de trazado.
+# Crea dos variables correlacionadas x e y, usando x <- rnorm(200) e y <- x
+# + rnorm(200) y dibuja x vs. y y juega con los parámetros de trazado.
 
 
 # Respuesta: 
@@ -101,7 +165,7 @@
 
 
 # Ejercicio 3
-# Usa la función abline() para incluir una recta de regresión entre las dos
+# Usa la función abline() para incluir una recta de tendencia entre las dos
 # variables.
 
 
@@ -113,7 +177,7 @@
 # Genera un nuevo conjunto de datos w correlacionado con x, usando w <- 0.5
 # * x + rnorm(200). Añade este nuevo conjunto de datos al gráfico anterior
 # pero cambiando el color para que se distingan bien los datos de y y w.
-# Además, añade otra recta de regresión entre w y x.
+# Además, añade otra recta de tendencia entre w y x y una leyenda.
 
 
 # Respuesta: 
@@ -130,11 +194,22 @@
 
 
 
+# Ejercicio 6 (Ampliación)
+# Con los datos de mamíferos, dibuja las coordenadas geográficas de los
+# puntos (Longitud y Latitud) con cuadrados cuyo tamaño dependa del número
+# de especies de mamíferos: más pequeños donde hay menos especies y más
+# grandes donde hay más.
 
-# Parte 4 - Guardar gráficos ---------------------------------------------------
+
+# Respuesta: 
+
+
+
+
+# Parte 5 - Guardar gráficos ---------------------------------------------------
 
 # Ejercicio 1
-# Guarda el gráfico resultante del ejercicio 4 de la parte 3 en un archivo
+# Guarda el gráfico resultante del ejercicio 4 de la parte 4 en un archivo
 # de tipo .png dentro de una carpeta figuras/ de tu proyecto.
 
 
@@ -143,21 +218,13 @@
 
 
 
-# Parte 5 - Estadística descriptiva y correlación ------------------------------
+# Parte 6 - Correlación --------------------------------------------------------
 
 # Ejercicio 1
-# Carga en R el fichero de datos Mammal data.csv (está en Tema 2.zip). En
-# ese fichero tenemos un tabla con las coordenadas geográficas de ciertos
-# puntos (Longitud y Latitud), los datos de riqueza de especies de mamíferos
-# que hay en cada uno de esos puntos, así como los valores de 19 variables
-# bioclimáticas (bio_1 a bio_19) y la elevación media y su desviación
-# estandar.
-# a. Dibuja las coordenadas geográficas de los puntos con cuadrados cuyo
-# tamaño dependa del número de especies de mamíferos: más pequeños donde hay
-# menos especies y más grandes donde hay más.
-# b. Dibuja el histograma y el diagrama de cajas de la riqueza de mamíferos
-# (Mammal). ¿Cómo es la distribución: simétrica o con muchos sitios pobres y
-# pocos muy ricos?
+# Calcula la correlación entre la riqueza de mamíferos (Mammal) y la
+# temperatura media anual (bio_1), y dibuja el gráfico de dispersión de las
+# dos variables. ¿La relación es positiva o negativa? ¿Te parece fuerte o
+# débil?
 
 
 # Respuesta: 
@@ -165,47 +232,10 @@
 
 
 # Ejercicio 2
-# Calcula el valor medio, la mediana, la desviación típica, el mínimo y el
-# máximo de la variable "bio_1". ¿En qué unidades está? (consulta el
-# diccionario de datos)
-
-
-# Respuesta: 
-
-
-
-# Ejercicio 3 (Ampliación)
-# Usa la función apply() combinada con las funciones min, max y mean para
-# calcular los valores mínimos, maximos y medios de las 19 variables
-# bioclimáticas (bio_1 a bio_19).
-
-
-# Respuesta: 
-
-
-
-# Ejercicio 4
-# Ciertas funciones pueden operar sobre distintos tipos de objetos. Por
-# ejemplo, summary si se usa sobre un vector te devuelve los valores
-# correspondientes al mínimo, primer cuartil, mediana (segundo cuartil),
-# media, tercer cuartil y valor máximo.
-# a. Ejecuta la función summary() sobre la variable bio_1 del data.frame de
-# datos.
-# b. Prueba a ejecutar la función summary() directamente sobre el data.frame
-# de datos sin especificar la columna de datos bio_1.
-# ¿Concuerdan los datos calculados con los valores calculados en el
-# ejercicio 2? ¿Tiene sentido el resultado del comando 4.b?
-
-
-# Respuesta: 
-
-
-
-# Ejercicio 5
-# Calcula la correlación entre la riqueza de mamíferos (Mammal) y la
-# temperatura media anual (bio_1), y dibuja el gráfico de dispersión de las
-# dos variables. ¿La relación es positiva o negativa? ¿Te parece fuerte o
-# débil?
+# Con los datos penguins, calcula la correlación entre la longitud del pico
+# (bill_length_mm) y la masa corporal (body_mass_g), y dibuja su gráfico de
+# dispersión con los ejes en castellano y con unidades. ¿Qué pasa si no
+# tienes en cuenta los NA?
 
 
 # Respuesta: 

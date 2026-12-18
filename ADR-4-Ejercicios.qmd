@@ -1,6 +1,6 @@
 ---
 title: 'Análisis de datos con R'
-subtitle: 'Ejercicios de tidyverse'
+subtitle: 'Ejercicios del tema 4: del fichero al resultado'
 author: 'Diego Nieto Lugilde'
 format: html
 toc: true
@@ -24,73 +24,94 @@ Cada parte indica un tiempo orientativo para hacerla en clase. Los ejercicios ma
 Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-entregar) y las normas de [uso de IA](normas.qmd#ia) (marca con `# IA:` el código escrito o corregido por una IA).
 :::
 
-En este tema vamos a usar datos que ya conoces, los de los temas 1 y 3, para que puedas comparar el código de *tidyverse* con el de R base. Empieza tu script cargando el paquete. **Instálalo antes de venir a clase**, una sola vez y desde la consola, con `install.packages("tidyverse")`: tarda varios minutos y en clase no hay tiempo.
+En este tema vas a trabajar con las parcelas de *Acer campestre* del tema 3, pero repartidas en dos ficheros, como suele pasar con datos reales: `Parcelas_clima.csv` y `Parcelas_suelo.csv`. Descarga [Tema 4.zip](data/Tema 4.zip) y descomprímelo dentro de la carpeta `data` de tu proyecto, como los anteriores. Para la parte 2 también necesitas los datos del tema 1.
+
+Para la parte 2 y la parte 4 necesitas el paquete *tidyverse*. **Instálalo antes de venir a clase**, una sola vez y desde la consola, con `install.packages("tidyverse")`: tarda varios minutos y en clase no hay tiempo.
+
+
+# Parte 1: Importar y comprobar {#parte-1}
+
+*Tiempo orientativo en clase: 15 minutos.*
+
+**1. Abre `Parcelas_suelo.csv` con el Bloc de notas o desde RStudio (*File > Open File*) y mira las primeras líneas. ¿Qué carácter separa las columnas? ¿Cómo se escriben los decimales? ¿Cómo están marcados los datos que faltan?**
+
+**2. Lee `Parcelas_suelo.csv` con `read.csv()` sin ningún argumento más y comprueba el resultado con `str()`. ¿Qué ha pasado? Después, léelo de nuevo con los argumentos `sep`, `dec` y `na.strings` adecuados y guárdalo en un objeto llamado `suelo`. Comprueba con `str()` que `pH` y `C_N` son ahora numéricas.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+`read.csv("ruta", sep = ";", dec = ",", na.strings = "-")`. Si una columna de números sale como `chr`, suele haber algo en ella que R no entiende como número: una coma decimal o un código de dato ausente.
+:::
+
+**3. Lee `Parcelas_clima.csv` y guárdalo en un objeto llamado `clima`. Para las dos tablas, comprueba el número de filas y columnas, cuántos `NA` hay en cada columna y si los mínimos y máximos de las variables tienen sentido (consulta el [diccionario de datos](datos.qmd)).**
+
+> ¿Tienen las dos tablas el mismo número de parcelas? ¿Qué columnas tienen más datos ausentes?
+
+
+# Parte 2: Limpiar {#parte-2}
+
+*Tiempo orientativo en clase: 15 minutos.*
+
+**1. Crea en `clima` una columna `Acer` que sea un factor con los niveles `"Ausente"` y `"Presente"` a partir de la columna `Acer.campestre` (0 y 1). Comprueba con `table()` cuántas parcelas hay de cada tipo.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+`factor(x, levels = c(0, 1), labels = c("Ausente", "Presente"))` convierte los códigos en grupos con nombre. `levels()` te dice el orden de los niveles.
+:::
+
+**2. La columna con el código de la parcela se llama `Plot` en `clima` y `Parcela` en `suelo`. Cambia el nombre en `suelo` para que se llame `Plot` y comprueba el resultado con `names()`.**
+
+**3. Lee el fichero `Abundance.csv` del tema 1 y usa `separate()` del paquete `tidyr` para dividir la columna `Species` en dos columnas nuevas, `Genus` (género) y `Epithet` (epíteto específico). Usa el argumento `remove = FALSE` para conservar también la columna original. Después, usa `table()` y `sort()` para saber qué género tiene más especies.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+`separate(tabla, columna, into = c("nueva1", "nueva2"), sep = " ")` corta el texto de la columna por el separador indicado (aquí, el espacio entre género y epíteto). Carga antes el paquete con `library(tidyr)`.
+:::
+
+**4. *(Ampliación)* ¿Cuántas parcelas de `suelo` tienen dato de pH? ¿Y de pH y C:N a la vez? Usa `complete.cases()`.**
+
+
+# Parte 3: Combinar y analizar {#parte-3}
+
+*Tiempo orientativo en clase: 15 minutos.*
+
+**1. Une `clima` y `suelo` en una sola tabla llamada `parcelas` con `merge()`, usando la columna `Plot`. Comprueba con `nrow()` que no has perdido parcelas.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+`merge(tabla1, tabla2, by = "columna")` une las filas que tienen el mismo valor en esa columna, aunque estén en distinto orden. Solo conserva las filas que están en las dos tablas: si el número de filas baja, alguna parcela no coincide.
+:::
+
+**2. Con la tabla combinada, responde a esta pregunta: ¿es distinto el C:N del suelo (`C_N`) en las parcelas con y sin *Acer campestre*? Calcula la mediana de cada grupo, dibuja un diagrama de cajas con los ejes en castellano y elige y aplica el test adecuado.**
+
+> Interpreta el resultado con la [plantilla de interpretación](normas.qmd#plantilla): resultado, sentido y magnitud de la diferencia y conclusión.
+
+
+# Parte 4: Leer código de la IA {#parte-4}
+
+*Tiempo orientativo en clase: 10 minutos.*
+
+**1. Una IA ha propuesto este código para resumir los datos de la parte 3. Cópialo en tu script, ejecútalo y escribe encima de cada línea un comentario que explique qué hace.**
 
 ```{r}
-library(tidyverse)
+library(dplyr)
+
+parcelas |>
+  filter(!is.na(C_N)) |>
+  group_by(Acer) |>
+  summarize(n = n(),
+            cn_mediana = median(C_N),
+            elevacion_media = mean(Elevation))
 ```
 
+**2. Comprueba que el resultado coincide con el que obtienes en R base con `table()` y `tapply()` sobre las filas con dato de `C_N`. Si no coincide, explica por qué.**
 
-# Parte 1: Datos ordenados con `tidyr` {#parte-1}
+**3. *(Ampliación)* Dibuja con `ggplot()` y `geom_boxplot()` el mismo diagrama de cajas de la parte 3, con los títulos de los ejes en castellano usando `labs()`.**
 
-*Tiempo orientativo en clase: 15 minutos.*
-
-**1. Lee el fichero `Abundance.csv` del tema 1 con la función `read_csv()` (con guion bajo) y guárdalo en un objeto llamado `abundancia`. Compara lo que se ve en la consola con lo que obtenías con `read.csv()`. ¿Qué tipo de objeto es ahora?**
-
-**2. La tabla está en formato "ancho": una columna por sitio. ¿Es una tabla *tidy*? Usa `pivot_longer()` para convertirla en una tabla "larga" con tres columnas: `Species`, `Site` y `Abundance`. Guárdala como `abundancia_larga`. ¿Cuántas filas tiene? ¿Por qué?**
-
-::: {.callout-tip collapse="true"}
-## Pista
-
-En `pivot_longer()`, el argumento `cols` indica qué columnas se "apilan". Puedes indicarlas por posición (`cols = 2:11`) o diciendo cuáles **no** se apilan (`cols = -Species`). Los argumentos `names_to` y `values_to` dan nombre a las dos columnas nuevas.
-:::
-
-**3. Usa `pivot_wider()` para volver a la tabla original a partir de `abundancia_larga`. Comprueba con `dim()` que tiene las mismas dimensiones que `abundancia`.**
-
-**4. Usa `separate()` para dividir la columna `Species` de `abundancia` en dos columnas nuevas, `Genus` (género) y `Epithet` (epíteto específico). Usa el argumento `remove = FALSE` para conservar también la columna original.**
-
-**5. Usa `table()` sobre la columna `Genus` de la tabla anterior para saber cuántas especies hay de cada género. ¿Qué género tiene más especies? (En la parte 2 verás `count()`, que hace lo mismo al estilo de *tidyverse*).**
-
-
-# Parte 2: Manipular datos con `dplyr` {#parte-2}
-
-*Tiempo orientativo en clase: 15 minutos.*
-
-**1. Usando `abundancia_larga` y tuberías (`|>`), calcula para cada especie su abundancia media y en cuántos sitios está presente. Ordena el resultado de mayor a menor abundancia media. ¿Cuáles son las tres especies más abundantes?**
-
-::: {.callout-tip collapse="true"}
-## Pista
-
-Encadena `group_by(Species)`, `summarize()` y `arrange()`. Dentro de `summarize()` puedes crear varias columnas a la vez: `summarize(media = mean(Abundance), presente = sum(Abundance > 0))`. Para ordenar de mayor a menor usa `desc()`.
-:::
-
-> Compara este código con el que usaste en el tema 1 con `apply()` para calcular la abundancia media de cada especie. ¿Cuál te resulta más fácil de leer?
-
-**2. Lee el fichero `Maple data.csv` del tema 3 con `read_csv()`. Quédate solo con las parcelas que tienen dato de `Temp_july` (con `filter()` y `is.na()`) y calcula, para las parcelas con y sin *Acer campestre*, el número de parcelas, la temperatura media de julio y la mediana del pH.**
-
-**3. *(Ampliación)* Usa `mutate()` para crear una columna `Rango_temp` con la diferencia entre la temperatura de julio y la de enero. Con `select()` y `arrange()`, muestra las tres parcelas con mayor rango de temperatura.**
-
-**4. Crea con `mutate()` e `if_else()` una columna `Acer` que diga `"Presente"` o `"Ausente"` en lugar de 1 y 0. Guarda el resultado en el mismo objeto (lo usarás en la parte 3) y cuenta cuántas parcelas hay de cada tipo con `count()`.**
-
-
-# Parte 3: Gráficos con `ggplot2` {#parte-3}
-
-*Tiempo orientativo en clase: 15 minutos.*
-
-**1. Con los datos de `Maple data.csv` y la columna `Acer` del ejercicio anterior, dibuja con `ggplot()` y `geom_histogram()` el histograma del pH, coloreando las barras según la presencia de *Acer campestre*.**
-
-::: {.callout-tip collapse="true"}
-## Pista
-
-El color de relleno de las barras se indica dentro de `aes()` con `fill = Acer`. Prueba los argumentos `bins`, `position = "identity"` y `alpha` de `geom_histogram()` para que las dos distribuciones se vean bien superpuestas.
-:::
-
-**2. Dibuja la localización de las parcelas (`X` e `Y`) con `geom_point()`, coloreando los puntos según la presencia de *Acer campestre*. Añade títulos a los ejes y a la leyenda en castellano con `labs()`.**
-
-**3. *(Ampliación)* Guarda la figura del ejercicio 2 en la carpeta `figuras/` de tu proyecto con `ggsave()`.**
-
-> ¿Qué diferencias ves entre dibujar con `ggplot2` y con las funciones de R base que usaste en los temas 2 y 3?
 
 ::: {.nav-paginas}
-[← Presentación del tema 4](ADR-4-Tidyverse.qmd) [Homeworks del tema 4 →](ADR-4-Homeworks.qmd)
+[← Presentación del tema 4](ADR-4-Datos_reales.qmd) [Homeworks del tema 4 →](ADR-4-Homeworks.qmd)
 :::

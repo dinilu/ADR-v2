@@ -16,6 +16,7 @@ Descarga los ficheros comprimidos y descomprímelos **dentro de la carpeta `data
 - [Tema 1.zip](data/Tema 1.zip) → `data/Tema 1/Abundance.csv`, `data/Tema 1/Traits.csv`...
 - [Tema 2.zip](data/Tema 2.zip) → `data/Tema 2/Mammal data.csv`
 - [Tema 3.zip](data/Tema 3.zip) → `data/Tema 3/Maple data.csv`, `data/Tema 3/beetles.xlsx`...
+- [Tema 4.zip](data/Tema 4.zip) → `data/Tema 4/Parcelas_clima.csv`, `data/Tema 4/Parcelas_suelo.csv`
 
 Así podrás leerlos con rutas relativas, por ejemplo `read.csv("data/Tema 1/Abundance.csv")`, sin usar `setwd()`.
 :::
@@ -154,6 +155,35 @@ Observaciones de escarabajos coprófagos en la Península Ibérica y Baleares (c
 | `bio_19` | Precipitación del trimestre más frío (mm) |
 
 Fuente: [WorldClim](https://www.worldclim.org/data/bioclim.html).
+
+# Tema 4
+
+Son las **mismas 4.523 parcelas de `Maple data.csv`**, pero repartidas en dos ficheros, como suele llegar la información en un proyecto real: el clima por un lado y el suelo por otro. En el tema 4 aprenderás a leerlos, limpiarlos y unirlos.
+
+## `Parcelas_clima.csv`
+
+CSV estándar (separador `,` y decimal `.`). Una fila por parcela.
+
+| Variable | Significado | Unidades / valores |
+|---|---|---|
+| `Plot` | Código de la parcela | Texto |
+| `X`, `Y` | Coordenadas de la parcela | Metros en un sistema proyectado |
+| `Elevation` | Altitud | m |
+| `Temp_annual`, `Temp_jan`, `Temp_july` | Temperatura media anual, de enero y de julio | °C |
+| `Precipitation` | Precipitación anual | mm |
+| `Acer.campestre` | Presencia de *Acer campestre* | 1 = presente, 0 = ausente |
+
+## `Parcelas_suelo.csv`
+
+Guardado con un Excel en español: **separador `;`**, **decimal `,`** y los datos ausentes escritos como **`-`**. Las filas no están en el mismo orden que en el fichero de clima.
+
+| Variable | Significado | Unidades / valores |
+|---|---|---|
+| `Parcela` | Código de la parcela (el mismo que `Plot` en el fichero de clima) | Texto |
+| `pH` | pH del suelo | Sin unidades (escala 0-14) |
+| `C_N` | Relación carbono/nitrógeno del suelo | Cociente sin unidades |
+
+Para leerlo bien: `read.csv("data/Tema 4/Parcelas_suelo.csv", sep = ";", dec = ",", na.strings = "-")`.
 
 # Datos incluidos en paquetes de R
 

@@ -35,9 +35,10 @@ editor: source
 **Tema 2: Paquetes, gráficos y estadística descriptiva**
 
 * Instalar y usar paquetes de CRAN (leer Excel)
-* Gráficos con R base: histogramas, barras, cajas y puntos
+* Estadística descriptiva: resumir, por grupos y ordenar
+* Gráficos con R base: histogramas, barras y cajas
 * Personalizar, añadir texto y leyendas, y guardar
-* Estadística descriptiva por grupos y correlación
+* Correlación entre dos variables
 :::
 
 ::: {.column width="50%"}
@@ -45,15 +46,17 @@ editor: source
 
 * ¿Qué es un contraste? Hipótesis nula, valor p y α
 * t de Student: una muestra, dos muestras y pareada
+* Factores y el sentido de la hipótesis
 * Paramétricos vs no paramétricos (Wilcoxon, Kruskal-Wallis)
-* ANOVA y test de Tukey
+* ANOVA y test de Tukey; chi-cuadrado para recuentos
 * Cómo informar de un resultado (también de una correlación)
 
-**Tema 4: Tidyverse**
+**Tema 4: Del fichero al resultado**
 
-* Datos ordenados (`tibble`, `tidyr`)
-* Manipular datos (`dplyr`)
-* Gráficos con `ggplot2`
+* Importar y comprobar datos reales (`sep`, `dec`, `NA`)
+* Limpiar: factores, nombres de columnas y `separate()`
+* Combinar tablas con `merge()`
+* Leer el código de *tidyverse* que te da la IA
 :::
 ::::
 
@@ -77,12 +80,6 @@ La línea de comandos
 
 sqrt(16)
 ```
-
-:::{.callout-note}
-Aquí, 16 es el objeto sobre el que aplicamos la función `sqrt()` (raíz cuadrada)
-:::
-
-## La estructura de R
 
 ```{dot}
 digraph {
@@ -453,42 +450,27 @@ nombres[i]
 
 Ejercicios de clase: [Parte 1. Trabajando con vectores](ADR-1-Ejercicios.qmd#parte-1){target="_blank"}
 
-[⏱ 20 minutos]{.tiempo}
+[⏱ 15 minutos]{.tiempo}
 
 
 # Matrices y *data frames* {background-color="#1B1449"}
 
-## Matrices
+## Matrices: filas y columnas {.smaller}
+
+* Una matriz es una tabla en la que **todos los datos son del mismo tipo** (por ejemplo, todos números)
+* Para extraer valores, el orden es siempre `[filas, columnas]`: `A[2, 3]` es el elemento de la 2ª fila y 3ª columna; `A[2, ]`, toda la 2ª fila
+* Lo mismo vale para los *data frames*, que es lo que usaréis casi siempre
 
 ```{r}
 #| echo: true
 #| output-location: column
 #| results: hold
 
-A <- matrix(data = 0, nrow = 6, ncol = 5)
+A <- matrix(data = 1:12, nrow = 3, ncol = 4)
 A
 
-A <- matrix(data = 1:30, nrow = 6, ncol = 5)
-# ¿En qué orden se rellena?
-```
-
-
-## Extrayendo valores de matrices {.smaller}
-
-* El orden es siempre [filas, columnas]: `M[2, 3]` es el elemento de la 2ª fila y 3ª columna; `M[2, ]`, toda la 2ª fila
-* Los números entre corchetes se denominan índices (i y j)
-
-```{r}
-#| echo: true
-#| output-location: column
-#| results: hold
-
-A <- matrix(data = 1:30, nrow = 6, ncol = 5)
-
-A[3, 4]
-
-A[c(1:3), 4]
-# ???
+A[2, 3]
+A[2, ]
 ```
 
 
@@ -497,35 +479,65 @@ A[c(1:3), 4]
 ![](img/Tema1/objetos_2.png)
 
 
-## *Data frame*
+## *Data frame* {.smaller}
 
-* Un data frame es una lista de vectores de la misma longitud
-* Son equivalente a matrices con diferentes tipos de datos en cada columna
-* Se usan para almacenar diferentes variables a partir de las mismas mediciones
-
-
-## *Data frame*
+* Una tabla en la que **cada columna es un vector** (todas de la misma longitud) y cada columna puede ser de un tipo distinto
+* Cada fila es una observación (una parcela, un individuo) y cada columna, una variable
 
 ```{r}
 #| echo: true
+#| output-location: column
+#| results: hold
 
-df <- data.frame(
-	name = c("Diego", "Lucía", "Paco"),
-	age = c(27, 23, 24)
-	)
+parcelas <- data.frame(
+  parcela = c("P1", "P2", "P3", "P4", "P5"),
+  especie = c("Encina", "Pino", "Encina",
+              "Alcornoque", "Pino"),
+  altura = c(8.2, 12.5, 6.9, 10.1, 14.3)
+)
+parcelas
 ```
 
 
-## Extrayendo información de un *data frame*
+## Extrayendo columnas de un *data frame* {.smaller}
 
-* Extracción de columnas
-  + `Data$columnname`
-  + `Data[, "columnname"]`
-  + `Data[, 3]`
-* Extracción de filas que cumplen una condición
-  + `Data[Data$age > 23, ]`
-* Nombre de filas y de columnas
-  + `rownames(Data)`, `colnames(Data)`
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+# Una columna, como vector
+parcelas$altura
+parcelas[, "altura"]
+
+# Varias columnas, como data frame
+parcelas[, c("parcela", "altura")]
+
+# Nombres y dimensiones
+names(parcelas)
+dim(parcelas)
+```
+
+
+## Filtrar filas que cumplen una condición {.smaller}
+
+`datos[condición, ]`: la condición va **antes de la coma** (filas) y se escribe con el nombre de la tabla delante de cada columna
+
+```{r}
+#| echo: true
+#| output-location: column
+#| results: hold
+
+parcelas[parcelas$altura > 10, ]
+
+# Varias condiciones: & (y), | (o)
+parcelas[parcelas$especie == "Pino" &
+         parcelas$altura > 13, ]
+
+# Varios valores posibles: %in%
+parcelas[parcelas$especie %in%
+         c("Encina", "Alcornoque"), ]
+```
   
   
 ## Vamos a practicar {.practica background-color="#F2B705"}
@@ -626,6 +638,26 @@ myData <- read.csv("some data.csv")
 ```
 
 
+## CSV guardados con Excel en español {.smaller}
+
+Excel en español guarda los CSV con **`;` entre columnas** y **coma decimal**. Con `read.csv()` sin más, todo acaba en una sola columna o los números se leen como texto.
+
+```{r}
+#| echo: true
+#| eval: false
+
+# Separador ; y coma decimal
+datos <- read.csv("mis datos.csv", sep = ";", dec = ",")
+
+# Comprueba SIEMPRE cómo se ha leído
+str(datos)   # ¿números como num o int, no como chr?
+```
+
+::: {.callout-tip appearance="simple"}
+Si al abrir el CSV con el Bloc de notas ves `12,5;8,3;...`, necesitas `sep = ";"` y `dec = ","`.
+:::
+
+
 ## Escribir un archivo de datos
 
 ```{r}
@@ -701,6 +733,7 @@ El mensaje dice **qué** ha fallado y, a menudo, **dónde**. Los más frecuentes
 | `could not find function "read.xlsx"` | Falta cargar el paquete con `library()` |
 | `unexpected symbol` / `unexpected ')'` | Falta o sobra una coma, comilla o paréntesis |
 | `cannot open file 'datos.csv'` | El fichero no está en esa ruta: revisa el proyecto y la carpeta |
+| Sin error, pero `str()` muestra una sola columna o números como `chr` | El CSV usa `;` y coma decimal: `sep = ";"`, `dec = ","` |
 
 ```{r}
 #| echo: true

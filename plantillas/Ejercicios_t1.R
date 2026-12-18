@@ -18,13 +18,7 @@
 # en la que lo hace. Prueba los siguientes comandos y explica debajo de cada
 # uno de ellos cual es el resultado y porqué crees que devuelve dicho
 # resultado:
-seq()
-# Respuesta: 
-
 seq(0, 5)
-# Respuesta: 
-
-seq(from = 0, to = 5)
 # Respuesta: 
 
 seq(to = 5)
@@ -115,7 +109,7 @@ seq(from = 5, to = 1, by = 2)
 
 # Parte 2 - Trabajando con matrices y data.frames ------------------------------
 
-# Ejercicio 1
+# Ejercicio 1 (Ampliación)
 # Crea una matriz llamada "A" que tenga 12 filas y 8 columnas, donde cada
 # elemento en la matriz sea un número diferente generado aleatoriamente de
 # una distribución normal con una media de 3 y una desviación estándar de 2.
@@ -136,6 +130,17 @@ seq(from = 5, to = 1, by = 2)
 # anteriores. Vuelve a calcular el IMC, pero usando los datos almacenados
 # dentro de este data frame e incorpora el resultado como una nueva columna
 # dentro del propio data frame.
+
+
+# Respuesta: 
+
+
+
+# Ejercicio 3
+# Usando el data frame "datos", quédate con las filas de las personas con un
+# IMC superior a 25 (compáralo con el resultado del ejercicio 6 de la parte
+# 1). Después, quédate solo con las columnas nombres e IMC de las personas
+# nacidas en dos países que elijas, usando el operador %in%.
 
 
 # Respuesta: 

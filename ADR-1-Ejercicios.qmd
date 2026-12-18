@@ -26,14 +26,12 @@ Antes de entregar, repasa la [lista "antes de entregar"](normas.qmd#antes-de-ent
 
 # Parte 1: Trabajando con vectores {#parte-1}
 
-*Tiempo orientativo en clase: 20 minutos.*
+*Tiempo orientativo en clase: 15 minutos.*
 
 **1. Como muchas funciones en R, `seq()` es flexible y puede trabajar de formas muy diferentes. Merece la pena entender cómo y porqué funciona de la forma en la que lo hace. Prueba los siguientes comandos y explica debajo de cada uno de ellos cual es el resultado y porqué crees que devuelve dicho resultado:**
 
 ```{r, eval = FALSE}
-seq()
 seq(0, 5)
-seq(from = 0, to = 5)
 seq(to = 5)
 seq(to = 5, by = 0.5)
 seq(from = 10, to = 1, length.out = 10)
@@ -85,7 +83,7 @@ Aquí tendrás que combinar el uso de varias funciones. Por un lado los operador
 
 *Tiempo orientativo en clase: 15 minutos.*
 
-**1. Crea una matriz llamada "A" que tenga 12 filas y 8 columnas, donde cada elemento en la matriz sea un número diferente generado aleatoriamente de una distribución normal con una media de 3 y una desviación estándar de 2. Establece una nueva variable "b" que sea igual al elemento en la quinta fila y la sexta columna de "A".**
+**1. *(Ampliación)* Crea una matriz llamada "A" que tenga 12 filas y 8 columnas, donde cada elemento en la matriz sea un número diferente generado aleatoriamente de una distribución normal con una media de 3 y una desviación estándar de 2. Establece una nueva variable "b" que sea igual al elemento en la quinta fila y la sexta columna de "A".**
 
 > Ten en cuenta que, una vez que se establece, `b` es independiente de `A`. Mantendrá su valor como esté definido, incluso si los elementos de `A` cambian posteriormente.
 
@@ -102,6 +100,14 @@ Aquí necesitas usar la función `matrix()`. Esta función admite una serie de v
 ## Pista
 
 Aquí deberás usar la función `data.frame()`. Esta función acepta como argumentos vectores con un nombre. La forma de especificarlos es la siguiente: `data.frame(nombre = vector)`. Puedes especificar tantos argumentos como necesites: `data.frame(nombre1 = vector1, nombre2 = vector2, nombre3 = vector3)`. Recuerda que para extraer la información de las columnas de un *data frame*, puedes usar tanto corchetes (`[]`), como `$`. 
+:::
+
+**3. Usando el *data frame* "datos", quédate con las filas de las personas con un IMC superior a 25 (compáralo con el resultado del ejercicio 6 de la parte 1). Después, quédate solo con las columnas `nombres` e `IMC` de las personas nacidas en dos países que elijas, usando el operador `%in%`.**
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+Para filtrar filas, la condición va antes de la coma: `datos[datos$IMC > 25, ]`. Para elegir columnas, sus nombres van después de la coma: `datos[filas, c("nombres", "IMC")]`. `x %in% c("A", "B")` devuelve `TRUE` para los elementos de `x` que son `"A"` o `"B"`.
 :::
 
 
